@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Hóa học – 43 câu trắc nghiệm</title>
+<style>
+:root{
+  --bg:#070b0a;--panel:#101816;--panel2:#14201b;--line:#294b3c;
+  --green:#35e28b;--green2:#18b86b;--text:#e9f4ee;--muted:#9bb2a5;
+  --red:#ff6969;--gold:#f4d477;--shadow:0 18px 50px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0%,#10251b 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button{font:inherit}
+.wrap{max-width:1050px;margin:0 auto;padding:28px 18px 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border:1px solid var(--green);border-radius:13px;display:grid;place-items:center;color:var(--green);font-weight:900;box-shadow:0 0 20px #35e28b22}
+h1{font-size:clamp(20px,3vw,28px);margin:0;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.status{font-size:12px;color:var(--green);border:1px solid #286b4b;border-radius:999px;padding:8px 12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{background:linear-gradient(145deg,#13211b,#0d1512);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
+.stat b{display:block;font-size:22px;color:var(--green);margin-bottom:3px}
+.stat span{font-size:12px;color:var(--muted)}
+.progress-wrap{height:7px;background:#1d2c25;border-radius:20px;overflow:hidden;margin:0 0 18px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--green2),#8df6b8);transition:width .25s}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:15px}
+.btn{border:1px solid var(--line);background:#122019;color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer;transition:.18s}
+.btn:hover{border-color:var(--green);transform:translateY(-1px)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#04140b;font-weight:800}
+.btn.ghost{background:transparent}
+.btn:focus-visible,.choice:focus-visible,.num:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:15px;align-items:start}
+.card,.side{background:linear-gradient(155deg,#121c18,#0d1411);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.card{padding:clamp(18px,3vw,28px);min-height:440px}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.qtag{font-size:12px;color:var(--green);letter-spacing:1px;font-weight:800}
+.qindex{font-size:12px;color:var(--muted)}
+.question{font-size:18px;line-height:1.65;font-weight:650;margin:0 0 22px}
+.choices{display:grid;gap:10px}
+.choice{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:#0b120f;color:var(--text);border:1px solid #263b31;border-radius:13px;padding:13px 14px;cursor:pointer;line-height:1.5;transition:.16s}
+.choice:hover{border-color:#4c9c72;background:#102018}
+.letter{flex:0 0 27px;height:27px;border-radius:8px;background:#1b3025;color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:900}
+.choice.correct{border-color:var(--green);background:#123522}
+.choice.correct .letter{background:var(--green);color:#04140b}
+.choice.wrong{border-color:var(--red);background:#321819}
+.choice.wrong .letter{background:var(--red);color:#210606}
+.choice:disabled{cursor:default;opacity:1}
+.feedback{margin-top:17px;border-radius:13px;padding:14px 15px;line-height:1.55;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#102d1d;border:1px solid #287b4b}
+.feedback.bad{background:#2b1718;border:1px solid #8b3e42}
+.feedback.reveal{background:#1d261b;border:1px solid #76642c}
+.feedback strong{display:block;margin-bottom:4px}
+.explain{color:#c4d6cb;font-size:14px;margin-top:5px}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.side{padding:17px}
+.side h3{font-size:14px;margin:0 0 5px}
+.side p{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.num{height:34px;border:1px solid #2a4035;background:#0c1510;color:#c9d9cf;border-radius:9px;cursor:pointer;font-size:12px}
+.num:hover{border-color:var(--green)}
+.num.active{background:var(--green);border-color:var(--green);color:#04140b;font-weight:900}
+.num.done{box-shadow:inset 0 -3px 0 #4e9b70}
+.num.right{border-color:var(--green);color:var(--green)}
+.num.wrong{border-color:var(--red);color:var(--red)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#60796a}
+.dot.g{background:var(--green)}.dot.r{background:var(--red)}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(9,1fr)}.card{min-height:0}.status{display:none}}
+@media(max-width:420px){.wrap{padding:18px 12px 35px}.question{font-size:16px}.grid{grid-template-columns:repeat(7,1fr)}.btn{padding:9px 11px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">H₂</div>
+      <div>
+        <h1>Ôn tập Hóa học</h1>
+        <div class="sub">Chủ đề: Các phương pháp tách biệt và tinh chế chất · 43 câu</div>
+      </div>
+    </div>
+    <div class="status">● SẴN SÀNG LUYỆN TẬP</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><b id="total">43</b><span>Tổng số câu</span></div>
+    <div class="stat"><b id="answered">0</b><span>Đã trả lời</span></div>
+    <div class="stat"><b id="correct">0</b><span>Trả lời đúng</span></div>
+    <div class="stat"><b id="score">0%</b><span>Tỉ lệ đúng / câu đã làm</span></div>
+  </section>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+
+  <div class="toolbar">
+    <button class="btn primary" id="shuffle">⤨ Đảo câu hỏi + đáp án</button>
+    <button class="btn" id="reveal">Hiện đáp án</button>
+    <button class="btn ghost" id="reset">↻ Làm lại từ đầu</button>
+  </div>
+
+  <main class="layout">
+    <section class="card">
+      <div class="qtop">
+        <div class="qtag">CÂU HỎI TRẮC NGHIỆM</div>
+        <div class="qindex" id="qindex">Câu 1 / 43</div>
+      </div>
+      <p class="question" id="question"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn" id="prev">← Câu trước</button>
+        <button class="btn primary" id="next">Câu tiếp theo →</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <h3>Danh sách câu hỏi</h3>
+      <p>Chọn số câu để chuyển nhanh. Câu đã làm sẽ được đánh dấu.</p>
+      <div class="grid" id="questionGrid"></div>
+      <div class="legend">
+        <span><i class="dot"></i>Chưa làm</span>
+        <span><i class="dot g"></i>Đúng</span>
+        <span><i class="dot r"></i>Sai</span>
+      </div>
+    </aside>
+  </main>
+  <div class="foot">Chọn một phương án để xem kết quả ngay. Thứ tự câu hỏi có thể được xáo trộn nhiều lần.</div>
+</div>
+
+<script>
+const originalQuestions = [{"id": 1, "q": "Để tách các chất lỏng ra khỏi hỗn hợp của chất này có nhiệt độ sôi khác nhau, nhằm thu được chất lỏng tinh khiết hơn là phương pháp nào sau đây?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "A", "why": "Chưng cất tách các chất lỏng dựa vào sự khác nhau về nhiệt độ sôi."}, {"id": 2, "q": "Tính chất vật lí nào sau đây được quan tâm khi tách hai chất lỏng tan vào nhau bằng phương pháp chưng cất?", "options": ["Nhiệt độ sôi của chất.", "Nhiệt độ nóng chảy của chất.", "Tính tan của chất trong nước.", "Màu sắc của chất."], "answer": "A", "why": "Chưng cất dựa trên sự khác nhau về nhiệt độ sôi của các chất."}, {"id": 3, "q": "Chưng cất là phương pháp tách chất dựa vào sự khác nhau về tính chất vật lí (ở một áp suất nhất định) nào sau đây của các chất trong hỗn hợp?", "options": ["Nhiệt độ sôi.", "Nhiệt độ nóng chảy.", "Độ tan.", "Màu sắc."], "answer": "A", "why": "Đặc trưng của phương pháp chưng cất là sự khác nhau về nhiệt độ sôi."}, {"id": 4, "q": "Trong phương pháp chưng cất, trạng thái hỗn hợp thay đổi như thế nào?", "options": ["Lỏng – khí – lỏng.", "Rắn – lỏng – khí.", "Lỏng – lỏng – khí.", "Lỏng – rắn – lỏng."], "answer": "A", "why": "Chất lỏng được hóa hơi rồi làm lạnh để ngưng tụ trở lại thành chất lỏng."}, {"id": 5, "q": "Nhiệt độ sôi của rượu (thành phần chính là ethanol) là 78°C và của nước là 100°C. Phương pháp nào có thể tách rượu ra khỏi nước?", "options": ["Cô cạn.", "Lọc.", "Bay hơi.", "Chưng cất."], "answer": "D", "why": "Ethanol và nước có nhiệt độ sôi khác nhau nên có thể tách bằng chưng cất."}, {"id": 6, "q": "Nấu rượu uống thuộc loại phương pháp tách biệt và tinh chế nào?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "A", "why": "Nấu rượu sử dụng chưng cất để tách phần hơi giàu ethanol rồi ngưng tụ."}, {"id": 7, "q": "Cho hỗn hợp các alkane có mạch carbon thẳng sau: pentane (sôi ở 36°C), heptane (sôi ở 98°C), octane (sôi ở 126°C) và nonane (sôi ở 151°C). Có thể tách riêng các chất đó bằng cách nào sau đây?", "options": ["Chiết.", "Kết tinh.", "Bay hơi.", "Chưng cất."], "answer": "D", "why": "Các alkane có nhiệt độ sôi khác nhau nên có thể tách bằng chưng cất."}, {"id": 8, "q": "Phương pháp chưng cất lôi cuốn hơi nước được dùng để tách các chất có nhiệt độ sôi cao và không tan trong nước. Không thực hiện được phương pháp này cho quá trình tách biệt chất nào sau đây?", "options": ["Tinh dầu bưởi.", "Cồn (ethanol).", "Tinh dầu sả chanh.", "Tinh dầu tràm."], "answer": "B", "why": "Ethanol tan vô hạn trong nước, không phù hợp với điều kiện tách tinh dầu không tan trong nước bằng chưng cất lôi cuốn hơi nước."}, {"id": 9, "q": "Để tách biệt và tinh chế hỗn hợp các chất dựa vào sự hòa tan khác nhau của chúng trong hai môi trường không trộn lẫn vào nhau là phương pháp nào sau đây?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "B", "why": "Chiết dựa trên sự phân bố khác nhau của chất giữa hai dung môi không trộn lẫn."}, {"id": 10, "q": "Phương pháp chiết nào sau đây thường dùng để tách các chất hữu cơ hòa tan trong nước?", "options": ["Chiết lỏng – lỏng.", "Chiết lỏng – rắn.", "Chiết rắn – rắn.", "Chiết lỏng – khí."], "answer": "A", "why": "Dùng một dung môi lỏng không trộn lẫn với nước để chuyển chất hữu cơ sang pha dung môi."}, {"id": 11, "q": "Phương pháp dùng dung môi lỏng hòa tan chất hữu cơ để tách chúng ra khỏi hỗn hợp rắn là phương pháp nào sau đây?", "options": ["Chiết lỏng – lỏng.", "Chiết lỏng – rắn.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "B", "why": "Dung môi lỏng hòa tan chất cần lấy từ hỗn hợp rắn là chiết lỏng – rắn."}, {"id": 12, "q": "Chiết là phương pháp dùng một dung môi thích hợp hòa tan chất cần tách chuyển sang pha lỏng (gọi là dịch chiết) và chất này được tách ra khỏi hỗn hợp các chất còn lại. Tách lấy dịch chiết, giải phóng dung môi sẽ thu được gì?", "options": ["Chất cần tách.", "Các chất còn lại.", "Hỗn hợp ban đầu.", "Hợp chất khí."], "answer": "A", "why": "Sau khi loại dung môi khỏi dịch chiết, chất cần tách còn lại."}, {"id": 13, "q": "Để phân tích thổ nhưỡng hoặc phân tích dư lượng thuốc bảo vệ thực vật trong nông sản người ta dùng phương pháp nào sau đây?", "options": ["Chiết lỏng – lỏng.", "Chiết lỏng – rắn.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "B", "why": "Mẫu đất hoặc nông sản là mẫu rắn; dung môi được dùng để chiết chất cần phân tích ra khỏi mẫu."}, {"id": 14, "q": "Bộ dụng cụ chiết (được mô tả như hình vẽ bên) dùng để làm gì?", "options": ["Tách hai chất rắn tan trong dung dịch.", "Tách hai chất lỏng tan tốt vào nhau.", "Tách hai chất lỏng không tan vào nhau.", "Tách chất lỏng và chất rắn."], "answer": "C", "why": "Phễu chiết dùng để tách hai chất lỏng không trộn lẫn, tạo thành hai lớp."}, {"id": 15, "q": "Ngâm hoa quả làm siro thuộc loại phương pháp tách biệt và tinh chế nào?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "B", "why": "Các chất tạo màu, mùi và vị từ hoa quả được chiết vào dung dịch."}, {"id": 16, "q": "Giã lá cây chàm, cho vào nước, lọc lấy dung dịch màu để nhuộm sợi, vải thuộc loại phương pháp tách biệt và tinh chế nào?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "B", "why": "Chất màu được chiết từ lá cây chàm vào nước."}, {"id": 17, "q": "Tách tinh dầu từ hỗn hợp tinh dầu và nước bằng dung môi hexane tức là đang dùng phương pháp nào?", "options": ["Phương pháp chiết lỏng – lỏng.", "Phương pháp chiết lỏng – rắn.", "Phương pháp kết tinh.", "Phương pháp chưng cất."], "answer": "A", "why": "Tinh dầu được chuyển sang dung môi hexane; đây là quá trình chiết giữa các pha lỏng."}, {"id": 18, "q": "Sau khi chưng cất cây sả bằng hơi nước, người ta dùng phương pháp chiết để tách riêng lớp tinh dầu ra khỏi nước. Phát biểu nào sau đây không đúng?", "options": ["Hỗn hợp thu được tách thành hai lớp.", "Tinh dầu nặng hơn nước nên nằm phía dưới.", "Lớp trên là tinh dầu sả, lớp dưới là nước.", "Khối lượng riêng của tinh dầu sả nhẹ hơn nước."], "answer": "B", "why": "Tinh dầu sả nhẹ hơn nước nên thường nổi ở lớp trên, không nằm phía dưới."}, {"id": 19, "q": "Phương pháp tách biệt và tinh chế hỗn hợp các chất rắn dựa vào độ tan khác nhau và sự thay đổi độ tan của chúng theo nhiệt độ là phương pháp nào sau đây?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "C", "why": "Kết tinh dựa vào sự thay đổi độ tan của chất rắn theo nhiệt độ."}, {"id": 20, "q": "Dung môi thích hợp được lựa chọn trong phương pháp kết tinh thường là dung môi trong đó độ tan của chất cần tinh chế có đặc điểm nào?", "options": ["Không thay đổi khi thay đổi nhiệt độ của dung dịch.", "Tăng mạnh khi tăng nhiệt độ, tan kém ở nhiệt độ thường.", "Giảm nhanh khi tăng nhiệt độ, tan tốt ở nhiệt độ thường.", "Lớn ở nhiệt độ thường và nhỏ ở nhiệt độ cao."], "answer": "B", "why": "Chất cần tinh chế nên tan tốt khi nóng và ít tan khi nguội để dễ tạo tinh thể."}, {"id": 21, "q": "Sử dụng phương pháp kết tinh lại để tinh chế chất rắn. Hợp chất cần kết tinh lại cần có tính chất nào dưới đây để việc kết tinh lại được thuận lợi?", "options": ["Tan trong dung môi phân cực, không tan trong dung môi không phân cực.", "Tan tốt trong cả dung dịch nóng và lạnh.", "Ít tan trong cả dung dịch nóng và lạnh.", "Tan tốt trong dung dịch nóng, ít tan trong dung dịch lạnh."], "answer": "D", "why": "Khi nóng chất tan vào dung môi; khi làm lạnh, độ tan giảm và chất kết tinh trở lại."}, {"id": 22, "q": "Phương pháp kết tinh được ứng dụng trong trường hợp nào dưới đây?", "options": ["Làm đường cát, đường phèn từ mía.", "Giã cây chàm, cho vào nước, lọc lấy dung dịch màu để nhuộm sợi, vải.", "Nấu rượu để uống.", "Ngâm rượu thuốc."], "answer": "A", "why": "Đường được thu hồi từ dung dịch nước mía bằng quá trình kết tinh."}, {"id": 23, "q": "Phương pháp nào không dùng để tách và tinh chế chất hữu cơ?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Phương pháp cô cạn."], "answer": "D", "why": "Trong nhóm phương pháp tách và tinh chế chất hữu cơ được học, cô cạn không phải phương pháp đặc trưng như chưng cất, chiết, kết tinh và sắc kí."}, {"id": 24, "q": "Phương pháp dùng để tách các chất hữu cơ có hàm lượng nhỏ và khó tách ra khỏi nhau là phương pháp nào sau đây?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "D", "why": "Sắc kí cột phù hợp để tách các cấu tử có lượng nhỏ và khó tách."}, {"id": 25, "q": "Việc tách các chất ra khỏi nhau bằng phương pháp sắc kí dựa trên đặc tính nào sau đây của các chất?", "options": ["Phân tử khối.", "Nhiệt độ sôi.", "Khả năng hấp phụ và hòa tan.", "Nhiệt độ nóng chảy."], "answer": "C", "why": "Các chất có khả năng hấp phụ lên pha tĩnh và hòa tan trong pha động khác nhau nên di chuyển khác nhau."}, {"id": 26, "q": "Trong phương pháp sắc kí, hỗn hợp lỏng hoặc khí của các chất cần tách là pha động. Pha động tiếp xúc liên tục với pha tĩnh là một chất rắn có diện tích bề mặt rất lớn, có khả năng hấp phụ ...(1)... với các chất trong hỗn hợp cần tách, khiến cho các chất trong hỗn hợp di chuyển với tốc độ ...(2)... và tách ra khỏi nhau. Cụm từ thích hợp điền vào chỗ trống (1) và (2) lần lượt là gì?", "options": ["(1) giống nhau và (2) giống nhau.", "(1) khác nhau và (2) khác nhau.", "(1) khác nhau và (2) giống nhau.", "(1) giống nhau và (2) khác nhau."], "answer": "B", "why": "Mức độ hấp phụ khác nhau làm các chất di chuyển với tốc độ khác nhau."}, {"id": 27, "q": "Pha tĩnh là một chất rắn có diện tích bề mặt ...(1)..., có khả năng ...(2)... khác nhau các chất trong hỗn hợp cần tách. (1) và (2) lần lượt là gì?", "options": ["Bé – hấp thụ.", "Lớn – hấp thụ.", "Lớn – hấp phụ.", "Bé – hấp phụ."], "answer": "C", "why": "Pha tĩnh có diện tích bề mặt lớn và hấp phụ các chất ở mức độ khác nhau."}, {"id": 28, "q": "Tách chất màu thực phẩm thành những chất màu riêng thì dùng phương pháp nào sau đây?", "options": ["Phương pháp kết tinh.", "Phương pháp chưng cất.", "Phương pháp sắc kí.", "Phương pháp chiết."], "answer": "C", "why": "Sắc kí có thể phân tách các chất màu dựa trên sự di chuyển khác nhau qua pha tĩnh."}, {"id": 29, "q": "Phát biểu nào sau đây nói sai về chất khử màu?", "options": ["Thường là chất rắn không tan trong dung môi.", "Than hoạt tính là một chất khử màu.", "Có khả năng phản ứng với chất màu tạo thành chất rắn.", "Lọc bỏ chất khử màu sẽ loại được chất màu khỏi dung dịch."], "answer": "C", "why": "Chất khử màu như than hoạt tính thường hấp phụ chất màu, không phải phản ứng hóa học tạo chất rắn."}, {"id": 30, "q": "Phát biểu nào dưới đây không đúng?", "options": ["Chiết lỏng – lỏng dùng để tách chất hữu cơ ở dạng nhũ tương hoặc huyền phù trong nước.", "Phân tích dư lượng thuốc bảo vệ thực vật trong nông sản người ta dùng chiết lỏng – rắn.", "Sắc kí cột dùng để tách các chất hữu cơ có hàm lượng nhỏ và khó tách ra khỏi nhau.", "Phương pháp kết tinh dùng để tách và tinh chế chất lỏng."], "answer": "D", "why": "Kết tinh chủ yếu dùng để tách và tinh chế chất rắn, không phải chất lỏng."}, {"id": 31, "q": "Phương pháp tách và tinh chế nào sau đây không đúng cách làm?", "options": ["Quá trình làm muối từ nước biển dùng phương pháp kết tinh.", "Thu tinh dầu cam từ vỏ cam dùng phương pháp kết tinh.", "Lấy rượu có lẫn cơm rượu sau khi lên men dùng phương pháp chưng cất.", "Tách tinh dầu sả trên mặt nước dùng phương pháp chiết."], "answer": "B", "why": "Tinh dầu cam từ vỏ cam được thu bằng phương pháp chiết hoặc các kỹ thuật tách tinh dầu, không phải kết tinh."}, {"id": 32, "q": "Nước mía ép là dung dịch chưa bão hòa với thành phần chất tan chủ yếu là đường (saccharose). Cần sử dụng phương pháp nào để thu được đường kính từ nước mía?", "options": ["Phương pháp kết tinh.", "Phương pháp chưng cất.", "Phương pháp sắc kí.", "Phương pháp chiết."], "answer": "A", "why": "Cô đặc dung dịch rồi kết tinh để thu tinh thể đường."}, {"id": 33, "q": "Pent-1-ene và dipentyl ether đồng thời được sinh ra khi đun nóng pentan-1-ol với dung dịch H₂SO₄ đặc. Biết nhiệt độ sôi của pentan-1-ol, pent-1-ene và dipentyl ether lần lượt là 137,8°C, 30,0°C và 186,8°C. Từ hỗn hợp phản ứng, các chất được tách khỏi nhau bằng phương pháp chưng cất lần lượt (theo thứ tự từ trước đến sau) là gì?", "options": ["Pentan-1-ol, pent-1-ene và dipentyl ether.", "Pent-1-ene, pentan-1-ol và dipentyl ether.", "Dipentyl ether, pent-1-ene và pentan-1-ol.", "Pent-1-ene, dipentyl ether và pentan-1-ol."], "answer": "B", "why": "Khi chưng cất, chất có nhiệt độ sôi thấp hơn được tách ra trước: 30,0°C → 137,8°C → 186,8°C."}, {"id": 34, "q": "Người ta hái một ít lá neem tươi, rửa sạch, cho vào nồi đun kĩ, lọc lấy nước để sử dụng. Hãy cho biết cách làm trên thuộc loại phương pháp tách và tinh chế nào?", "options": ["Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp kết tinh.", "Sắc kí cột."], "answer": "B", "why": "Đun lá trong nước để các chất tan chuyển vào nước, sau đó lọc lấy dịch chiết."}, {"id": 35, "q": "Một học sinh tiến hành chưng cất để tách CHCl₃ (tₛ = 61°C) ra khỏi CH₂Cl₂ (tₛ = 146°C) bằng bộ dụng cụ như hình. Khi bắt đầu thu nhận CHCl₃ vào bình hứng thì nhiệt độ tại vị trí nào trong hình bằng 61°C?", "options": ["Vị trí X.", "Vị trí Y.", "Vị trí Z.", "Vị trí T."], "answer": "B", "why": "Nhiệt kế đặt ở đầu cất đo nhiệt độ hơi đi vào ống sinh hàn; vị trí đó là Y trong hình."}, {"id": 36, "q": "Trong quá trình chưng cất dầu thô, người ta thu được nhiều phân đoạn dầu mỏ, trong đó có xăng (chủ yếu là hydrocarbon có số nguyên tử C từ 4 đến 12, nhiệt độ sôi khoảng 40°C đến 200°C) và dầu hỏa (chủ yếu là hydrocarbon có số nguyên tử C từ 12 đến 16, nhiệt độ sôi khoảng 200°C đến 250°C). Sản phẩm thu được ở 150°C đến 200°C là gì?", "options": ["Xăng.", "Dầu hỏa.", "Xăng và dầu hỏa.", "Dầu hỏa và xăng."], "answer": "A", "why": "Khoảng 150–200°C nằm trong khoảng nhiệt độ sôi đã cho của phân đoạn xăng."}, {"id": 37, "q": "Ngâm củ nghệ với ethanol nóng, sau đó lọc bỏ bã, lấy dung dịch đem cô để làm bay hơi bớt dung môi. Phần dung dịch còn lại sau khi được làm lạnh, để yên một thời gian rồi lọc lấy kết tủa curcumin màu vàng. Từ mô tả trên, người ta đã sử dụng các kĩ thuật tinh chế nào để lấy được curcumin từ củ nghệ?", "options": ["Chiết, chưng cất và kết tinh.", "Chiết và kết tinh.", "Chưng cất và kết tinh.", "Chưng cất, kết tinh và sắc kí."], "answer": "B", "why": "Ethanol chiết curcumin khỏi củ nghệ; làm lạnh dung dịch giúp curcumin kết tinh."}, {"id": 38, "q": "Thêm benzene vào ống nghiệm đựng dung dịch nước bromine. Sau một thời gian quan sát thấy màu đỏ nâu của bromine tập trung ở đâu?", "options": ["Chủ yếu trong lớp nước.", "Chủ yếu trong lớp benzene.", "Phân bố đồng đều ở hai lớp.", "Bị mất màu hoàn toàn."], "answer": "B", "why": "Bromine tan tốt hơn trong benzene nên màu đỏ nâu tập trung chủ yếu ở lớp benzene."}, {"id": 39, "q": "Xét ba yêu cầu: (a) không hòa tan tạp chất; (b) không có tương tác hóa học với chất kết tinh; (c) dễ bay hơi, dễ kiếm, rẻ tiền. Trong ba yêu cầu này, có bao nhiêu yêu cầu là cần thiết đối với dung môi được lựa chọn trong phương pháp kết tinh?", "options": ["0.", "1.", "2.", "3."], "answer": "D", "why": "Cả ba tiêu chí nêu trong câu đều là các yêu cầu lựa chọn dung môi theo nội dung bài học."}, {"id": 40, "q": "Mật ong để lâu thường thấy có những hạt rắn xuất hiện ở đáy chai. Đó là hiện tượng gì?", "options": ["Khi để lâu, mật ong bị oxi hóa trong không khí tạo kết tủa.", "Khi để lâu, nước trong mật ong bay hơi làm kết tinh tinh bột.", "Khi để lâu, nước trong mật ong bay hơi làm kết tinh đường glucose và fructose.", "Khi để lâu, nước trong mật ong bay hơi làm kết tinh đường sucrose."], "answer": "C", "why": "Mật ong chứa nhiều glucose và fructose; khi nước giảm, các đường này có thể kết tinh."}, {"id": 41, "q": "Dùng phương pháp sắc kí để tách X và Y, X ra khỏi cột trước, Y ra khỏi cột sau. Phát biểu nào sau đây đúng?", "options": ["X và Y có cùng khả năng hấp phụ và hòa tan.", "X và Y không tan trong pha động.", "Y bị hấp phụ kém hơn X.", "X hòa tan tốt trong dung môi hơn Y."], "answer": "D", "why": "X ra khỏi cột trước vì bị giữ lại ít hơn, thường do tan tốt hơn trong pha động."}, {"id": 42, "q": "Nhận định nào sau đây không đúng?", "options": ["Người ta có thể chiết tách các chất hữu cơ hữu ích từ thuốc Bắc bằng cách ngâm thuốc Bắc trong dung dịch ethanol.", "Sau khi ép cây mía và làm sạch các chất bẩn rắn cũng như chất bẩn màu, người ta thu được dung dịch nước đường. Cô cạn nước đường ở áp suất thấp sẽ tách được đường.", "Sau khi chưng cất cây sả bằng hơi nước, người ta thu được lớp tinh dầu (chứa terpene) nổi trên mặt nước. Dùng phương pháp chiết sẽ tách riêng được lớp tinh dầu.", "Để tách ethanol từ hỗn hợp với nước và bã rượu, dùng kĩ thuật lọc sẽ tách riêng được ethanol ra khỏi hỗn hợp này."], "answer": "D", "why": "Lọc không thể tách ethanol đã hòa tan trong nước; cần dùng chưng cất dựa vào sự khác nhau về nhiệt độ sôi."}, {"id": 43, "q": "Hình 9.5 mô tả dụng cụ dùng để tách các chất lỏng ra khỏi nhau. Cho các phát biểu: (a) Phương pháp chiết đã được sử dụng để tách chất trong trường hợp này. (b) Quá trình chuyển trạng thái của chất từ vị trí A sang vị trí B là quá trình bay hơi. (c) Quá trình chuyển trạng thái của chất từ vị trí B sang vị trí C là quá trình ngưng tụ. (d) Thành phần các chất ở vị trí A và C là giống nhau, chất lỏng ở vị trí C tinh khiết hơn so với chất lỏng ở vị trí A. Số phát biểu đúng là bao nhiêu?", "options": ["2.", "3.", "4.", "1."], "answer": "A", "why": "Đây là bộ dụng cụ chưng cất: (b) bay hơi và (c) ngưng tụ là đúng; (a) và (d) sai. Có 2 phát biểu đúng."}];
+let questions = originalQuestions.map(q => ({...q, options: q.options.slice()}))
+const letters = ["A","B","C","D"];
+let order = questions.map((_,i)=>i);
+let current = 0;
+let answers = {}; // question id -> selected letter
+let revealed = {};
+
+const $ = id => document.getElementById(id);
+function currentQuestion(){ return questions[order[current]]; }
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function stats(){
+  const done = Object.keys(answers).length;
+  const right = Object.entries(answers).filter(([id,a])=>{
+    const q=questions.find(x=>x.id===Number(id));
+    return q && q.answer===a;
+  }).length;
+  $("answered").textContent=done;
+  $("correct").textContent=right;
+  $("score").textContent=(done?Math.round(right/done*100):0)+"%";
+  $("progress").style.width=(done/questions.length*100)+"%";
+}
+
+function shuffleOptions(){
+  // Keep the selected option by its text, then remap it to its new letter.
+  const selectedTextById = {};
+  for(const q of questions){
+    if(answers[q.id]){
+      selectedTextById[q.id] = q.options[letters.indexOf(answers[q.id])];
+    }
+  }
+  for(const q of questions){
+    const pairs = q.options.map((text, i) => ({
+      text,
+      correct: letters[i] === q.answer
+    }));
+    const mixed = shuffleArray(pairs);
+    q.options = mixed.map(item => item.text);
+    q.answer = letters[mixed.findIndex(item => item.correct)];
+    if(selectedTextById[q.id] !== undefined){
+      answers[q.id] = letters[q.options.indexOf(selectedTextById[q.id])];
+    }
+  }
+}
+
+function renderGrid(){
+  const grid=$("questionGrid"); grid.innerHTML="";
+  order.forEach((idx,pos)=>{
+    const q=questions[idx], selected=answers[q.id], b=document.createElement("button");
+    b.className="num"+(pos===current?" active":"");
+    if(selected){
+      b.classList.add("done");
+      b.classList.add(selected===q.answer?"right":"wrong");
+    }
+    b.textContent=q.id;
+    b.title="Đến câu "+q.id;
+    b.addEventListener("click",()=>{current=pos;render();});
+    grid.appendChild(b);
+  });
+}
+function renderFeedback(q, selected, showOnly=false){
+  const box=$("feedback");
+  if(selected){
+    const ok=selected===q.answer;
+    box.className="feedback show "+(ok?"good":"bad");
+    box.innerHTML=`<strong>${ok?"✓ Chính xác!":"✕ Chưa đúng."} Đáp án đúng: ${q.answer}. ${q.options[letters.indexOf(q.answer)]}</strong><div class="explain">${q.why}</div>`;
+  }else if(revealed[q.id]){
+    box.className="feedback show reveal";
+    box.innerHTML=`<strong>Đáp án đúng: ${q.answer}. ${q.options[letters.indexOf(q.answer)]}</strong><div class="explain">${q.why}</div>`;
+  }else{
+    box.className="feedback";
+    box.innerHTML="";
+  }
+}
+function render(){
+  const q=currentQuestion();
+  $("qindex").textContent=`Câu ${current+1} / ${questions.length} · Mã câu ${q.id}`;
+  $("question").textContent=q.q;
+  const choices=$("choices"); choices.innerHTML="";
+  const selected=answers[q.id];
+  q.options.forEach((option,i)=>{
+    const letter=letters[i], b=document.createElement("button");
+    b.className="choice";
+    if(selected===letter && selected===q.answer) b.classList.add("correct");
+    else if(selected===letter && selected!==q.answer) b.classList.add("wrong");
+    else if((selected || revealed[q.id]) && letter===q.answer) b.classList.add("correct");
+    b.disabled=!!selected;
+    b.innerHTML=`<span class="letter">${letter}</span><span>${option}</span>`;
+    b.addEventListener("click",()=>{
+      answers[q.id]=letter;
+      revealed[q.id]=false;
+      render();
+    });
+    choices.appendChild(b);
+  });
+  renderFeedback(q,selected);
+  $("prev").disabled=current===0;
+  $("prev").style.opacity=current===0?".45":"1";
+  $("next").textContent=current===questions.length-1?"Đến câu đầu ↺":"Câu tiếp theo →";
+  renderGrid(); stats();
+}
+$("prev").addEventListener("click",()=>{if(current>0){current--;render();}});
+$("next").addEventListener("click",()=>{current=(current+1)%questions.length;render();});
+$("shuffle").addEventListener("click",()=>{
+  order=shuffleArray(order);
+  shuffleOptions();
+  current=0;
+  render();
+});
+$("reveal").addEventListener("click",()=>{
+  const q=currentQuestion();
+  if(!answers[q.id]) revealed[q.id]=true;
+  render();
+});
+$("reset").addEventListener("click",()=>{
+  if(!confirm("Xóa toàn bộ câu đã trả lời và bắt đầu lại?")) return;
+  questions=originalQuestions.map(q=>({...q, options:q.options.slice()}));
+  order=questions.map((_,i)=>i);
+  answers={}; revealed={}; current=0; render();
+});
+document.addEventListener("keydown",e=>{
+  if(["1","2","3","4"].includes(e.key)){
+    const q=currentQuestion();
+    if(!answers[q.id]){
+      answers[q.id]=letters[Number(e.key)-1];
+      render();
+    }
+  }else if(e.key==="ArrowRight"){current=(current+1)%questions.length;render();}
+  else if(e.key==="ArrowLeft" && current>0){current--;render();}
+});
+render();
+</script>
+</body>
+</html>
