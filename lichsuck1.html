@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Lịch sử 11 – HKI 2026–2027</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#65728a;--line:#e2e8f0;--blue:#2457d6;--blue2:#eaf0ff;--green:#16834a;--greenbg:#e8f7ee;--red:#c63838;--redbg:#fff0f0;--gold:#9a6500}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf0ff 0,#f5f7fb 240px,var(--bg) 100%);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1050px;margin:0 auto;padding:28px 18px 60px}
+.hero{background:#172b57;color:#fff;border-radius:22px;padding:28px 30px;box-shadow:0 12px 35px #1c39701c}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:800;color:#b8caff}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:8px 0}
+.hero p{color:#d9e3ff;margin:8px 0 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{border:1px solid #ffffff40;border-radius:999px;padding:6px 12px;font-size:13px;color:#f0f4ff}
+.toolbar{position:sticky;top:0;z-index:5;background:#f3f6fbeb;backdrop-filter:blur(12px);padding:14px 0 10px;margin-bottom:10px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer}
+button:hover,.tab:hover{border-color:#9eb5f4;background:#f8faff}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button.primary:hover{background:#1948bd}
+button.subtle{background:var(--blue2);border-color:#d5e0ff;color:#2149a8}
+.tab.active{background:#172b57;color:#fff;border-color:#172b57}
+.note{font-size:13px;color:var(--muted);margin:8px 2px}
+.summary{display:none;background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;margin:14px 0;font-weight:700}
+.summary.show{display:block}.summary small{display:block;font-weight:500;color:var(--muted);margin-top:3px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 2px 12px}
+.section-title h2{font-size:21px;margin:0}.section-title span{font-size:13px;color:var(--muted)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 19px;margin:12px 0;box-shadow:0 3px 12px #24385c08}
+.qhead{display:flex;gap:12px;align-items:flex-start}
+.qnum{flex:0 0 auto;display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--blue2);color:#2149a8;font-weight:800}
+.qtext{font-weight:700;padding-top:4px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0 46px}
+.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;transition:.15s}
+.option:hover{background:#f8faff;border-color:#b7c8f5}
+.option input{margin-top:4px;accent-color:var(--blue)}
+.option.correct,.tfrow.correct{border-color:#8bd1a6;background:var(--greenbg)}
+.option.wrong,.tfrow.wrong{border-color:#efaaaa;background:var(--redbg)}
+.letter{font-weight:800;color:#42516d;min-width:18px}
+.feedback{margin:10px 0 0 46px;font-size:13px;font-weight:700}
+.good{color:var(--green)}.bad{color:var(--red)}.answer{color:var(--green)}
+.source{margin:14px 0 12px 46px;padding:12px 14px;border-left:3px solid #a8bdf5;background:#f7f9ff;border-radius:0 10px 10px 0;color:#4a5870;font-size:14px}
+.citation{font-size:12px;color:#78849a;margin:7px 0 0 46px}
+.tfrows{margin:12px 0 0 46px;display:grid;gap:9px}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.statement{font-size:14px}.tfchoices{display:flex;gap:7px;white-space:nowrap}
+.tfchoices label{display:flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:13px;cursor:pointer}
+.tfchoices input{accent-color:var(--blue)}
+.hidden{display:none!important}
+.footer{text-align:center;color:#78849a;font-size:12px;margin-top:28px}
+@media(max-width:700px){.wrap{padding:15px 12px 40px}.hero{padding:22px 19px}.options{grid-template-columns:1fr;margin-left:0}.source,.citation,.tfrows,.feedback{margin-left:0}.tfrow{grid-template-columns:1fr}.tfchoices{justify-content:flex-start}.qcard{padding:15px}.section-title{align-items:flex-start;flex-direction:column}}
+@media print{body{background:#fff}.toolbar{position:static}.hero{box-shadow:none}.qcard{break-inside:avoid;box-shadow:none}.controls{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Bộ ôn tập tương tác</div>
+  <h1>LỊCH SỬ 11 – KIỂM TRA HỌC KÌ I</h1>
+  <p>Phạm vi: Bài 2 đến Bài 4 · Chỉ gồm trắc nghiệm nhiều lựa chọn và trắc nghiệm đúng/sai.</p>
+  <div class="stats"><span class="pill">33 câu chọn A–B–C–D</span><span class="pill">4 câu đúng/sai · 16 ý</span><span class="pill">Tổng 49 ý chấm điểm</span></div>
+</header>
+
+<div class="toolbar">
+  <div class="controls">
+    <button class="tab active" data-filter="all">Tất cả</button>
+    <button class="tab" data-filter="mc">Chọn đáp án</button>
+    <button class="tab" data-filter="tf">Đúng / Sai</button>
+    <button class="primary" id="grade">Chấm điểm</button>
+    <button class="subtle" id="showAnswers">Hiện đáp án</button>
+    <button id="shuffle">Đảo câu hỏi</button>
+    <button id="reset">Làm lại</button>
+  </div>
+  <div class="note">Chọn đáp án trực tiếp trên màn hình. Có thể lọc từng dạng bài; nút “Đảo câu hỏi” sẽ xáo trộn thứ tự câu trong từng phần.</div>
+</div>
+
+<div id="summary" class="summary"></div>
+<section id="mcSection">
+  <div class="section-title"><h2>Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2><span>Chọn một đáp án đúng cho mỗi câu.</span></div>
+  <div id="mcList"></div>
+</section>
+<section id="tfSection">
+  <div class="section-title"><h2>Phần II. Trắc nghiệm đúng / sai</h2><span>Mỗi câu gồm 4 nhận định a, b, c, d.</span></div>
+  <div id="tfList"></div>
+</section>
+<div class="footer">Nội dung được trích từ đề cương Lịch sử 11 HKI 2026–2027. Phần tự luận đã được loại bỏ.</div>
+</div>
+
+<script>
+const mcData = [{"id": 1, "q": "Đầu thế kỉ XIX, các nước Mĩ Latinh giành độc lập từ tay thực dân", "opts": [["A", "Tây Ban Nha và Bồ Đào Nha."], ["B", "Anh và đế quốc Mĩ."], ["C", "Tây Ban Nha và Pháp."], ["D", "Pháp và Đức."]], "answer": "A"}, {"id": 2, "q": "Một trong những thách thức mà chủ nghĩa tư bản hiện đại phải đối mặt là", "opts": [["A", "Tiềm ẩn nguy cơ khủng hoảng tài chính mang tính toàn cầu."], ["B", "Sức sản xuất của các ngành kinh tế ngày càng cao."], ["C", "Khoa học công nghệ phát triển và ngày càng mở rộng."], ["D", "Lực lượng lao động có chất lượng ngày càng cao."]], "answer": "A"}, {"id": 3, "q": "Chủ nghĩa tư bản được xác lập đầu tiên trên thế giới ở", "opts": [["A", "Châu Âu và Bắc Mĩ."], ["B", "Tây Âu và Châu Á."], ["C", "Bắc Mĩ và Nam Á."], ["D", "Châu Á và Châu Phi."]], "answer": "A"}, {"id": 4, "q": "Một trong những đặc điểm cơ bản của chủ nghĩa tư bản hiện đại là", "opts": [["A", "Bước đầu xuất khẩu tư bản."], ["B", "Xuất hiện độc quyền nhà nước."], ["C", "Bước đầu xâm lược thuộc địa."], ["D", "Xuất hiện tư bản tài chính."]], "answer": "B"}, {"id": 5, "q": "Sự xác lập của chủ nghĩa tư bản ở châu Âu và Bắc Mĩ thế kỉ XVII–XIX có điểm chung là", "opts": [["A", "Thiết lập chế độ quân chủ lập hiến."], ["B", "Thiết lập chế độ cộng hòa."], ["C", "Lật đổ chế độ thực dân."], ["D", "Do giai cấp tư sản lãnh đạo."]], "answer": "D"}, {"id": 6, "q": "Sự khác biệt giữa chủ nghĩa tư bản tự do cạnh tranh và chủ nghĩa tư bản độc quyền xuất phát từ", "opts": [["A", "Sự phát triển kinh tế và công nghiệp."], ["B", "Sự cạnh tranh và chiến lược kinh doanh."], ["C", "Sự bất ổn định, phân hóa giàu nghèo."], ["D", "Sự tập trung tài sản và quyền lực."]], "answer": "D"}, {"id": 7, "q": "Chủ nghĩa đế quốc ra đời từ cuối thế kỉ XIX đầu thế kỉ XX là hệ quả trực tiếp của quá trình", "opts": [["A", "Xâm lược thuộc địa."], ["B", "Giao lưu buôn bán."], ["C", "Toàn cầu hóa."], ["D", "Hợp tác kinh tế."]], "answer": "A"}, {"id": 8, "q": "Quốc gia nào sau đây khởi đầu cuộc Cách mạng công nghiệp ở thế kỉ XVIII?", "opts": [["A", "Pháp."], ["B", "Đức."], ["C", "I-ta-li-a."], ["D", "Anh."]], "answer": "D"}, {"id": 9, "q": "Lĩnh vực nào sau đây là tiềm năng phát triển của chủ nghĩa tư bản hiện đại?", "opts": [["A", "Quân sự, văn hóa."], ["B", "Văn hóa – giáo dục."], ["C", "Chính trị, ngoại giao."], ["D", "Khoa học – công nghệ."]], "answer": "D"}, {"id": 10, "q": "Nội dung nào sau đây là thách thức mà chủ nghĩa tư bản hiện đại phải đối mặt?", "opts": [["A", "Nguồn nhân công ngày càng cạn kiệt."], ["B", "Giao lưu kinh tế quốc tế ngày càng tăng."], ["C", "Mâu thuẫn xã hội ngày càng gia tăng."], ["D", "Sự ra đời các tổ chức liên kết khu vực."]], "answer": "C"}, {"id": 11, "q": "Nội dung nào sau đây phản ánh đúng ý nghĩa của Cách mạng Tân Hợi (1911) ở Trung Quốc?", "opts": [["A", "Lật đổ ách thống trị của các nước đế quốc."], ["B", "Xóa bỏ hoàn toàn tàn dư phong kiến lỗi thời."], ["C", "Mở đường cho chủ nghĩa tư bản phát triển."], ["D", "Giải quyết triệt để vấn đề ruộng đất cho nông dân."]], "answer": "C"}, {"id": 12, "q": "Chính sách xâm lược và mở rộng thuộc địa của các nước tư bản nhằm mục đích đáp ứng nhu cầu", "opts": [["A", "Phát triển khoa học – kĩ thuật."], ["B", "Giải quyết tình trạng thất nghiệp."], ["C", "Thu hút nguồn vốn đầu tư bên ngoài."], ["D", "Nguyên liệu và nguồn nhân công."]], "answer": "D"}, {"id": 13, "q": "Sau Cách mạng tháng Mười Nga, nhiệm vụ hàng đầu của chính quyền Xô viết là", "opts": [["A", "Đập tan bộ máy nhà nước cũ, xây dựng bộ máy nhà nước mới."], ["B", "Hàn gắn vết thương chiến tranh, khôi phục và phát triển kinh tế."], ["C", "Khôi phục và phát triển kinh tế, chống lại thù trong giặc ngoài."], ["D", "Tiến hành công nghiệp hóa, hiện đại hóa tiến lên chủ nghĩa xã hội."]], "answer": "A"}, {"id": 14, "q": "Một trong những tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết năm 1922 là", "opts": [["A", "Sự bình đẳng về mọi mặt."], ["B", "Phân biệt về tôn giáo."], ["C", "Thống nhất về văn hóa."], ["D", "Phân biệt về chủng tộc."]], "answer": "A"}, {"id": 15, "q": "Nguyên nhân quan trọng dẫn đến thắng lợi của các nước Cộng hòa xã hội chủ nghĩa trên đất nước Xô viết trong cuộc chiến chống thù trong, giặc ngoài là", "opts": [["A", "Sự đoàn kết, giúp đỡ nhau."], ["B", "Sự ủng hộ từ bên ngoài."], ["C", "Có sức mạnh về ngoại giao."], ["D", "Có sự ủng hộ của Mỹ."]], "answer": "A"}, {"id": 16, "q": "Ngay sau khi thành lập (1917), chính quyền Xô viết ở Nga do Lê-nin đứng đầu đã", "opts": [["A", "Ban hành “Sắc lệnh hoà bình” và “Sắc lệnh ruộng đất”."], ["B", "Giúp đỡ các nước xã hội chủ nghĩa xây dựng đất nước."], ["C", "Tiến hành công cuộc cải tổ toàn diện đất nước."], ["D", "Lãnh đạo nhân dân lật đổ chế độ Nga hoàng."]], "answer": "A"}, {"id": 17, "q": "Quốc gia nào sau đây đã thành lập nhà nước chuyên chính vô sản đầu tiên trên thế giới?", "opts": [["A", "Trung Quốc."], ["B", "Pháp."], ["C", "Liên Xô."], ["D", "Mĩ."]], "answer": "C"}, {"id": 18, "q": "Năm 1924, Hiến pháp đầu tiên của Liên Xô đã", "opts": [["A", "Hoàn thành quá trình thành lập nhà nước Liên Xô."], ["B", "Kết thúc cuộc chiến tranh bảo vệ tổ quốc."], ["C", "Giải quyết yêu cầu hòa bình cho nhân dân."], ["D", "Giải quyết vấn đề ruộng đất cho nông dân."]], "answer": "A"}, {"id": 19, "q": "Khi mới thành lập, Liên bang Cộng hòa xã hội chủ nghĩa Xô viết gồm 4 nước Cộng hòa là", "opts": [["A", "Nga, U-crai-na, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ."], ["B", "Nga, Hung-ga-ri, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ."], ["C", "Nga, Hung-ga-ri, Bung-ra-ri và Ngoại Cáp-ca-dơ."], ["D", "Liên Xô, Hung-ga-ri, Bung-ra-ri và Ngoại Cáp-ca-dơ."]], "answer": "A"}, {"id": 20, "q": "Đối với Liên Xô, sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết không có ý nghĩa nào sau đây?", "opts": [["A", "Thể hiện sức mạnh đoàn kết, giúp đỡ nhau giữa các dân tộc Xô viết."], ["B", "Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết."], ["C", "Tăng cường vị thế của Nhà nước Liên Xô trên trường quốc tế."], ["D", "Tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa trên thế giới."]], "answer": "D"}, {"id": 21, "q": "Thắng lợi của Hồng quân Liên Xô đã tạo điều kiện cho sự ra đời của nhà nước dân chủ nhân dân ở các nước", "opts": [["A", "Đông Âu."], ["B", "Tây Âu."], ["C", "Nam Âu."], ["D", "Bắc Âu."]], "answer": "A"}, {"id": 22, "q": "Nhận xét nào sau đây là đúng về tình hình kinh tế – xã hội các nước Đông Âu từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX?", "opts": [["A", "Phát triển, đạt nhiều thành tựu."], ["B", "Khủng hoảng trầm trọng."], ["C", "Phát triển xen lẫn suy thoái."], ["D", "Phát triển thần kì."]], "answer": "A"}, {"id": 23, "q": "Quốc gia nào sau đây ở châu Á chọn con đường phát triển lên chủ nghĩa xã hội?", "opts": [["A", "Trung Quốc."], ["B", "Nhật Bản."], ["C", "Thái Lan."], ["D", "Hàn Quốc."]], "answer": "A"}, {"id": 24, "q": "Nhiệm vụ chủ yếu của các nước Đông Âu từ năm 1950 đến đầu những năm 70 của thế kỉ XX là", "opts": [["A", "Xây dựng chủ nghĩa xã hội."], ["B", "Lật đổ chế độ quân chủ chuyên chế."], ["C", "Đánh bại chủ nghĩa phát xít."], ["D", "Lật đổ chế độ thực dân kiểu mới."]], "answer": "A"}, {"id": 25, "q": "Tháng 12-1975, nhà nước nào sau đây được thành lập và đi lên xây dựng chủ nghĩa xã hội?", "opts": [["A", "Cộng hòa nhân dân Trung Hoa."], ["B", "Cộng hòa Inđônêxia."], ["C", "Cộng hòa Dân chủ nhân dân Lào."], ["D", "Cộng hòa Nhân dân Campuchia."]], "answer": "C"}, {"id": 26, "q": "Trong những năm 1944–1945, quốc gia nào sau đây ở Đông Âu thành lập chính quyền dân chủ nhân dân?", "opts": [["A", "Ba Lan."], ["B", "Angiêri."], ["C", "Cu Ba."], ["D", "Nhật Bản."]], "answer": "A"}, {"id": 27, "q": "Năm 1948, ở châu Á, quốc gia nào sau đây đi lên xây dựng chủ nghĩa xã hội?", "opts": [["A", "Triều Tiên."], ["B", "Cu Ba."], ["C", "Việt Nam."], ["D", "Lào."]], "answer": "A"}, {"id": 28, "q": "Năm 1949, ở châu Á, quốc gia nào sau đây đi lên xây dựng chủ nghĩa xã hội?", "opts": [["A", "Triều Tiên."], ["B", "Cu Ba."], ["C", "Trung Quốc."], ["D", "Lào."]], "answer": "C"}, {"id": 29, "q": "Trong công cuộc cải cách, mở cửa (12/1978), Trung Quốc xác định lấy phát triển lĩnh vực nào làm trung tâm?", "opts": [["A", "Kinh tế."], ["B", "Chính trị."], ["C", "Quân sự."], ["D", "Văn hóa."]], "answer": "A"}, {"id": 30, "q": "Nguyên nhân khách quan dẫn đến sự sụp đổ chủ nghĩa xã hội ở Liên Xô và Đông Âu là", "opts": [["A", "Đường lối lãnh đạo chủ quan, duy ý chí."], ["B", "Chưa khai thác tốt thành tựu khoa học kĩ thuật."], ["C", "Công cuộc cải tổ đất nước có nhiều sai lầm."], ["D", "Sự chống phá quyết liệt của các thế lực thù địch."]], "answer": "D"}, {"id": 31, "q": "Một trong những nguyên nhân chủ quan dẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là", "opts": [["A", "Sự chống phá của các thế lực thù địch."], ["B", "Đường lối lãnh đạo chủ quan, duy ý chí."], ["C", "Không chịu tiến hành cải tổ đất nước."], ["D", "Niềm tin của các tầng lớp nhân dân suy giảm."]], "answer": "B"}, {"id": 32, "q": "Từ những năm 80 của thế kỉ XX, các nước Đông Âu lâm vào thời kì suy thoái, khủng hoảng trầm trọng về", "opts": [["A", "Văn hóa, giáo dục."], ["B", "Chính trị, quân sự."], ["C", "Quốc phòng an ninh."], ["D", "Kinh tế, xã hội."]], "answer": "D"}, {"id": 33, "q": "Sau Chiến tranh thế giới thứ hai, chủ nghĩa xã hội từ phạm vi một nước đã", "opts": [["A", "Trở thành một hệ thống trên thế giới."], ["B", "Trở thành siêu cường số một thế giới."], ["C", "Bị xóa bỏ hoàn toàn trên thế giới."], ["D", "Lan rộng sang các nước ở Tây Âu."]], "answer": "A"}];
+const tfData = [{"id": 1, "source": "“Mỗi trẻ em sinh ra ở Cu-ba, khi lên 5 tuổi, đều có quyền bắt đầu những năm tháng đi học hoàn toàn miễn phí. Học xong mẫu giáo, các em sẽ được chuyển sang học tại một trường tiểu học. Phổ cập giáo dục áp dụng với mọi trẻ em từ 6 tuổi tới hết cấp hai cơ bản (thường là 15 tuổi). Giáo dục, gồm cả giáo dục đại học đều miễn phí với mọi công dân Cu-ba, không phân biệt giàu nghèo hay thành phần xã hội. Ngày nay, chế độ giáo dục bắt buộc ở Cu-ba là từ mẫu giáo đến lớp 9. Cu-ba đứng số 1 thế giới về tỉ lệ đầu tư ngân sách cho giáo dục, chiếm tới 13% GDP. UNESCO xếp Cu-ba là nước có hệ thống giáo dục tốt nhất khu vực Mĩ Latinh...”", "citation": "Theo Tạp chí Mặt trận, “Cu-ba và hệ thống phúc lợi xã hội thuộc top đầu thế giới”, 10/8/2018.", "statements": ["Hệ thống giáo dục miễn phí luôn là ưu tiên hàng đầu của Cu-ba, thể hiện tính ưu việt của chủ nghĩa xã hội.", "Cu-ba thực hiện chính sách giáo dục bắt buộc đối với mọi trẻ em đến hết cấp hai cơ bản.", "Do có nền kinh tế phát triển hàng đầu khu vực Mĩ Latinh nên Cu-ba có điều kiện tốt nhất đầu tư cho giáo dục.", "Giáo dục Cu-ba được cộng đồng quốc tế đánh giá cao về chất lượng đào tạo."], "answers": ["Đ", "Đ", "S", "Đ"]}, {"id": 2, "source": "“Liên Xô là nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức – Ý – Nhật, chẳng những bảo vệ được nhà nước Xô Viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”.", "citation": "Hồ Chí Minh, “Cách mạng tháng Mười vĩ đại mở ra con đường giải phóng cho các dân tộc”, Toàn tập, Tập 15, 2011, tr. 388–389.", "statements": ["Liên Xô là nhà nước chuyên chính vô sản duy nhất trên thế giới.", "Vừa mới ra đời, Liên Xô đã đánh thắng cuộc can thiệp vũ trang của liên quân 14 nước đế quốc.", "Liên Xô đánh thắng phát xít Nhật ở châu Á là điều kiện khách quan thuận lợi để nhân dân Việt Nam giành thắng lợi trong Cách mạng tháng Tám năm 1945.", "Cứu cả loài người thoát khỏi ách nô lệ chủ nghĩa phát xít là trách nhiệm của Liên Xô."], "answers": ["S", "Đ", "Đ", "S"]}, {"id": 3, "source": "“Vào một đêm lạnh giá cuối năm 1991, Liên bang Cộng hòa Xã hội chủ nghĩa Xô viết (Liên Xô) chấm dứt sự tồn tại. Các thế lực tư bản và phản động hý hửng vội vàng có thể kết liễu chủ nghĩa xã hội bằng ‘chiến thắng không cần chiến tranh’ để chủ nghĩa tư bản trở thành ‘điểm đến cuối cùng của lịch sử’... Sự thật thì hoàn toàn khác hẳn!”", "citation": "Trích Báo điện tử Đảng Cộng sản Việt Nam, “Chủ nghĩa xã hội: Một tất yếu của lịch sử thế giới”, 31/12/2021.", "statements": ["Cuối năm 1991, Liên bang Cộng hòa Xã hội chủ nghĩa Xô viết (Liên Xô) tan rã.", "Sự tan rã của chủ nghĩa xã hội ở Liên Xô là sự sụp đổ của một lí tưởng xã hội chủ nghĩa.", "Chủ nghĩa tư bản hiện nay trở thành một cực duy nhất trong quan hệ quốc tế.", "Những thành tựu trong công cuộc đổi mới, cải cách hiện nay của các nước ở châu Á, khu vực Mĩ Latinh là cơ sở vững chắc chứng minh chủ nghĩa xã hội có sức sống, triển vọng thực sự trên thế giới."], "answers": ["Đ", "S", "S", "Đ"]}, {"id": 4, "source": "“Năm 2020, 75% thành phố của Trung Quốc với dân số 500 nghìn người trở lên có đường sắt cao tốc. Đến cuối năm 2021, tổng chiều dài đường sắt của Trung Quốc đã lên đến 150 nghìn km, bao gồm 40 nghìn km đường sắt cao tốc. Đường sắt cao tốc Trung Quốc hiện chiếm 66,3% tổng chiều dài đường sắt cao tốc trên toàn thế giới.”", "citation": "Theo Tạp chí Giao thông vận tải, “Trung Quốc đã trở thành cường quốc đường sắt cao tốc như thế nào?”.", "statements": ["Hiện nay, Trung Quốc là quốc gia có mạng lưới đường sắt cao tốc phát triển nhất thế giới.", "Tổng chiều dài đường sắt cao tốc của Trung Quốc nhiều hơn tổng chiều dài đường sắt cao tốc của Tây Ban Nha, Anh, Mĩ cộng lại.", "Đoạn trích phản ánh một trong những thành tựu nổi bật về khoa học – kĩ thuật và phát triển cơ sở hạ tầng của Trung Quốc hiện nay.", "Năm 2020, toàn bộ các thành phố của Trung Quốc đều có hệ thống đường sắt cao tốc bao phủ."], "answers": ["Đ", "Đ", "Đ", "S"]}];
+let mcOrder = [...mcData], tfOrder = [...tfData], filter = "all", revealed = false, graded = false;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffleArray = arr => { for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; };
+
+function renderMC(){
+  document.getElementById("mcList").innerHTML = mcOrder.map(q => `
+    <article class="qcard mc-card" data-id="${q.id}">
+      <div class="qhead"><span class="qnum">${q.id}</span><div class="qtext">Câu ${q.id}. ${esc(q.q)}</div></div>
+      <div class="options">
+        ${q.opts.map(([letter,text])=>`<label class="option" data-letter="${letter}">
+          <input type="radio" name="mc${q.id}" value="${letter}" aria-label="Câu ${q.id}, đáp án ${letter}">
+          <span class="letter">${letter}.</span><span>${esc(text)}</span>
+        </label>`).join("")}
+      </div>
+      <div class="feedback" id="mc-feedback-${q.id}"></div>
+    </article>`).join("");
+}
+function renderTF(){
+  document.getElementById("tfList").innerHTML = tfOrder.map(q => `
+    <article class="qcard tf-card" data-id="${q.id}">
+      <div class="qhead"><span class="qnum">${q.id}</span><div class="qtext">Câu ${q.id}. Đọc đoạn tư liệu sau đây:</div></div>
+      <div class="source">${esc(q.source)}</div>
+      <div class="citation">${esc(q.citation)}</div>
+      <div class="tfrows">
+        ${q.statements.map((s,i)=>`<div class="tfrow" data-index="${i}">
+          <div class="statement"><strong>${"abcd"[i]}.</strong> ${esc(s)}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="tf${q.id}_${i}" value="Đ"> Đúng</label>
+            <label><input type="radio" name="tf${q.id}_${i}" value="S"> Sai</label>
+          </div>
+        </div>`).join("")}
+      </div>
+      <div class="feedback" id="tf-feedback-${q.id}"></div>
+    </article>`).join("");
+}
+function render(){renderMC();renderTF();applyFilter();if(revealed||graded) showKey();}
+
+function applyFilter(){
+  document.getElementById("mcSection").classList.toggle("hidden",filter==="tf");
+  document.getElementById("tfSection").classList.toggle("hidden",filter==="mc");
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;applyFilter();}));
+
+function clearFeedback(){
+  document.querySelectorAll(".option,.tfrow").forEach(el=>el.classList.remove("correct","wrong"));
+  document.querySelectorAll(".feedback").forEach(el=>el.textContent="");
+}
+function showKey(){
+  clearFeedback();
+  mcData.forEach(q=>{
+    const card=document.querySelector(`.mc-card[data-id="${q.id}"]`); if(!card)return;
+    card.querySelectorAll(".option").forEach(el=>{if(el.dataset.letter===q.answer)el.classList.add("correct");});
+    const selected=card.querySelector(`input[name="mc${q.id}"]:checked`);
+    const fb=document.getElementById(`mc-feedback-${q.id}`);
+    fb.innerHTML=`<span class="answer">Đáp án: ${q.answer}</span>`+(selected&&selected.value!==q.answer?` · <span class="bad">Bạn chọn ${selected.value}</span>`:"");
+  });
+  tfData.forEach(q=>{
+    const card=document.querySelector(`.tf-card[data-id="${q.id}"]`); if(!card)return;
+    q.answers.forEach((a,i)=>{
+      const row=card.querySelector(`.tfrow[data-index="${i}"]`);
+      row.classList.add("correct");
+      const selected=row.querySelector("input:checked");
+      if(selected&&selected.value!==a){row.classList.remove("correct");row.classList.add("wrong");}
+    });
+    document.getElementById(`tf-feedback-${q.id}`).innerHTML=`<span class="answer">Đáp án: ${q.answers.map((a,i)=>"abcd"[i]+"–"+a).join(" · ")}</span>`;
+  });
+}
+function grade(){
+  let correct=0,total=mcData.length+tfData.reduce((n,q)=>n+q.answers.length,0),answered=0;
+  mcData.forEach(q=>{
+    const selected=document.querySelector(`input[name="mc${q.id}"]:checked`);
+    if(selected){answered++;if(selected.value===q.answer)correct++;}
+  });
+  tfData.forEach(q=>q.answers.forEach((a,i)=>{
+    const selected=document.querySelector(`input[name="tf${q.id}_${i}"]:checked`);
+    if(selected){answered++;if(selected.value===a)correct++;}
+  }));
+  graded=true;revealed=true;showKey();
+  const pct=Math.round(correct/total*100);
+  const summary=document.getElementById("summary");
+  summary.classList.add("show");
+  summary.innerHTML=`Kết quả: ${correct}/${total} ý đúng (${pct}%).<small>Đã trả lời ${answered}/${total} ý. Các câu/ý chưa chọn được tính là chưa đúng. Đáp án đúng đã được tô xanh; lựa chọn sai được tô đỏ.</small>`;
+  summary.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.getElementById("grade").addEventListener("click",grade);
+document.getElementById("showAnswers").addEventListener("click",()=>{revealed=true;showKey();document.getElementById("summary").classList.add("show");document.getElementById("summary").innerHTML=`Đã hiển thị đáp án đúng.<small>Phần đáp án trắc nghiệm A–D được bổ sung để tự luyện vì bản đề cương không kèm đáp án cho phần này. Đáp án đúng/sai lấy theo ký hiệu đáp án có sẵn trong đề cương.</small>`;});
+document.getElementById("shuffle").addEventListener("click",()=>{mcOrder=shuffleArray([...mcOrder]);tfOrder=shuffleArray([...tfOrder]);revealed=false;graded=false;document.getElementById("summary").classList.remove("show");render();window.scrollTo({top:0,behavior:"smooth"});});
+document.getElementById("reset").addEventListener("click",()=>{revealed=false;graded=false;document.getElementById("summary").classList.remove("show");render();});
+render();
+</script>
+</body>
+</html>
