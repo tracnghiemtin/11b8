@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập trắc nghiệm Tin học | Bài 7–16</title>
+<style>
+:root{
+  --bg:#08090d;--panel:#11131b;--panel2:#171a24;--line:#292d3b;
+  --red:#ff344f;--red2:#b51f36;--text:#f2f4f8;--muted:#9aa3b5;
+  --green:#35d49a;--gold:#f4c76a;--blue:#72a7ff;--shadow:0 18px 60px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+ radial-gradient(ellipse at 10% 0%,rgba(181,31,54,.16),transparent 35%),
+ radial-gradient(ellipse at 95% 15%,rgba(48,88,150,.10),transparent 30%),var(--bg);
+ color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:22px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#ff435b,#84152b);display:grid;place-items:center;font-weight:900;box-shadow:0 0 28px rgba(255,52,79,.24);letter-spacing:-1px}
+.brand h1{font-size:16px;margin:0;letter-spacing:1.5px}
+.brand p{font-size:11px;color:var(--muted);margin:4px 0 0;letter-spacing:1.3px}
+.status{display:flex;align-items:center;gap:9px;border:1px solid #1d473b;background:rgba(28,105,78,.12);padding:9px 13px;border-radius:999px;color:#9df0cf;font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}
+.sidebar,.maincard,.stat,.panel{background:linear-gradient(180deg,rgba(20,23,33,.96),rgba(14,16,23,.96));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.sidebar{padding:17px;height:max-content;position:sticky;top:18px}
+.side-title{font-size:10px;color:#70798b;letter-spacing:1.8px;font-weight:800;margin:7px 8px 12px}
+.lesson-list{display:grid;gap:7px}
+.lesson-btn{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#c7cedb;padding:11px 12px;border-radius:11px;display:flex;gap:10px;align-items:center;transition:.18s}
+.lesson-btn:hover{background:#1a1e2a;border-color:#34394a;color:#fff}
+.lesson-btn.active{background:rgba(255,52,79,.12);border-color:rgba(255,52,79,.5);color:#fff}
+.lesson-num{width:28px;height:28px;border-radius:8px;background:#242936;display:grid;place-items:center;font-size:11px;font-weight:800;color:#d7deeb;flex:none}
+.lesson-btn.active .lesson-num{background:var(--red);color:white}
+.lesson-name{font-size:12px;line-height:1.35}
+.side-actions{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:grid;gap:8px}
+.side-action{border:1px solid #34394a;background:#171b26;color:#dce2ee;border-radius:10px;padding:10px;font-size:12px;text-align:left}
+.side-action:hover{border-color:var(--red);color:#fff}
+.main{min-width:0}
+.hero{padding:24px 25px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;right:-85px;top:-125px;border:1px solid rgba(255,52,79,.24);border-radius:50%;box-shadow:0 0 0 24px rgba(255,52,79,.025),0 0 0 50px rgba(255,52,79,.018)}
+.eyebrow{font-size:10px;color:#ff8796;letter-spacing:2px;font-weight:800}
+.hero h2{font-size:clamp(24px,3vw,34px);margin:10px 0 7px;letter-spacing:-.8px}
+.hero p{color:var(--muted);font-size:13px;line-height:1.6;max-width:760px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;max-width:620px}
+.stat{padding:12px 14px;border-radius:12px;box-shadow:none;background:#141823}
+.stat strong{display:block;font-size:21px}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:.8px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:#141823;color:#cbd3e1;border-radius:10px;padding:9px 12px;font-size:12px}
+.pill.active{border-color:rgba(255,52,79,.6);background:rgba(255,52,79,.13);color:#fff}
+.primary{border:0;background:linear-gradient(135deg,var(--red),#c21f3b);color:#fff;border-radius:10px;padding:10px 16px;font-weight:800;font-size:12px;box-shadow:0 8px 22px rgba(255,52,79,.18)}
+.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.secondary{border:1px solid #3b4050;background:#1a1e2a;color:#e4e8f0;border-radius:10px;padding:10px 14px;font-size:12px}
+.secondary:hover{border-color:#6d7588}
+.settings{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:11px}
+.settings label{display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--red)}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:15px}
+.maincard{padding:22px;min-height:480px}
+.question-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10px;color:#ff9aa8;background:rgba(255,52,79,.12);border:1px solid rgba(255,52,79,.26);padding:6px 9px;border-radius:999px;font-weight:800;letter-spacing:.5px}
+.tag.neutral{color:#aab5c7;background:#1a1e2a;border-color:#303648}
+.timer{font-variant-numeric:tabular-nums;color:#c6cfdd;font-size:12px;background:#171b26;border:1px solid #303648;padding:8px 11px;border-radius:9px}
+.progress{height:6px;background:#262b38;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red2),#ff6b7d);border-radius:99px;transition:width .25s}
+.question-text{font-size:clamp(17px,2vw,21px);line-height:1.5;font-weight:750;letter-spacing:-.2px;margin:0 0 19px}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:13px 14px;background:#171b26;border:1px solid #303648;color:#e2e7f0;border-radius:12px;transition:.16s;line-height:1.5;font-size:13px}
+.option:hover{border-color:#737e95;background:#1b2030}
+.option.selected{border-color:var(--red);background:rgba(255,52,79,.10);box-shadow:inset 0 0 0 1px rgba(255,52,79,.12)}
+.option.correct{border-color:var(--green);background:rgba(53,212,154,.10)}
+.option.wrong{border-color:#ff6477;background:rgba(255,52,79,.12)}
+.option:disabled{cursor:default}
+.letter{width:26px;height:26px;border-radius:8px;background:#2a3040;color:#f0f3f8;display:grid;place-items:center;font-size:11px;font-weight:900;flex:none}
+.option.selected .letter{background:var(--red)}
+.option.correct .letter{background:#16875e}
+.feedback{display:none;margin-top:16px;padding:13px 15px;border-radius:12px;border:1px solid #394153;background:#171c28;font-size:12px;line-height:1.6;color:#dbe2ee}
+.feedback.show{display:block}
+.feedback.good{border-color:rgba(53,212,154,.5)}
+.feedback.bad{border-color:rgba(255,100,119,.55)}
+.feedback strong{display:block;margin-bottom:4px;color:#fff}
+.feedback small{display:block;color:#9ca7b9;margin-top:6px}
+.question-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.action-left,.action-right{display:flex;gap:8px;flex-wrap:wrap}
+.flag{border:1px solid #44404a;background:#1d1c24;color:#f2d28a;border-radius:9px;padding:9px 11px;font-size:11px}
+.flag.marked{border-color:#a57d32;background:rgba(244,199,106,.12)}
+.palette{padding:17px;height:max-content}
+.palette h3{font-size:12px;margin:2px 0 4px}
+.palette p{font-size:10px;color:var(--muted);margin:0 0 13px}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pnum{aspect-ratio:1;border:1px solid #33394a;background:#191d29;color:#bac3d2;border-radius:8px;font-size:10px}
+.pnum.current{border-color:var(--red);color:#fff;background:rgba(255,52,79,.16)}
+.pnum.answered{border-color:#3c9d7b;background:rgba(53,212,154,.12);color:#b8f4dc}
+.pnum.flagged:after{content:"•";color:var(--gold);font-size:14px;margin-left:2px}
+.palette-legend{display:grid;gap:7px;margin-top:15px;font-size:10px;color:var(--muted)}
+.legend{display:flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:3px;background:#191d29;border:1px solid #33394a}
+.legend i.done{background:rgba(53,212,154,.4);border-color:#3c9d7b}
+.legend i.mark{background:rgba(244,199,106,.3);border-color:#a57d32}
+.welcome{padding:28px}
+.welcome h3{font-size:20px;margin:0 0 9px}
+.welcome p{font-size:13px;color:var(--muted);line-height:1.7}
+.welcome-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.welcome-card{background:#171b26;border:1px solid #303648;border-radius:13px;padding:15px}
+.welcome-card b{display:block;font-size:13px;margin-bottom:6px}
+.welcome-card span{font-size:11px;color:var(--muted);line-height:1.5}
+.result{padding:26px}
+.score-ring{width:116px;height:116px;border-radius:50%;border:7px solid rgba(53,212,154,.25);display:grid;place-items:center;margin:10px auto 18px;background:rgba(53,212,154,.06)}
+.score-ring strong{font-size:27px}
+.result h3{text-align:center;font-size:23px;margin:0}
+.result-sub{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 20px}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.result-stat{background:#171b26;border:1px solid #303648;border-radius:11px;padding:12px;text-align:center}
+.result-stat b{display:block;font-size:19px}
+.result-stat span{font-size:10px;color:var(--muted)}
+.wrong-list{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+.wrong-item{padding:10px 0;border-bottom:1px solid #262b38;font-size:12px;line-height:1.5}
+.wrong-item span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.disclaimer{margin-top:18px;color:#8e98aa;font-size:10px;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+.hidden{display:none!important}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:static}.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-grid{grid-template-columns:1fr}.palette{order:-1}.palette-grid{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:600px){.app{padding:12px}.topbar{align-items:flex-start}.status{font-size:10px}.hero{padding:20px}.stats{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:17px}.lesson-list{grid-template-columns:1fr 1fr}.maincard{padding:16px}.palette-grid{grid-template-columns:repeat(8,1fr)}.welcome-grid{grid-template-columns:1fr}.question-actions{align-items:stretch}.action-left,.action-right{width:100%}.action-left button,.action-right button{flex:1}.toolbar{align-items:stretch}.toolbar-left,.toolbar-right{width:100%}.primary{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Q</div>
+      <div><h1>TIN HỌC // QUIZ LAB</h1><p>LUYỆN TẬP TRẮC NGHIỆM • BÀI 07–16</p></div>
+    </div>
+    <div class="status"><span class="dot"></span> HỆ THỐNG SẴN SÀNG</div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">CHỌN NỘI DUNG ÔN TẬP</div>
+      <div class="lesson-list" id="lessonList">
+        <button class="lesson-btn active" data-lesson="all"><span class="lesson-num">ALL</span><span class="lesson-name">Ôn tập tổng hợp</span></button>
+      </div>
+      <div class="side-actions">
+        <button class="side-action" id="reviewWrongBtn">↻ Ôn lại câu làm sai</button>
+        <button class="side-action" id="reviewFlagBtn">⚑ Câu đã đánh dấu</button>
+        <button class="side-action" id="resetBtn">⟲ Xóa tiến độ phiên này</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero panel">
+        <div class="eyebrow">BỘ ÔN TẬP TƯƠNG TÁC</div>
+        <h2>Ôn chắc kiến thức.<br>Vững vàng trước bài kiểm tra.</h2>
+        <p>Chọn từng bài để luyện tập hoặc làm đề tổng hợp. Website chạy trực tiếp trên trình duyệt, không cần cài đặt và không cần kết nối Internet.</p>
+        <div class="stats">
+          <div class="stat"><strong id="totalQuestions">80</strong><span>CÂU HỎI</span></div>
+          <div class="stat"><strong>10</strong><span>BÀI HỌC</span></div>
+          <div class="stat"><strong id="answeredStat">0</strong><span>ĐÃ TRẢ LỜI</span></div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button class="pill active" id="practiceMode">Luyện tập</button>
+          <button class="pill" id="examMode">Kiểm tra tổng hợp (tối đa 40 câu)</button>
+        </div>
+        <div class="toolbar-right">
+          <div class="settings">
+            <label><input type="checkbox" id="shuffleQuestions"> Xáo trộn câu</label>
+            <label><input type="checkbox" id="shuffleOptions"> Xáo trộn đáp án</label>
+          </div>
+          <button class="primary" id="startBtn">BẮT ĐẦU ÔN TẬP</button>
+        </div>
+      </div>
+
+      <div id="welcomePanel" class="maincard welcome">
+        <h3>Sẵn sàng bắt đầu?</h3>
+        <p>Chọn một bài ở cột bên trái, sau đó nhấn <b>Bắt đầu ôn tập</b>. Ở chế độ luyện tập, bạn có thể xem phản hồi ngay sau mỗi câu. Ở chế độ kiểm tra, đáp án sẽ được chấm khi nộp bài.</p>
+        <div class="welcome-grid">
+          <div class="welcome-card"><b>01 / Luyện theo bài</b><span>Ôn lần lượt các câu hỏi trong một bài học, xem đáp án tham chiếu sau từng câu.</span></div>
+          <div class="welcome-card"><b>02 / Kiểm tra tổng hợp</b><span>Hệ thống chọn 40 câu từ các bài đã chọn, tính điểm sau khi nộp bài.</span></div>
+          <div class="welcome-card"><b>03 / Theo dõi tiến độ</b><span>Đánh dấu câu cần xem lại, lọc câu sai và xem lại kết quả trong phiên.</span></div>
+          <div class="welcome-card"><b>04 / Học ngoại tuyến</b><span>Một tệp HTML duy nhất, có thể mở bằng Chrome, Edge hoặc Firefox.</span></div>
+        </div>
+        <div class="disclaimer">Lưu ý về đáp án: đáp án tham chiếu trong website được lấy theo dấu khoanh trên ảnh tài liệu gốc. Dấu khoanh chưa được kiểm chứng độc lập là đáp án chính thức; những câu có ghi chú cần đối chiếu nên được xác nhận lại với giáo viên.</div>
+      </div>
+
+      <div id="quizPanel" class="quiz-grid hidden">
+        <section class="maincard">
+          <div class="question-head">
+            <div class="qmeta">
+              <span class="tag" id="lessonTag">BÀI 7</span>
+              <span class="tag neutral" id="qCountTag">CÂU 1 / 8</span>
+            </div>
+            <div class="timer" id="timer">00:00</div>
+          </div>
+          <div class="progress"><span id="progressBar"></span></div>
+          <h2 class="question-text" id="questionText"></h2>
+          <div class="options" id="options"></div>
+          <div class="feedback" id="feedback"></div>
+          <div class="question-actions">
+            <div class="action-left">
+              <button class="secondary" id="prevBtn">← Câu trước</button>
+              <button class="flag" id="flagBtn">⚑ Đánh dấu xem lại</button>
+            </div>
+            <div class="action-right">
+              <span id="instantHint" style="font-size:11px;color:#9aa3b5;align-self:center">Chọn đáp án để xem kết quả ngay</span>
+              <button class="primary" id="nextBtn">Câu tiếp theo →</button>
+              <button class="primary hidden" id="submitBtn">NỘP BÀI</button>
+            </div>
+          </div>
+        </section>
+        <aside class="panel palette">
+          <h3>TIẾN ĐỘ CÂU HỎI</h3>
+          <p>Chọn số câu để chuyển nhanh.</p>
+          <div class="palette-grid" id="palette"></div>
+          <div class="palette-legend">
+            <div class="legend"><i class="done"></i> Đã trả lời</div>
+            <div class="legend"><i class="mark"></i> Đánh dấu xem lại</div>
+            <div class="legend"><i></i> Chưa làm</div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="resultPanel" class="maincard result hidden">
+        <div class="eyebrow" style="text-align:center">KẾT QUẢ PHIÊN ÔN TẬP</div>
+        <div class="score-ring"><strong id="scorePercent">0%</strong></div>
+        <h3 id="resultTitle">Hoàn thành bài làm</h3>
+        <p class="result-sub" id="resultSubtitle"></p>
+        <div class="result-stats">
+          <div class="result-stat"><b id="correctCount">0</b><span>KHỚP ĐÁP ÁN</span></div>
+          <div class="result-stat"><b id="wrongCount">0</b><span>CHƯA KHỚP</span></div>
+          <div class="result-stat"><b id="blankCount">0</b><span>BỎ TRỐNG</span></div>
+        </div>
+        <div class="wrong-list" id="wrongList"></div>
+        <div class="question-actions" style="margin-top:18px">
+          <button class="secondary" id="backHomeBtn">Về màn hình chính</button>
+          <button class="primary" id="retryBtn">LÀM LẠI</button>
+        </div>
+        <div class="disclaimer">Điểm số thể hiện mức độ trùng khớp với đáp án tham chiếu theo dấu khoanh trong ảnh gốc, không phải xác nhận độc lập rằng mọi dấu khoanh đều chính xác.</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const BANK = [{"id":"b7_q1","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":1,"question":"Đâu là địa chỉ URL tìm kiếm?","options":[{"key":"A","text":"tech12h.com"},{"key":"B","text":"newocr.com"},{"key":"C","text":"Google.com"},{"key":"D","text":"Tất cả đều sai"}],"answer":"C","explanation":"Trong tài liệu gốc, Google.com được khoanh là địa chỉ công cụ tìm kiếm."},{"id":"b7_q2","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":2,"question":"Nếu kết quả tìm kiếm chưa được như ý muốn của em thì em nên làm gì?","options":[{"key":"A","text":"Sử dụng máy tìm kiếm khác"},{"key":"B","text":"Sử dụng trình duyệt khác"},{"key":"C","text":"Quay lại nhập từ khóa khác"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Thay đổi từ khóa giúp điều chỉnh nội dung cần tìm."},{"id":"b7_q3","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":3,"question":"Để thực hiện tìm kiếm bằng tiếng nói thì em phải tìm kiếm bằng cách nào?","options":[{"key":"A","text":"Bằng từ khóa nhập từ bàn phím"},{"key":"B","text":"Bằng trình duyệt tiếng nói"},{"key":"C","text":"Bằng từ khóa nhập bằng tiếng nói"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Tìm kiếm bằng giọng nói sử dụng từ khóa được đọc vào thiết bị."},{"id":"b7_q4","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":4,"question":"Sau khi đọc từ khóa tìm kiếm thì em nên làm gì?","options":[{"key":"A","text":"Kiểm tra từ khóa sau khi nhập từ bàn phím đã khớp hay chưa"},{"key":"B","text":"Kiểm tra kết quả tìm kiếm"},{"key":"C","text":"Kiểm tra từ khóa được tự động điền sau khi đọc đã khớp hay chưa"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Cần kiểm tra từ khóa được nhận dạng trước khi thực hiện tìm kiếm."},{"id":"b7_q5","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":5,"question":"Để thực hiện tìm kiếm bằng tiếng nói thì cần có thiết bị nào?","options":[{"key":"A","text":"Bàn phím"},{"key":"B","text":"Con chuột"},{"key":"C","text":"Micro"},{"key":"D","text":"Loa"}],"answer":"C","explanation":"Micro thu nhận giọng nói để chuyển thành từ khóa tìm kiếm."},{"id":"b7_q6","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":6,"question":"Để tìm kiếm thông tin dưới các dạng khác nhau thì em cần làm gì?","options":[{"key":"A","text":"Sử dụng hình ảnh để tìm kiếm"},{"key":"B","text":"Chọn dạng phân loại kết quả tìm kiếm"},{"key":"C","text":"Sử dụng video để tìm kiếm"},{"key":"D","text":"Đáp án khác"}],"answer":"B","explanation":"Có thể chọn loại kết quả như hình ảnh, video, tin tức hoặc tệp."},{"id":"b7_q7","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":7,"question":"Khi tìm kiếm thông tin tuyển sinh của một trường đại học thì nên yêu cầu tìm dưới dạng nào?","options":[{"key":"A","text":"Tệp tin .pdf"},{"key":"B","text":"Hình ảnh"},{"key":"C","text":"Bài báo"},{"key":"D","text":"Tin tức"}],"answer":"A","explanation":"Tài liệu tuyển sinh thường được cung cấp dưới dạng tệp PDF."},{"id":"b7_q8","lesson":7,"lessonTitle":"Thực hành tìm kiếm thông tin trên Internet","number":8,"question":"Khi muốn tìm kiếm ảnh về hoa hồng thì nên chọn tìm kiếm thông tin dạng nào?","options":[{"key":"A","text":"Bài viết"},{"key":"B","text":"Tin tức"},{"key":"C","text":"Hình ảnh"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Muốn tìm ảnh thì chọn loại kết quả Hình ảnh."},{"id":"b8_q1","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":1,"question":"Gmail hỗ trợ việc gì?","options":[{"key":"A","text":"Phân loại thư quan trọng"},{"key":"B","text":"Tự động đánh dấu thư"},{"key":"C","text":"Tự động xác định và đánh dấu thư thuộc loại quan trọng"},{"key":"D","text":"Cả ba đáp án trên đều sai"}],"answer":"C","explanation":"Gmail có thể tự nhận diện và đánh dấu thư quan trọng."},{"id":"b8_q2","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":2,"question":"Gmail tự động xác định và đánh dấu thư thuộc loại quan trọng bằng dấu hiệu nào?","options":[{"key":"A","text":"Phần mềm đánh dấu"},{"key":"B","text":"Chức năng lọc thư"},{"key":"C","text":"Dấu quan trọng màu vàng"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Dấu quan trọng màu vàng là dấu hiệu được nêu trong tài liệu."},{"id":"b8_q3","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":3,"question":"Để biết lí do thư được đánh dấu là quan trọng, ta vào đâu?","options":[{"key":"A","text":"Hộp thư nháp và di chuột vào dấu quan trọng"},{"key":"B","text":"Hộp thư đến và di chuột vào dấu quan trọng màu vàng"},{"key":"C","text":"Hộp thư rác và di chuột vào dấu quan trọng"},{"key":"D","text":"Đáp án khác"}],"answer":"B","explanation":"Tài liệu hướng dẫn kiểm tra dấu quan trọng trong hộp thư đến."},{"id":"b8_q4","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":4,"question":"Thực hiện tìm kiếm từ khóa nào để hiển thị danh sách tất cả thư điện tử quan trọng?","options":[{"key":"A","text":"is: early"},{"key":"B","text":"is: delete"},{"key":"C","text":"is: important"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Cú pháp tìm kiếm được khoanh trong tài liệu là is: important."},{"id":"b8_q5","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":5,"question":"Để sắp xếp, phân loại thư trong hộp thư đến thì em sử dụng gì?","options":[{"key":"A","text":"Dấu quan trọng"},{"key":"B","text":"Dấu sao"},{"key":"C","text":"Nhãn (Label)"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Nhãn (Label) dùng để phân loại thư."},{"id":"b8_q6","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":6,"question":"Việc tìm kiếm is: important dùng để làm gì?","options":[{"key":"A","text":"Sắp xếp, phân loại thư trong hộp thư đến"},{"key":"B","text":"Hiển thị danh sách tất cả thư điện tử quan trọng"},{"key":"C","text":"Xóa các thư đến"},{"key":"D","text":"Đáp án khác"}],"answer":"B","explanation":"Cú pháp này lọc và hiển thị các thư được đánh dấu quan trọng."},{"id":"b8_q7","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":7,"question":"Khi em xóa một thư thì điều gì xảy ra?","options":[{"key":"A","text":"Thư bị xóa khỏi mọi nhãn đính kèm"},{"key":"B","text":"Thư bị xóa khỏi mọi nhãn đính kèm cũng như trong hộp thư đến"},{"key":"C","text":"Thư chỉ bị xóa khỏi hộp thư đến"},{"key":"D","text":"Đáp án khác"}],"answer":"B","explanation":"Theo lựa chọn được khoanh trong tài liệu, thư bị xóa khỏi các nhãn và hộp thư đến."},{"id":"b8_q8","lesson":8,"lessonTitle":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội","number":8,"question":"Fanpage là trang web trên nền tảng nào?","options":[{"key":"A","text":"Google"},{"key":"B","text":"Cốc Cốc"},{"key":"C","text":"Facebook"},{"key":"D","text":"Tất cả đều sai"}],"answer":"C","explanation":"Fanpage là trang dành cho tổ chức, thương hiệu hoặc cộng đồng trên Facebook."},{"id":"b9_q1","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":1,"question":"Theo dấu khoanh trong tài liệu, cách ứng xử nào được chọn để phòng tránh rủi ro?","options":[{"key":"A","text":"Thực hiện các yêu cầu đề phòng"},{"key":"B","text":"Dành thời gian và đặt câu hỏi để tránh bị dồn vào tình huống xấu"},{"key":"C","text":"Trao đổi với thầy cô, người thân, bạn bè để được tư vấn"},{"key":"D","text":"Tìm cách liên hệ trực tiếp với người gửi để làm rõ"}],"answer":"D","explanation":"Đây là lựa chọn được khoanh trong bản gốc; nên đối chiếu lại với giáo viên vì tình huống thực tế có thể cần cách xử lý an toàn hơn."},{"id":"b9_q2","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":2,"question":"Việc nào sau đây không được khuyến khích khi tham gia môi trường số?","options":[{"key":"A","text":"Tìm hiểu và tuân thủ điều khoản sử dụng của nhà cung cấp"},{"key":"B","text":"Chia sẻ thông tin từ mọi nguồn khác nhau"},{"key":"C","text":"Coi mạng xã hội là môi trường ảo nên không cần chú ý câu chữ"},{"key":"D","text":"Xin sự đồng ý khi chia sẻ hình ảnh và chuyện riêng tư của bạn bè"}],"answer":"C","explanation":"Tài liệu khoanh lựa chọn C: môi trường trực tuyến vẫn cần giao tiếp có trách nhiệm."},{"id":"b9_q3","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":3,"question":"Theo dấu khoanh trong tài liệu, quan niệm nào sau đây được chọn?","options":[{"key":"A","text":"Mọi tin nhắn, hình ảnh và video đăng tải lên mạng đều có thể thu hồi"},{"key":"B","text":"Cần phê phán các từ ngữ không mang tính phổ thông, nặng bản sắc vùng miền"},{"key":"C","text":"Trên mạng xã hội được phép làm mọi điều pháp luật không cấm"},{"key":"D","text":"Cho mượn giấy tờ cá nhân, thẻ ngân hàng hoặc tài khoản"}],"answer":"B","explanation":"Đáp án tham chiếu theo dấu khoanh trên ảnh gốc; cần đối chiếu lại nội dung với giáo viên."},{"id":"b9_q4","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":4,"question":"Khi đăng nhập tài khoản cá nhân trên máy tính công cộng, việc nên làm là gì?","options":[{"key":"A","text":"Để chế độ tự động đăng nhập"},{"key":"B","text":"Để chế độ ghi nhớ mật khẩu"},{"key":"C","text":"Không cần thoát tài khoản sau khi sử dụng"},{"key":"D","text":"Không lưu mật khẩu và đăng xuất sau khi sử dụng"}],"answer":"D","explanation":"Không lưu mật khẩu và đăng xuất giúp hạn chế người khác truy cập tài khoản."},{"id":"b9_q5","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":5,"question":"Hành động nào không đúng với quy tắc nhận biết, phòng tránh lừa đảo trên không gian số?","options":[{"key":"A","text":"Xem xét nội dung tin nhắn yêu cầu chuyển tiền"},{"key":"B","text":"Chuyển tiền ngay khi có tin nhắn yêu cầu"},{"key":"C","text":"Kiểm tra tên người gửi và số điện thoại"},{"key":"D","text":"Không chuyển tiền khi chưa xác minh thông tin"}],"answer":"B","explanation":"Không nên chuyển tiền ngay khi chưa xác minh yêu cầu."},{"id":"b9_q6","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":6,"question":"Em nên làm gì với các mật khẩu dùng trên mạng của mình?","options":[{"key":"A","text":"Cho bạn bè biết mật khẩu để hỏi khi quên"},{"key":"B","text":"Dùng cùng một mật khẩu cho mọi thứ"},{"key":"C","text":"Thay mật khẩu thường xuyên và không cho bất cứ ai biết"},{"key":"D","text":"Đặt mật khẩu dễ đoán cho khỏi quên"}],"answer":"C","explanation":"Tài liệu chọn cách giữ bí mật và thay đổi mật khẩu thường xuyên."},{"id":"b9_q7","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":7,"question":"Khi nhận lời mời kết bạn trên Facebook từ người không quen, tài liệu chọn cách xử lý nào?","options":[{"key":"A","text":"Chấp nhận và trả lời tin nhắn ngay"},{"key":"B","text":"Nhắn tin hỏi người đó là ai rồi mới kết bạn"},{"key":"C","text":"Xem thông tin, hình ảnh trên trang cá nhân để xác định có phải người quen không"},{"key":"D","text":"Không chấp nhận kết bạn và không trả lời tin nhắn"}],"answer":"C","explanation":"Đây là lựa chọn được khoanh trong tài liệu; cần thận trọng khi xác minh danh tính người lạ."},{"id":"b9_q8","lesson":9,"lessonTitle":"Giao tiếp an toàn trên Internet","number":8,"question":"Hành động không nên làm khi tham gia mạng xã hội là gì?","options":[{"key":"A","text":"Quảng cáo, kinh doanh dịch vụ trái phép"},{"key":"B","text":"Tuyên truyền và hướng dẫn sử dụng mạng xã hội an toàn"},{"key":"C","text":"Tuân thủ các điều khoản khi tham gia mạng xã hội"},{"key":"D","text":"Chia sẻ thông tin chính thống, tích cực"}],"answer":"A","explanation":"Quảng cáo hoặc kinh doanh dịch vụ trái phép là hành vi không nên thực hiện."},{"id":"b10_q1","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":1,"question":"Cho các công việc: (1) quản lí danh sách mượn, trả sách; (2) quản lí danh sách học sinh; (3) quản lí cơ sở vật chất. Công việc nào cần quản lí dữ liệu?","options":[{"key":"A","text":"1, 2"},{"key":"B","text":"1, 3"},{"key":"C","text":"2, 3"},{"key":"D","text":"1, 2, 3"}],"answer":"D","explanation":"Cả ba công việc đều cần lưu trữ và quản lí dữ liệu."},{"id":"b10_q2","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":2,"question":"Ở bệnh viện, không cần lưu trữ và khai thác dữ liệu nào sau đây?","options":[{"key":"A","text":"Các bệnh nhân đến khám chữa bệnh"},{"key":"B","text":"Các loại thuốc"},{"key":"C","text":"Các vật tư y tế được mua"},{"key":"D","text":"Số người mở tài khoản"}],"answer":"D","explanation":"Thông tin số người mở tài khoản không phải dữ liệu nghiệp vụ bệnh viện được nêu trong câu hỏi."},{"id":"b10_q3","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":3,"question":"Theo dấu khoanh trong tài liệu, việc nhập dữ liệu thủ công tại các siêu thị lớn giúp ích gì?","options":[{"key":"A","text":"Tránh tắc nghẽn các quầy thanh toán"},{"key":"B","text":"Tăng năng suất bán hàng"},{"key":"C","text":"Giảm thời gian thanh toán cho mỗi đơn hàng"},{"key":"D","text":"Dễ dàng lập báo cáo doanh thu"}],"answer":"A","explanation":"Đáp án tham chiếu theo dấu khoanh trong tài liệu gốc."},{"id":"b10_q4","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":4,"question":"Công việc nào sau đây không phải là cập nhật dữ liệu?","options":[{"key":"A","text":"Thêm dữ liệu"},{"key":"B","text":"Chỉnh sửa dữ liệu"},{"key":"C","text":"Lọc dữ liệu"},{"key":"D","text":"Xóa dữ liệu"}],"answer":"C","explanation":"Lọc dữ liệu thuộc thao tác khai thác/truy xuất, không phải cập nhật."},{"id":"b10_q5","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":5,"question":"Lập danh sách học sinh theo điểm từ cao xuống thấp, tìm học sinh có điểm trung bình trên 8 được gọi là gì?","options":[{"key":"A","text":"Khai thác thông tin"},{"key":"B","text":"Truy xuất dữ liệu"},{"key":"C","text":"Cập nhật dữ liệu"},{"key":"D","text":"Truy cập dữ liệu"}],"answer":"B","explanation":"Các thao tác tìm kiếm và sắp xếp dữ liệu là truy xuất dữ liệu."},{"id":"b10_q6","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":6,"question":"Thao tác nào không phải truy xuất dữ liệu?","options":[{"key":"A","text":"Tìm kiếm dữ liệu"},{"key":"B","text":"Sắp xếp dữ liệu"},{"key":"C","text":"Lọc dữ liệu"},{"key":"D","text":"Không thân thiện với môi trường"}],"answer":"D","explanation":"Phương án D không phải một thao tác truy xuất dữ liệu."},{"id":"b10_q7","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":7,"question":"Mục đích chính của quản lí thông tin là gì?","options":[{"key":"A","text":"Xử lí thông tin để đưa ra các quyết định"},{"key":"B","text":"Thu thập thông tin"},{"key":"C","text":"Lưu trữ dữ liệu"},{"key":"D","text":"Đáp án khác"}],"answer":"A","explanation":"Thông tin được quản lí và xử lí nhằm hỗ trợ việc ra quyết định."},{"id":"b10_q8","lesson":10,"lessonTitle":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí","number":8,"question":"Cập nhật dữ liệu là gì?","options":[{"key":"A","text":"Xóa hết dữ liệu trong bảng"},{"key":"B","text":"Thay đổi thông tin, thêm thông tin hoặc xóa thông tin trong bảng dữ liệu"},{"key":"C","text":"Trích xuất tệp Word sang PDF"},{"key":"D","text":"Biến đổi dữ liệu này sang dữ liệu khác"}],"answer":"B","explanation":"Cập nhật gồm thêm, sửa hoặc xóa dữ liệu."},{"id":"b11_q1","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":1,"question":"Khi thay đổi cấu trúc các dòng ghi dữ liệu thì các mô đun phần mềm liên quan như thế nào?","options":[{"key":"A","text":"Bắt buộc phải chỉnh sửa theo"},{"key":"B","text":"Giữ nguyên giá trị"},{"key":"C","text":"Tùy dữ liệu mà thay đổi"},{"key":"D","text":"Không cần chỉnh sửa theo"}],"answer":"A","explanation":"Tài liệu khoanh phương án phải chỉnh sửa các mô đun liên quan khi cấu trúc dữ liệu thay đổi."},{"id":"b11_q2","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":2,"question":"Tình trạng phụ thuộc giữa chương trình và dữ liệu dẫn tới việc gì?","options":[{"key":"A","text":"Nếu thay đổi cách lưu trữ dữ liệu phải sửa đổi phần mềm"},{"key":"B","text":"Nếu thay đổi cách lưu trữ dữ liệu không phải sửa phần mềm"},{"key":"C","text":"Nếu không thay đổi cách lưu trữ dữ liệu thì phải sửa phần mềm"},{"key":"D","text":"Nếu không thay đổi cách lưu trữ thì không phải sửa"}],"answer":"A","explanation":"Sự phụ thuộc khiến thay đổi cách lưu trữ có thể kéo theo sửa đổi chương trình."},{"id":"b11_q3","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":3,"question":"Điền vào chỗ trống: “CSDL là một ... có liên quan với nhau, được lưu trữ một cách có tổ chức trong hệ thống máy tính.”","options":[{"key":"A","text":"Cấu trúc"},{"key":"B","text":"Tập hợp dữ liệu"},{"key":"C","text":"Bảo mật và an toàn"},{"key":"D","text":"Toàn vẹn dữ liệu"}],"answer":"B","explanation":"Cơ sở dữ liệu là tập hợp dữ liệu có liên quan được tổ chức và lưu trữ."},{"id":"b11_q4","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":4,"question":"Thuộc tính nào sau đây không thuộc CSDL?","options":[{"key":"A","text":"Tính độc lập dữ liệu"},{"key":"B","text":"Tính cấu trúc"},{"key":"C","text":"Tính truy cập"},{"key":"D","text":"Tính nhất quán"}],"answer":"C","explanation":"Đáp án tham chiếu theo dấu khoanh trong tài liệu gốc."},{"id":"b11_q5","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":5,"question":"CSDL được lưu trữ dưới dạng bảng gồm các hàng và cột thể hiện thuộc tính gì?","options":[{"key":"A","text":"Tính độc lập dữ liệu"},{"key":"B","text":"Tính cấu trúc"},{"key":"C","text":"Tính toàn vẹn"},{"key":"D","text":"Tính nhất quán"}],"answer":"B","explanation":"Cách tổ chức thành hàng và cột thể hiện tính cấu trúc."},{"id":"b11_q6","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":6,"question":"Thói quen cá nhân của người lưu trữ có thể dẫn đến điều gì?","options":[{"key":"A","text":"Sự nhất quán của dữ liệu khi lưu trữ thủ công"},{"key":"B","text":"Sự không nhất quán của dữ liệu khi lưu trữ tự động"},{"key":"C","text":"Sự không nhất quán của dữ liệu khi lưu trữ thủ công"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Lưu trữ thủ công theo thói quen riêng có thể làm dữ liệu thiếu nhất quán."},{"id":"b11_q7","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":7,"question":"Khi dữ liệu được lưu trữ trên máy tính, việc lập bảng điểm lớp học từ dữ liệu cơ sở có thể được thực hiện như thế nào?","options":[{"key":"A","text":"Một cách phức tạp"},{"key":"B","text":"Một cách khó khăn"},{"key":"C","text":"Một cách dễ dàng"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Dữ liệu được tổ chức trên máy tính giúp tổng hợp và lập bảng điểm thuận tiện."},{"id":"b11_q8","lesson":11,"lessonTitle":"Cơ sở dữ liệu","number":8,"question":"Việc lưu trữ dữ liệu không tách rời việc gì?","options":[{"key":"A","text":"Xử lí dữ liệu"},{"key":"B","text":"Truy xuất dữ liệu"},{"key":"C","text":"Khai thác thông tin nhờ các phần mềm ứng dụng"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Dữ liệu được lưu trữ nhằm phục vụ khai thác thông tin qua phần mềm ứng dụng."},{"id":"b12_q1","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":1,"question":"Một hệ quản trị CSDL không có chức năng nào dưới đây?","options":[{"key":"A","text":"Cung cấp môi trường tạo lập CSDL"},{"key":"B","text":"Cung cấp môi trường cập nhật và khai thác dữ liệu"},{"key":"C","text":"Cung cấp công cụ quản lí bộ nhớ"},{"key":"D","text":"Cung cấp công cụ kiểm soát, điều khiển truy cập vào CSDL"}],"answer":"C","explanation":"Theo tài liệu, quản lí bộ nhớ không phải chức năng được chọn của hệ quản trị CSDL."},{"id":"b12_q2","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":2,"question":"Ngôn ngữ CSDL được sử dụng phổ biến hiện nay là gì?","options":[{"key":"A","text":"SQL"},{"key":"B","text":"Access"},{"key":"C","text":"FoxPro"},{"key":"D","text":"Java"}],"answer":"A","explanation":"SQL là ngôn ngữ được tài liệu khoanh là phổ biến."},{"id":"b12_q3","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":3,"question":"Nhiệm vụ nào dưới đây không thuộc nhiệm vụ của công cụ kiểm soát, điều khiển truy cập vào CSDL?","options":[{"key":"A","text":"Duy trì tính nhất quán của CSDL"},{"key":"B","text":"Cập nhật (thêm, sửa, xóa dữ liệu)"},{"key":"C","text":"Khôi phục CSDL khi có sự cố"},{"key":"D","text":"Phát hiện và ngăn chặn truy cập không được phép"}],"answer":"B","explanation":"Cập nhật dữ liệu là thao tác cập nhật, không phải nhiệm vụ kiểm soát truy cập được hỏi."},{"id":"b12_q4","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":4,"question":"Có bao nhiêu nội dung là nhiệm vụ của các chương trình hệ QTCSDL: (1) phát hiện, ngăn chặn truy cập trái phép và điều khiển truy cập đồng thời; (2) duy trì tính nhất quán và quản lí mô tả dữ liệu; (3) khôi phục CSDL khi có sự cố?","options":[{"key":"A","text":"0"},{"key":"B","text":"1"},{"key":"C","text":"2"},{"key":"D","text":"3"}],"answer":"D","explanation":"Cả ba nội dung đều được liệt kê là nhiệm vụ của hệ quản trị CSDL."},{"id":"b12_q5","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":5,"question":"Người nào có vai trò quan trọng trong vấn đề phân quyền hạn truy cập sử dụng CSDL?","options":[{"key":"A","text":"Người lập trình"},{"key":"B","text":"Người dùng"},{"key":"C","text":"Người quản trị"},{"key":"D","text":"Người quản trị CSDL"}],"answer":"D","explanation":"Người quản trị CSDL có vai trò quan trọng trong phân quyền truy cập."},{"id":"b12_q6","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":8,"question":"Khó khăn trong việc không có tính năng bảo mật xảy ra khi nào?","options":[{"key":"A","text":"Hệ thống lưu trữ dữ liệu không có hệ quản trị CSDL sẽ không có tính năng quản lí dữ liệu"},{"key":"B","text":"Các hệ thống lưu trữ dữ liệu không có hệ quản trị CSDL có thể không có tính năng bảo mật"},{"key":"C","text":"Phải tổ chức và lưu trữ dữ liệu một cách thủ công"},{"key":"D","text":"Người dùng phải lọc, sắp xếp và phân tích dữ liệu thủ công"}],"answer":"B","explanation":"Đáp án được khoanh trong tài liệu nêu nguy cơ thiếu tính năng bảo mật."},{"id":"b12_q7","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":9,"question":"Khó khăn trong việc không có tính năng quản lí dữ liệu xảy ra khi nào?","options":[{"key":"A","text":"Hệ thống lưu trữ dữ liệu không có hệ quản trị CSDL sẽ không có tính năng quản lí dữ liệu"},{"key":"B","text":"Có thể không có tính năng bảo mật"},{"key":"C","text":"Phải tổ chức và lưu trữ dữ liệu thủ công"},{"key":"D","text":"Người dùng phải lọc, sắp xếp và phân tích dữ liệu thủ công"}],"answer":"A","explanation":"Đáp án tham chiếu theo dấu khoanh ở câu 9 trong tài liệu."},{"id":"b12_q8","lesson":12,"lessonTitle":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu","number":10,"question":"Khó khăn trong việc không có tính năng đồng bộ hóa dữ liệu xảy ra khi nào?","options":[{"key":"A","text":"Không có tính năng quản lí dữ liệu"},{"key":"B","text":"Không có tính năng bảo mật"},{"key":"C","text":"Phải tổ chức và lưu trữ dữ liệu thủ công"},{"key":"D","text":"Không có tính năng đồng bộ hóa dữ liệu tự động như trong hệ quản trị CSDL"}],"answer":"D","explanation":"Đáp án tham chiếu theo dấu khoanh ở câu 10 trong tài liệu."},{"id":"b13_q1","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":1,"question":"Khóa chính của bảng Ca sĩ và bảng Bản nhạc trong CSDL âm nhạc là gì?","options":[{"key":"A","text":"Sid và Aid"},{"key":"B","text":"Sid và Mid"},{"key":"C","text":"Mid và Aid"},{"key":"D","text":"Sid"}],"answer":"B","explanation":"Theo sơ đồ, Sid là khóa của bảng Ca sĩ và Mid là khóa của bảng Bản nhạc."},{"id":"b13_q2","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":2,"question":"Bản thu âm ở dòng 0005 TN do ca sĩ nào thể hiện?","options":[{"key":"A","text":"Lê Dung"},{"key":"B","text":"Trần Khánh"},{"key":"C","text":"Quốc Hương"},{"key":"D","text":"Tân Nhân"}],"answer":"D","explanation":"Dòng 0005 TN có mã ca sĩ TN; bảng Ca sĩ ánh xạ TN với Tân Nhân."},{"id":"b13_q3","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":3,"question":"Bản thu âm ở dòng 0005 TN do nhạc sĩ nào sáng tác?","options":[{"key":"A","text":"Tân Nhân"},{"key":"B","text":"Văn Cao"},{"key":"C","text":"Đỗ Nhuận"},{"key":"D","text":"Hoàng Việt"}],"answer":"C","explanation":"Bảng Bản nhạc cho thấy bản nhạc tương ứng có Aid = 1; bảng Nhạc sĩ ánh xạ Aid 1 với Đỗ Nhuận."},{"id":"b13_q4","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":4,"question":"Bản thu âm ở dòng 0005 TN là bản thu âm của bản nhạc nào?","options":[{"key":"A","text":"Tình ca"},{"key":"B","text":"Xa khơi"},{"key":"C","text":"Việt Nam quê hương tôi"},{"key":"D","text":"Du kích sông Thao"}],"answer":"C","explanation":"Dòng 0005 TN liên kết với mã bản nhạc 0005, tên “Việt Nam quê hương tôi”."},{"id":"b13_q5","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":5,"question":"Bảng Bản thu âm và bảng Ca sĩ có chung thuộc tính nào?","options":[{"key":"A","text":"Aid"},{"key":"B","text":"Sid"},{"key":"C","text":"Mid"},{"key":"D","text":"TenNS"}],"answer":"B","explanation":"Hai bảng liên kết với nhau qua mã ca sĩ Sid."},{"id":"b13_q6","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":6,"question":"Mỗi cột trong bảng được gọi là gì?","options":[{"key":"A","text":"Thuộc tính"},{"key":"B","text":"Khóa"},{"key":"C","text":"Bản ghi"},{"key":"D","text":"Trường"}],"answer":"D","explanation":"Trong cách gọi của tài liệu, mỗi cột được gọi là một trường."},{"id":"b13_q7","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":7,"question":"Mô hình cơ sở dữ liệu là gì?","options":[{"key":"A","text":"Mô hình xác định cách dữ liệu được lưu trữ, sắp xếp và thao tác"},{"key":"B","text":"Mô hình xác định cấu trúc logic của CSDL"},{"key":"C","text":"Mô hình xác định cấu trúc logic và cách dữ liệu được lưu trữ, sắp xếp, thao tác"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Đáp án khoanh kết hợp cấu trúc logic với cách lưu trữ, sắp xếp và thao tác dữ liệu."},{"id":"b13_q8","lesson":13,"lessonTitle":"Cơ sở dữ liệu quan hệ","number":8,"question":"Mô hình tổ chức dữ liệu thành các bảng dữ liệu của các đối tượng có gì giống nhau?","options":[{"key":"A","text":"Các con chữ"},{"key":"B","text":"Các con số"},{"key":"C","text":"Các kí tự"},{"key":"D","text":"Các thuộc tính"}],"answer":"D","explanation":"Các đối tượng trong cùng bảng được tổ chức theo những thuộc tính giống nhau."},{"id":"b14_q1","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":1,"question":"Truy vấn cơ sở dữ liệu là gì?","options":[{"key":"A","text":"Một bộ lọc có khả năng thu thập thông tin từ nhiều bảng"},{"key":"B","text":"Một bộ lọc có khả năng thiết lập các tiêu chí"},{"key":"C","text":"Một bộ lọc có thể thu thập thông tin từ nhiều bảng và thiết lập tiêu chí để hệ QTCSDL thích hợp"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Đáp án được khoanh mô tả cả việc thu thập thông tin và thiết lập tiêu chí."},{"id":"b14_q2","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":2,"question":"SQL là gì theo mô tả trong tài liệu?","options":[{"key":"A","text":"Một ngôn ngữ yếu, hỗ trợ kiểu dữ liệu và thủ tục lưu trữ"},{"key":"B","text":"Một ngôn ngữ mới, hỗ trợ kiểu dữ liệu và thủ tục lưu trữ"},{"key":"C","text":"Một ngôn ngữ mạnh, hỗ trợ kiểu dữ liệu, đối tượng tạm thời và thủ tục"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Tài liệu khoanh mô tả SQL là một ngôn ngữ mạnh."},{"id":"b14_q3","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":4,"question":"Ngôn ngữ lập trình được sử dụng trong lập trình máy tính để làm gì?","options":[{"key":"A","text":"Định nghĩa đối tượng con trỏ"},{"key":"B","text":"Khai báo biến, cấu trúc rẽ nhánh, vòng lặp, bẫy lỗi"},{"key":"C","text":"Thực hiện các thuật toán"},{"key":"D","text":"Thực hiện thêm, xóa, thay đổi dữ liệu"}],"answer":"C","explanation":"Ngôn ngữ lập trình được sử dụng để biểu diễn và thực hiện thuật toán."},{"id":"b14_q4","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":5,"question":"Mã nguồn của một chương trình máy tính đơn giản được viết bằng ngôn ngữ nào trong các lựa chọn?","options":[{"key":"A","text":"Python"},{"key":"B","text":"Java"},{"key":"C","text":"C"},{"key":"D","text":"SQL"}],"answer":"C","explanation":"Đáp án được khoanh trong tài liệu là ngôn ngữ lập trình C."},{"id":"b14_q5","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":6,"question":"SQL là ngôn ngữ nào?","options":[{"key":"A","text":"Ngôn ngữ truy vấn định chuẩn để định nghĩa, cập nhật, truy xuất và điều khiển dữ liệu từ CSDL quan hệ"},{"key":"B","text":"Ngôn ngữ thực hiện các thuật toán"},{"key":"C","text":"Ngôn ngữ chỉ thực hiện thêm, xóa, sửa dữ liệu"},{"key":"D","text":"Đáp án khác"}],"answer":"A","explanation":"SQL hỗ trợ định nghĩa, cập nhật, truy xuất và điều khiển dữ liệu quan hệ."},{"id":"b14_q6","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":7,"question":"Thành phần nào của SQL cung cấp các câu truy vấn cập nhật và truy xuất dữ liệu?","options":[{"key":"A","text":"DML"},{"key":"B","text":"DDL"},{"key":"C","text":"DCL"},{"key":"D","text":"DSL"}],"answer":"A","explanation":"DML là nhóm ngôn ngữ thao tác dữ liệu."},{"id":"b14_q7","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":8,"question":"Thành phần nào của SQL cung cấp các câu truy vấn kiểm soát quyền người dùng với CSDL?","options":[{"key":"A","text":"DCL"},{"key":"B","text":"DDL"},{"key":"C","text":"DML"},{"key":"D","text":"DSL"}],"answer":"A","explanation":"DCL là nhóm lệnh kiểm soát quyền truy cập."},{"id":"b14_q8","lesson":14,"lessonTitle":"SQL – Ngôn ngữ truy vấn có cấu trúc","number":10,"question":"Muốn chỉ chọn các dòng thỏa mãn một điều kiện nhất định thì dùng câu truy xuất nào?","options":[{"key":"A","text":"WHERE <điều kiện chọn>"},{"key":"B","text":"ORDER BY <tên trường>"},{"key":"C","text":"INNER JOIN"},{"key":"D","text":"DELETE FROM <tên bảng> WHERE <điều kiện>"}],"answer":"A","explanation":"WHERE dùng để lọc các dòng theo điều kiện."},{"id":"b15_q1","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":1,"question":"Có thể khắc phục sự cố nguồn điện không đủ công suất bằng cách nào?","options":[{"key":"A","text":"Quản lí thời gian sử dụng các thiết bị lưu trữ"},{"key":"B","text":"Sử dụng các thiết bị ít tiêu tốn điện"},{"key":"C","text":"Xây dựng hệ thống cấp điện đủ công suất"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Tài liệu khoanh phương án xây dựng hệ thống cấp điện đủ công suất."},{"id":"b15_q2","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":2,"question":"Theo dấu khoanh trong tài liệu, có thể khắc phục hệ thống cấp điện không đủ công suất bằng cách nào?","options":[{"key":"A","text":"Xây dựng hệ thống cấp điện đủ công suất"},{"key":"B","text":"Sử dụng thiết bị ít tiêu tốn điện"},{"key":"C","text":"Quản lí thời gian sử dụng các thiết bị lưu trữ"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Đây là lựa chọn được khoanh ở câu 2 trong bản gốc; nên đối chiếu lại với giáo viên."},{"id":"b15_q3","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":3,"question":"Nhóm người dùng nào có toàn quyền tuyệt đối với các bảng trong CSDL?","options":[{"key":"A","text":"Người dùng có quyền tạo lập các bảng của CSDL"},{"key":"B","text":"Người dùng chỉ có quyền thêm dữ liệu, không có quyền xóa hoặc chỉnh sửa"},{"key":"C","text":"Người dùng chỉ được tìm kiếm, xem, không được cập nhật"},{"key":"D","text":"Người dùng được xóa, sửa nhưng không được thay đổi cấu trúc bảng"}],"answer":"A","explanation":"Quyền tạo lập bảng là nhóm quyền cao nhất trong các lựa chọn được nêu."},{"id":"b15_q4","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":4,"question":"Nhóm người dùng nào không cần khai báo, đăng nhập theo tài liệu?","options":[{"key":"A","text":"Người dùng có quyền tạo lập các bảng của CSDL"},{"key":"B","text":"Người dùng có quyền thêm dữ liệu nhưng không xóa, chỉnh sửa"},{"key":"C","text":"Người dùng được tìm kiếm, xem nhưng không có quyền cập nhật"},{"key":"D","text":"Người dùng được xóa, sửa nhưng không đổi cấu trúc bảng"}],"answer":"C","explanation":"Đáp án tham chiếu theo dấu khoanh ở câu 4 trong tài liệu."},{"id":"b15_q5","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":5,"question":"Các nhóm người dùng khác nhau sẽ có gì?","options":[{"key":"A","text":"Quyền truy xuất ngẫu nhiên"},{"key":"B","text":"Quyền truy xuất mặc định"},{"key":"C","text":"Quyền truy xuất phù hợp"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Quyền truy xuất cần được phân theo vai trò và nhu cầu của từng nhóm."},{"id":"b15_q6","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":6,"question":"Việc bảo đảm an ninh CSDL phụ thuộc vào điều gì?","options":[{"key":"A","text":"Ý thức của người dùng"},{"key":"B","text":"Ý thức của người tạo ra"},{"key":"C","text":"Ý thức của người hỗ trợ"},{"key":"D","text":"Đáp án khác"}],"answer":"A","explanation":"Tài liệu khoanh ý thức của người dùng là yếu tố quan trọng."},{"id":"b15_q7","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":7,"question":"Nếu người dùng tiết lộ thông tin truy cập vào CSDL ngân hàng, chứng khoán thì điều gì xảy ra?","options":[{"key":"A","text":"Dữ liệu vẫn được bảo mật"},{"key":"B","text":"Dữ liệu còn được bảo mật một phần"},{"key":"C","text":"Dữ liệu không còn được bảo mật"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Lộ thông tin truy cập làm mất khả năng bảo đảm bí mật của dữ liệu."},{"id":"b15_q8","lesson":15,"lessonTitle":"Bảo mật và an toàn hệ cơ sở dữ liệu","number":8,"question":"Khi xây dựng chính sách bảo mật CSDL cần bổ sung nội dung nào?","options":[{"key":"A","text":"Ý thức và trách nhiệm của người dùng đối với tài khoản và dữ liệu"},{"key":"B","text":"Chỉ ý thức và trách nhiệm của người dùng"},{"key":"C","text":"Chỉ nội dung liên quan đến dữ liệu"},{"key":"D","text":"Đáp án khác"}],"answer":"A","explanation":"Chính sách cần đề cập cả trách nhiệm bảo vệ tài khoản và dữ liệu."},{"id":"b16_q1","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":1,"question":"Làm thế nào để vận hành, duy trì CSDL hoạt động thông suốt và sẵn sàng đáp ứng nhu cầu khai thác?","options":[{"key":"A","text":"Cần có phần mềm thông minh mới"},{"key":"B","text":"Cần có các chính sách thích hợp"},{"key":"C","text":"Cần có nhà quản trị CSDL để quản lí dữ liệu liên quan"},{"key":"D","text":"Cả ba đáp án trên đều đúng"}],"answer":"C","explanation":"Tài liệu khoanh vai trò của nhà quản trị CSDL trong việc bảo đảm vận hành."},{"id":"b16_q2","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":2,"question":"Theo lịch sử phát triển, máy tính thay đổi như thế nào về điện năng tiêu thụ?","options":[{"key":"A","text":"Từ tiêu thụ nhiều điện đến tiêu thụ ít điện năng"},{"key":"B","text":"Từ không tiêu thụ điện đến tiêu thụ nhiều rồi ít điện năng"},{"key":"C","text":"Từ tiêu thụ nhiều điện đến tiêu thụ ít điện và không tiêu thụ điện năng"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Đáp án tham chiếu theo dấu khoanh trong tài liệu gốc."},{"id":"b16_q3","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":3,"question":"Theo lịch sử phát triển, máy tính thay đổi như thế nào về tốc độ tính toán?","options":[{"key":"A","text":"Từ không đáng tin cậy đến nhanh nhạy và chính xác"},{"key":"B","text":"Từ nhanh nhạy và chính xác đến đáng tin cậy"},{"key":"C","text":"Từ không đáng tin cậy đến nhanh nhạy, chính xác và đáng tin cậy"},{"key":"D","text":"Đáp án khác"}],"answer":"C","explanation":"Tài liệu chọn phương án mô tả sự cải thiện về tốc độ, độ chính xác và độ tin cậy."},{"id":"b16_q4","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":4,"question":"Các hiểu biết về kĩ năng CSDL sẽ hữu ích cho ai?","options":[{"key":"A","text":"Người muốn phát triển năng lực chuyên môn ở bậc học cao hơn liên quan đến tin học"},{"key":"B","text":"Những công nhân viên chức"},{"key":"C","text":"Những nhân viên văn phòng"},{"key":"D","text":"Đáp án khác"}],"answer":"A","explanation":"Đây là nhóm đối tượng được khoanh trong tài liệu."},{"id":"b16_q5","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":5,"question":"Khả năng học tập suốt đời giúp người quản trị CSDL điều gì?","options":[{"key":"A","text":"Phát triển khả năng chuyên môn"},{"key":"B","text":"Nâng cao bản lĩnh nghề nghiệp"},{"key":"C","text":"Phát triển sáng tạo"},{"key":"D","text":"Đáp án khác"}],"answer":"B","explanation":"Tài liệu khoanh ý nâng cao bản lĩnh nghề nghiệp."},{"id":"b16_q6","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":6,"question":"Để quản trị CSDL, điều quan trọng nhất là gì?","options":[{"key":"A","text":"Phải làm chủ được một hệ QTCSDL"},{"key":"B","text":"Có khả năng ham học hỏi"},{"key":"C","text":"Có kiến thức chuyên môn"},{"key":"D","text":"Đáp án khác"}],"answer":"A","explanation":"Làm chủ một hệ quản trị CSDL là yêu cầu được khoanh trong tài liệu."},{"id":"b16_q7","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":7,"question":"Vì sao người quản trị CSDL cần thường xuyên tạo các bản sao dữ liệu dự phòng?","options":[{"key":"A","text":"Phù hợp với sự phát triển"},{"key":"B","text":"Tiết kiệm điện"},{"key":"C","text":"Để khi gặp sự cố có thể khôi phục dữ liệu kịp thời"},{"key":"D","text":"Cả ba đáp án trên đều sai"}],"answer":"C","explanation":"Bản sao dự phòng giúp khôi phục dữ liệu khi xảy ra sự cố."},{"id":"b16_q8","lesson":16,"lessonTitle":"Công việc quản trị cơ sở dữ liệu","number":8,"question":"Vì sao người quản trị CSDL cần nắm bắt sự phát triển công nghệ và đánh giá hoạt động hệ thống?","options":[{"key":"A","text":"Nâng cấp công nghệ khi cần thiết"},{"key":"B","text":"Để khi gặp sự cố có thể khôi phục dữ liệu kịp thời"},{"key":"C","text":"Phù hợp với sự phát triển"},{"key":"D","text":"Đáp án khác"}],"answer":"A","explanation":"Theo dấu khoanh, việc theo dõi công nghệ giúp xác định lúc cần nâng cấp."}];
+const LESSONS = [{"id":7,"title":"Thực hành tìm kiếm thông tin trên Internet"},{"id":8,"title":"Thực hành nâng cao sử dụng thư điện tử và mạng xã hội"},{"id":9,"title":"Giao tiếp an toàn trên Internet"},{"id":10,"title":"Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí"},{"id":11,"title":"Cơ sở dữ liệu"},{"id":12,"title":"Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu"},{"id":13,"title":"Cơ sở dữ liệu quan hệ"},{"id":14,"title":"SQL – Ngôn ngữ truy vấn có cấu trúc"},{"id":15,"title":"Bảo mật và an toàn hệ cơ sở dữ liệu"},{"id":16,"title":"Công việc quản trị cơ sở dữ liệu"}];
+const $ = (s)=>document.querySelector(s);
+const state = {
+  selectedLesson:"all", mode:"practice", questions:[], index:0,
+  answers:{}, flags:new Set(), checked:new Set(), startedAt:0, timerId:null,
+  submitted:false, lastWrong:[]
+};
+const STORAGE_KEY="tin_hoc_quiz_bai7_16_v1";
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function current(){return state.questions[state.index];}
+function answeredCount(){return Object.keys(state.answers).filter(k=>state.answers[k]).length;}
+function elapsed(){return state.startedAt?Math.floor((Date.now()-state.startedAt)/1000):0;}
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function saveProgress(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({
+    answers:state.answers, flags:[...state.flags], checked:[...state.checked],
+    selectedLesson:state.selectedLesson, mode:state.mode
+  }));}catch(e){}
+}
+function loadProgress(){
+  try{
+    const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+    state.answers=d.answers||{};state.flags=new Set(d.flags||[]);state.checked=new Set(d.checked||[]);
+  }catch(e){}
+  $("#answeredStat").textContent=answeredCount();
+}
+function renderLessons(){
+  const list=$("#lessonList");
+  const allBtn=list.querySelector('[data-lesson="all"]');
+  list.innerHTML="";list.appendChild(allBtn);
+  LESSONS.forEach(l=>{
+    const b=document.createElement("button");
+    b.className="lesson-btn";b.dataset.lesson=String(l.id);
+    b.innerHTML=`<span class="lesson-num">${l.id}</span><span class="lesson-name">${l.title}</span>`;
+    b.addEventListener("click",()=>selectLesson(String(l.id)));
+    list.appendChild(b);
+  });
+  allBtn.addEventListener("click",()=>selectLesson("all"));
+}
+function selectLesson(id){
+  state.selectedLesson=id;
+  document.querySelectorAll(".lesson-btn").forEach(b=>b.classList.toggle("active",b.dataset.lesson===id));
+  const count=id==="all"?BANK.length:BANK.filter(q=>q.lesson===Number(id)).length;
+  $("#totalQuestions").textContent=count;
+}
+function setMode(mode){
+  state.mode=mode;
+  $("#practiceMode").classList.toggle("active",mode==="practice");
+  $("#examMode").classList.toggle("active",mode==="exam");
+  $("#examMode").textContent=mode==="exam"?"Kiểm tra tổng hợp (tối đa 40 câu)":"Kiểm tra tổng hợp (tối đa 40 câu)";
+}
+function startQuiz(){
+  let pool=state.selectedLesson==="all"?[...BANK]:BANK.filter(q=>q.lesson===Number(state.selectedLesson));
+  if(state.mode==="exam" && pool.length>40) pool=shuffle(pool).slice(0,40);
+  if($("#shuffleQuestions").checked) pool=shuffle(pool);
+  state.questions=pool.map(q=>({...q,displayOptions:$("#shuffleOptions").checked?shuffle(q.options):[...q.options]}));
+  state.index=0;state.checked=new Set();state.submitted=false;state.startedAt=Date.now();
+  clearInterval(state.timerId);
+  state.timerId=setInterval(()=>$("#timer").textContent=fmtTime(elapsed()),1000);
+  $("#welcomePanel").classList.add("hidden");$("#resultPanel").classList.add("hidden");$("#quizPanel").classList.remove("hidden");
+  $("#submitBtn").classList.toggle("hidden",state.mode!=="exam");
+  $("#nextBtn").classList.toggle("hidden",state.mode==="exam");
+  if($("#checkBtn")) $("#checkBtn").classList.toggle("hidden",state.mode==="exam");
+  renderQuestion();
+}
+function renderQuestion(){
+  const q=current();if(!q)return;
+  const lesson=LESSONS.find(l=>l.id===q.lesson);
+  $("#lessonTag").textContent=`BÀI ${q.lesson} · ${lesson?lesson.title:""}`;
+  $("#qCountTag").textContent=`CÂU ${state.index+1} / ${state.questions.length}`;
+  $("#questionText").textContent=q.question;
+  $("#progressBar").style.width=((state.index+1)/state.questions.length*100)+"%";
+  $("#timer").textContent=fmtTime(elapsed());
+  $("#prevBtn").disabled=state.index===0;
+  $("#prevBtn").style.opacity=state.index===0?".45":"1";
+  $("#nextBtn").textContent=state.index===state.questions.length-1?"XEM KẾT QUẢ →":"CÂU TIẾP THEO →";
+  $("#flagBtn").classList.toggle("marked",state.flags.has(q.id));
+  $("#flagBtn").textContent=state.flags.has(q.id)?"⚑ Đã đánh dấu":"⚑ Đánh dấu xem lại";
+  const selected=state.answers[q.id]||"";
+  const checked=state.checked.has(q.id)||state.submitted;
+  const options=$("#options");options.innerHTML="";
+  q.displayOptions.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="option";
+    if(selected===o.key)b.classList.add("selected");
+    if(checked && o.key===q.answer)b.classList.add("correct");
+    if(checked && selected===o.key && selected!==q.answer)b.classList.add("wrong");
+    b.disabled=checked;
+    b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(o.text)}</span>`;
+    b.addEventListener("click",()=>{
+      state.answers[q.id]=o.key;
+      // Ở chế độ luyện tập: chọn đáp án là hiện ngay đáp án đúng và giải thích.
+      // Ở chế độ kiểm tra: giữ nguyên đáp án đến khi nộp bài.
+      if(state.mode==="practice") state.checked.add(q.id);
+      saveProgress();
+      renderQuestion();
+    });
+    options.appendChild(b);
+  });
+  const fb=$("#feedback");
+  fb.className="feedback";
+  if(checked){
+    const isRight=selected===q.answer;
+    const correctText=q.options.find(o=>o.key===q.answer)?.text||"";
+    fb.classList.add("show",isRight?"good":"bad");
+    fb.innerHTML=`<strong>${isRight?"✓ Khớp đáp án tham chiếu":"✕ Chưa khớp đáp án tham chiếu"}</strong>
+      Đáp án được khoanh trong tài liệu: <b>${q.answer}. ${escapeHtml(correctText)}</b>
+      <small>${escapeHtml(q.explanation)}</small>`;
+  }
+  $("#answeredStat").textContent=answeredCount();
+  renderPalette();
+}
+function renderPalette(){
+  const p=$("#palette");p.innerHTML="";
+  state.questions.forEach((q,i)=>{
+    const b=document.createElement("button");b.className="pnum";
+    if(i===state.index)b.classList.add("current");
+    if(state.answers[q.id])b.classList.add("answered");
+    if(state.flags.has(q.id))b.classList.add("flagged");
+    b.textContent=i+1;b.addEventListener("click",()=>{state.index=i;renderQuestion();});
+    p.appendChild(b);
+  });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function checkAnswer(){
+  const q=current();if(!state.answers[q.id]){alert("Bạn hãy chọn một đáp án trước khi kiểm tra.");return;}
+  state.checked.add(q.id);saveProgress();renderQuestion();
+}
+function toggleFlag(){
+  const id=current().id;
+  state.flags.has(id)?state.flags.delete(id):state.flags.add(id);
+  saveProgress();renderQuestion();
+}
+function nextQuestion(){
+  if(state.index<state.questions.length-1){state.index++;renderQuestion();}
+  else showResults();
+}
+function previousQuestion(){if(state.index>0){state.index--;renderQuestion();}}
+function showResults(){
+  clearInterval(state.timerId);state.submitted=true;
+  const total=state.questions.length;
+  let correct=0,wrong=0,blank=0;const wrongItems=[];
+  state.questions.forEach((q,i)=>{
+    const a=state.answers[q.id];
+    if(!a)blank++;
+    else if(a===q.answer)correct++;
+    else {wrong++;wrongItems.push({q,chosen:a});}
+  });
+  const pct=total?Math.round(correct/total*100):0;
+  $("#quizPanel").classList.add("hidden");$("#resultPanel").classList.remove("hidden");
+  $("#scorePercent").textContent=pct+"%";
+  $("#resultTitle").textContent=pct>=80?"Làm tốt lắm!":pct>=60?"Bạn đang tiến bộ!":"Cùng ôn lại nhé!";
+  $("#resultSubtitle").textContent=`Hoàn thành ${total} câu trong ${fmtTime(elapsed())}. Điểm tính theo đáp án tham chiếu trong tài liệu.`;
+  $("#correctCount").textContent=correct;$("#wrongCount").textContent=wrong;$("#blankCount").textContent=blank;
+  const list=$("#wrongList");list.innerHTML="";
+  if(!wrongItems.length && !blank){list.innerHTML="<p>Không có câu trả lời lệch đáp án tham chiếu. Tuyệt vời!</p>";}
+  else{
+    const title=document.createElement("div");title.className="eyebrow";title.textContent="CÂU CẦN ÔN LẠI";list.appendChild(title);
+    wrongItems.forEach(({q,chosen})=>{
+      const div=document.createElement("div");div.className="wrong-item";
+      const correctText=q.options.find(o=>o.key===q.answer)?.text||"";
+      div.innerHTML=`<b>Bài ${q.lesson} · Câu ${q.number}: ${escapeHtml(q.question)}</b><span>Bạn chọn: ${chosen} · Đáp án tham chiếu: ${q.answer}. ${escapeHtml(correctText)}</span>`;
+      list.appendChild(div);
+    });
+    state.lastWrong=wrongItems.map(x=>x.q.id);
+  }
+  saveProgress();
+}
+function goHome(){
+  clearInterval(state.timerId);$("#resultPanel").classList.add("hidden");$("#quizPanel").classList.add("hidden");$("#welcomePanel").classList.remove("hidden");
+}
+function retryQuiz(){startQuiz();}
+function reviewFiltered(kind){
+  let ids=[];
+  if(kind==="wrong") ids=state.lastWrong.length?state.lastWrong:state.questions.filter(q=>state.answers[q.id]&&state.answers[q.id]!==q.answer).map(q=>q.id);
+  if(kind==="flag") ids=[...state.flags];
+  if(!ids.length){alert(kind==="wrong"?"Chưa có câu sai trong phiên hiện tại.":"Bạn chưa đánh dấu câu nào.");return;}
+  const pool=BANK.filter(q=>ids.includes(q.id));
+  state.questions=pool.map(q=>({...q,displayOptions:$("#shuffleOptions").checked?shuffle(q.options):[...q.options]}));
+  state.index=0;state.checked=new Set();state.submitted=false;state.mode="practice";state.startedAt=Date.now();
+  clearInterval(state.timerId);state.timerId=setInterval(()=>$("#timer").textContent=fmtTime(elapsed()),1000);
+  $("#welcomePanel").classList.add("hidden");$("#resultPanel").classList.add("hidden");$("#quizPanel").classList.remove("hidden");
+  $("#submitBtn").classList.add("hidden");$("#nextBtn").classList.remove("hidden");if($("#checkBtn")) $("#checkBtn").classList.remove("hidden");
+  renderQuestion();
+}
+function resetSession(){
+  if(!confirm("Xóa toàn bộ câu trả lời và dấu đánh dấu đã lưu trên trình duyệt này?"))return;
+  state.answers={};state.flags.clear();state.checked.clear();state.lastWrong=[];
+  localStorage.removeItem(STORAGE_KEY);$("#answeredStat").textContent="0";goHome();selectLesson(state.selectedLesson);
+}
+$("#practiceMode").addEventListener("click",()=>setMode("practice"));
+$("#examMode").addEventListener("click",()=>setMode("exam"));
+$("#startBtn").addEventListener("click",startQuiz);
+if($("#checkBtn")) $("#checkBtn").addEventListener("click",checkAnswer);
+$("#flagBtn").addEventListener("click",toggleFlag);
+$("#nextBtn").addEventListener("click",nextQuestion);
+$("#prevBtn").addEventListener("click",previousQuestion);
+$("#submitBtn").addEventListener("click",()=>{if(confirm("Bạn chắc chắn muốn nộp bài?"))showResults();});
+$("#backHomeBtn").addEventListener("click",goHome);
+$("#retryBtn").addEventListener("click",retryQuiz);
+$("#reviewWrongBtn").addEventListener("click",()=>reviewFiltered("wrong"));
+$("#reviewFlagBtn").addEventListener("click",()=>reviewFiltered("flag"));
+$("#resetBtn").addEventListener("click",resetSession);
+
+renderLessons();loadProgress();selectLesson("all");
+</script>
+</body>
+</html>
