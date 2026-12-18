@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập từ vựng Unit 5 – Global Warming</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0f;--panel:#15151b;--panel2:#1c1c24;--text:#f4f4f6;--muted:#b2b2bf;--line:#30303a;--accent:#ff535c;--accentbg:#31191d;--green:#59dda2;--greenbg:#142c24;--red:#ff737c;--redbg:#351c20;--shadow:0 12px 30px #0004}
+body.light{color-scheme:light;--bg:#f5f5f7;--panel:#fff;--panel2:#f6f6fa;--text:#1c1c25;--muted:#626270;--line:#dedee5;--accent:#bd2835;--accentbg:#fce9eb;--green:#1d8057;--greenbg:#e3f6ec;--red:#ac2733;--redbg:#fce8ea;--shadow:0 10px 24px #25253b0a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit}
+button,select{cursor:pointer;color:var(--text);border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:11px 15px;font-weight:650}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.45}
+header{border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:10}
+.wrap{max-width:1130px;margin:auto;padding:0 20px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:15px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;display:grid;place-items:center;background:var(--accentbg);color:var(--accent);border-radius:12px;font-size:25px}
+h1,h2,p{margin:0}h1{font-size:clamp(18px,3vw,25px);line-height:1.25}h2{font-size:17px}
+.sub{font-size:13px;color:var(--muted);margin-top:3px}
+main{padding-block:26px 48px!important}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.toolbar select{max-width:100%}
+.spacer{flex:1}
+.primary{background:var(--accent);border-color:var(--accent);color:#12080a}
+body.light .primary{color:white}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 16px;min-width:0}
+.stat span{display:block;font-size:12px;color:var(--muted);font-weight:650}
+.stat strong{display:block;font-size:25px;font-variant-numeric:tabular-nums;margin-top:3px}
+.good{color:var(--green)}.bad{color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:22px}
+.question-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;font-weight:650}
+.progress{height:7px;background:var(--panel2);border-radius:100px;overflow:hidden;margin:13px 0 24px}
+.progress>div{height:100%;background:var(--accent);transition:width .2s;border-radius:100px}
+.prompt{font-size:14px;color:var(--muted);margin-bottom:7px}
+.word{font-size:clamp(25px,4vw,35px);font-weight:790;line-height:1.22;overflow-wrap:anywhere;margin-bottom:20px;min-height:40px}
+.answers{display:grid;gap:11px}
+.option{display:flex;align-items:center;gap:13px;text-align:left;min-height:64px;width:100%;padding:11px 13px;border:1px solid var(--line);font-size:17px;position:relative;font-weight:600}
+.option .letter{font-weight:800;display:grid;place-items:center;min-width:34px;height:34px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:15px;color:var(--muted)}
+.option .answertext{flex:1}
+.option.correct{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.option.wrong{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.option.locked{cursor:default}
+.option .indicator{font-weight:800}
+.feedback{border-radius:11px;margin-top:15px;padding:13px 14px;font-size:15px;line-height:1.5}
+.feedback.correct{background:var(--greenbg);color:var(--green)}.feedback.wrong{background:var(--redbg);color:var(--red)}
+.feedback small{display:block;color:var(--text);font-size:13px;margin-top:3px}
+.nav{display:flex;align-items:center;gap:10px;margin-top:19px}
+.nav button{flex:1}
+.sidebar h2{margin-bottom:12px}
+.toggle{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);margin:14px 0;font-weight:600;cursor:pointer}
+.toggle input{width:19px;height:19px;accent-color:var(--accent);cursor:pointer}
+.qgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:14px;max-height:400px;overflow:auto;padding:2px}
+.qgrid button{padding:0;aspect-ratio:1.1;min-width:0;font-size:14px;border-radius:8px;font-variant-numeric:tabular-nums}
+.qgrid button.ok{color:var(--green);background:var(--greenbg);border-color:var(--green)}
+.qgrid button.err{color:var(--red);background:var(--redbg);border-color:var(--red)}
+.qgrid button.active{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:4px;border:1px solid var(--line);background:var(--panel2);border-radius:3px}
+.dot.ok{background:var(--green)}.dot.err{background:var(--red)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tools button{flex:1}
+details{margin-top:18px;border:1px solid var(--line);padding:13px;border-radius:11px;background:var(--panel2)}
+summary{cursor:pointer;font-weight:700}
+.small{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.result{padding:18px;border:1px solid var(--accent);background:var(--accentbg);border-radius:13px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.result h2{font-size:19px}
+[hidden]{display:none!important}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.head{padding-block:12px}.wrap{padding-inline:13px}.card{padding:16px}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:21px}.stat span{font-size:11px}.toolbar button,.toolbar select{font-size:14px}.qgrid{grid-template-columns:repeat(8,minmax(0,1fr));max-height:260px}.word{margin-bottom:18px}.head .mark{display:none}}
+@media(max-width:400px){.qgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.stat{padding:7px}.option{font-size:16px}.toolbar{gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><div class="mark" aria-hidden="true">◎</div><div><h1>Unit 5 · Global Warming</h1><div class="sub">Ôn tập 57 từ vựng tiếng Anh</div></div></div><button id="theme" aria-label="Đổi giao diện">☀ Sáng</button></div></header>
+<main class="wrap">
+<div class="toolbar">
+<label for="mode" class="small">Chế độ:</label>
+<select id="mode"><option value="en">Anh → Việt (57 câu)</option><option value="vi">Việt → Anh (57 câu)</option><option value="all">Cả hai chiều (114 câu)</option></select>
+<button id="new">↻ Làm mới</button><div class="spacer"></div>
+<button id="retry" class="primary">Ôn câu sai (0)</button>
+</div>
+<div class="stats">
+<div class="stat"><span>Đúng</span><strong id="right" class="good">0</strong></div>
+<div class="stat"><span>Sai</span><strong id="wrong" class="bad">0</strong></div>
+<div class="stat"><span>Chưa làm</span><strong id="todo">57</strong></div>
+<div class="stat"><span>Điểm / 10</span><strong id="score">0.00</strong></div>
+</div>
+<div id="finish" class="result" hidden><div><h2 id="resultTitle">Hoàn thành!</h2><p id="resultText"></p></div><button id="finishRetry" class="primary">Ôn lại câu sai</button></div>
+<div class="layout">
+<section class="card" aria-label="Câu hỏi">
+<div class="question-top"><span id="position"></span><span id="direction"></span></div>
+<div class="progress" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+<p class="prompt" id="prompt"></p>
+<h2 class="word" id="word"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite" hidden></div>
+<div class="nav"><button id="prev">← Câu trước</button><button id="next" class="primary">Câu sau →</button></div>
+</section>
+<aside class="card sidebar">
+<h2>Danh sách câu hỏi</h2>
+<div class="legend"><span><i class="dot"></i>Chưa làm</span><span><i class="dot ok"></i>Đúng</span><span><i class="dot err"></i>Sai</span></div>
+<label class="toggle"><input type="checkbox" id="auto">Tự động chuyển câu</label>
+<div class="qgrid" id="grid"></div>
+<div class="tools"><button id="unanswered">Đến câu chưa làm</button><button id="reviewWrong">Xem câu sai</button></div>
+<details id="wrongList" hidden><summary>Danh sách câu sai đã lưu</summary><div id="wrongItems"></div></details>
+<details><summary>Bảng 57 từ vựng gốc</summary><div style="overflow:auto"><table><thead><tr><th>STT</th><th>Từ</th><th>Loại</th><th>Nghĩa</th></tr></thead><tbody id="dictionary"></tbody></table></div></details>
+</aside>
+</div>
+<footer>Phím 1–4 hoặc A–D chọn đáp án · ← / → chuyển câu. Tiến độ được lưu trên trình duyệt khi hỗ trợ lưu trữ.</footer>
+</main>
+<script>
+const DATA = [["Globe","noun","quả địa cầu"],["Global","adj","thuộc về toàn cầu"],["Globalize","verb","toàn cầu hóa"],["Globalization","noun","sự toàn cầu hóa"],["Global warming","noun","sự nóng lên toàn cầu"],["Cause","noun","nguyên nhân"],["Consequence","noun","hậu quả"],["Temperature","noun","nhiệt độ"],["Atmosphere","noun","bầu không khí"],["Increase","verb","tăng lên"],["Rise","verb","tăng lên"],["Go up","verb","tăng lên"],["Let","verb","cho phép"],["Remind","verb","nhắc nhở"],["Refer","verb","đề cập đến"],["Exactly","adv","chính xác"],["Produce","verb","sản xuất, tạo ra"],["Release","verb","thải ra, giải phóng"],["Emit","verb","phát ra"],["Fossil fuel","noun","nhiên liệu hóa thạch"],["Coal","noun","than đá"],["Oil","noun","dầu mỏ"],["Natural gas","noun","khí đốt"],["Heat-trapping","adj","giữ nhiệt"],["Carbon dioxide","noun","khí CO₂"],["Methane","noun","khí mê-tan"],["Greenhouse gas(es)","noun","khí nhà kính"],["Greenhouse effect","noun","hiệu ứng nhà kính"],["Emission(s)","noun","khí thải"],["Waste","noun","chất thải"],["Fuel(s)","noun","nhiên liệu"],["Deforestation","noun","sự phá rừng"],["Pollution","noun","sự ô nhiễm"],["Pollutant","noun","chất gây ô nhiễm"],["Impact","noun","tác động"],["Sea level","noun","mực nước biển"],["Melt","verb","tan chảy"],["Drought","noun","hạn hán"],["Campaign","noun","chiến dịch"],["Biodiversity","noun","đa dạng sinh học"],["Vulnerable","adj","dễ bị tổn thương"],["Habitat","noun","môi trường sống"],["Extinct","adj","tuyệt chủng"],["Conservation","noun","bảo tồn"],["Survive","verb","sống sót"],["Absorb","verb","hấp thụ"],["Awareness","noun","sự nhận thức"],["Ban","verb","cấm"],["Capture","verb","giữ, bắt, thu giữ"],["Carbon footprint","noun","lượng khí CO₂ thải ra (dấu chân carbon)"],["Catastrophic","adj","thảm khốc (mang tính thảm họa)"],["Clean-up","noun","việc dọn sạch"],["Climate change","noun","biến đổi khí hậu"],["Diversity","noun","sự đa dạng"],["Ecological","adj","thuộc về sinh thái"],["Soil","noun","đất trồng"],["Soot","noun","bồ hóng"]];
+const STORE='global-warming-quiz-57-v1';
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const read=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'null')}catch{return null}};
+let saved=read(), bank=new Set(saved?.bank||[]), settings={auto:!!saved?.auto,theme:saved?.theme==='light'?'light':'dark'}, state=null,timer=null;
+const typeName={noun:'danh từ',verb:'động từ',adj:'tính từ',adv:'trạng từ'};
+const ids=dir=>DATA.map((_,i)=>dir+':'+i);
+const item=id=>{const [dir,i]=id.split(':');return {dir,i:Number(i),data:DATA[Number(i)]}};
+const valid=id=>typeof id==='string'&&/^(en|vi):\d+$/.test(id)&&!!item(id).data;
+bank=new Set([...bank].filter(valid));
+function value(data,dir){return dir==='en'?data[2]:data[0]}
+function question(id){
+ const {dir,data}=item(id);
+ const correct=value(data,dir);
+ const same=shuffle(DATA.filter(d=>d[1]===data[1]&&d[2]!==data[2]&&value(d,dir)!==correct));
+ const other=shuffle(DATA.filter(d=>d[2]!==data[2]&&value(d,dir)!==correct));
+ // Không đưa các từ đồng nghĩa cùng bản dịch vào phương án gây nhiễu.
+ const candidates=[];
+ for(const d of [...same,...other]){const v=value(d,dir);if(v!==correct&&!candidates.includes(v))candidates.push(v);if(candidates.length===3)break}
+ return {id,correct,opts:shuffle([correct,...candidates])};
+}
+function start(mode,custom=null){
+ clearTimeout(timer);
+ const list=custom??(mode==='all'?[...ids('en'),...ids('vi')]:ids(mode));
+ if(!list.length)return;
+ state={mode,questions:list.map(question),answers:{},index:0};
+ if(mode!=='retry')$('mode').value=mode;
+ $('wrongList').hidden=true;$('wrongList').open=false;
+ render();
+}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({bank:[...bank],auto:settings.auto,theme:settings.theme,state}))}catch{}}
+function answered(q){return Object.prototype.hasOwnProperty.call(state.answers,q.id)}
+function ok(q){return state.answers[q.id]===q.correct}
+function stats(){return {right:state.questions.filter(q=>answered(q)&&ok(q)).length,wrong:state.questions.filter(q=>answered(q)&&!ok(q)).length,total:state.questions.length}}
+function setTheme(){document.body.classList.toggle('light',settings.theme==='light');$('theme').textContent=settings.theme==='light'?'☾ Tối':'☀ Sáng'}
+function updateBank(){
+ $('retry').textContent='Ôn câu sai ('+bank.size+')';$('retry').disabled=bank.size===0;$('finishRetry').disabled=bank.size===0;
+ $('wrongItems').replaceChildren();
+ if(!bank.size){const p=document.createElement('p');p.className='small';p.textContent='Không có câu sai nào đang lưu.';$('wrongItems').append(p);return}
+ [...bank].forEach(id=>{const {dir,data}=item(id);const p=document.createElement('p');p.className='small';p.style.marginTop='10px';p.textContent=(dir==='en'?'Anh → Việt: ':'Việt → Anh: ')+data[0]+' — '+data[2];$('wrongItems').append(p)});
+}
+function render(){
+ const q=state.questions[state.index],{dir,i,data}=item(q.id),done=answered(q),s=stats(),remaining=s.total-s.right-s.wrong;
+ $('right').textContent=s.right;$('wrong').textContent=s.wrong;$('todo').textContent=remaining;$('score').textContent=(10*s.right/s.total).toFixed(2);
+ $('position').textContent='Câu '+(state.index+1)+' / '+s.total+(state.mode==='retry'?' · Ôn sai':'');$('direction').textContent=dir==='en'?'Anh → Việt':'Việt → Anh';
+ const percent=Math.round(100*(s.total-remaining)/s.total);$('bar').style.width=percent+'%';$('bar').parentElement.setAttribute('aria-valuenow',percent);
+ $('prompt').textContent=dir==='en'?'Chọn nghĩa tiếng Việt đúng của từ sau:':'Chọn từ tiếng Anh tương ứng với nghĩa sau:';
+ $('word').textContent=dir==='en'?data[0]:data[2];
+ $('answers').replaceChildren();
+ q.opts.forEach((v,j)=>{
+  const b=document.createElement('button');b.className='option';b.type='button';
+  const l=document.createElement('span');l.className='letter';l.textContent='ABCD'[j];
+  const t=document.createElement('span');t.className='answertext';t.textContent=v;
+  b.append(l,t);b.setAttribute('aria-label','Đáp án '+'ABCD'[j]+': '+v);
+  if(done){b.classList.add('locked');b.setAttribute('aria-disabled','true');if(v===q.correct){b.classList.add('correct');const icon=document.createElement('span');icon.className='indicator';icon.textContent='✓';b.append(icon)}else if(v===state.answers[q.id]){b.classList.add('wrong');const icon=document.createElement('span');icon.className='indicator';icon.textContent='✕';b.append(icon)}}
+  b.addEventListener('click',()=>choose(j));$('answers').append(b);
+ });
+ const feedback=$('feedback');feedback.hidden=!done;feedback.replaceChildren();
+ if(done){feedback.className='feedback '+(ok(q)?'correct':'wrong');const strong=document.createElement('strong');strong.textContent=ok(q)?'✓ Chính xác!':'✕ Chưa đúng. Đáp án: '+q.correct;const detail=document.createElement('small');detail.textContent=data[0]+' ('+data[1]+' – '+typeName[data[1]]+') = '+data[2]+' · Từ số '+(i+1);feedback.append(strong,detail)}
+ $('prev').disabled=state.index===0;
+ $('next').disabled=state.index===s.total-1;
+ $('unanswered').disabled=!remaining;$('grid').replaceChildren();
+ state.questions.forEach((x,j)=>{const b=document.createElement('button');b.textContent=j+1;b.title='Câu '+(j+1);if(answered(x))b.classList.add(ok(x)?'ok':'err');if(j===state.index){b.classList.add('active');b.setAttribute('aria-current','step')}b.onclick=()=>go(j);$('grid').append(b)});
+ const active=$('grid').querySelector('.active');if(active){const grid=$('grid'),a=active.getBoundingClientRect(),g=grid.getBoundingClientRect();if(a.bottom>g.bottom)grid.scrollTop+=a.bottom-g.bottom+3;else if(a.top<g.top)grid.scrollTop-=g.top-a.top+3}
+ $('finish').hidden=remaining!==0;
+ if(!remaining){$('resultTitle').textContent=s.wrong?'Đã hoàn thành!':'Tuyệt vời! Đúng tất cả!';$('resultText').textContent='Bạn đúng '+s.right+'/'+s.total+' câu · '+(s.right*10/s.total).toFixed(2)+' điểm.'}
+ updateBank();save();
+}
+function go(i){clearTimeout(timer);if(i<0||i>=state.questions.length)return;state.index=i;render()}
+function choose(j){
+ const q=state.questions[state.index];if(answered(q)||j<0||j>=q.opts.length)return;
+ state.answers[q.id]=q.opts[j];
+ if(ok(q))bank.delete(q.id);else bank.add(q.id);
+ render();
+ if(settings.auto&&state.index<state.questions.length-1){timer=setTimeout(()=>go(state.index+1),ok(q)?850:1800)}
+}
+function canRestart(){const s=stats();return s.right+s.wrong===0||s.right+s.wrong===s.total||confirm('Bắt đầu lượt mới? Tiến độ lượt hiện tại sẽ được thay thế, các câu sai vẫn được lưu.')}
+function retry(){if(bank.size&&canRestart())start('retry',[...bank])}
+$('mode').onchange=()=>{if(canRestart())start($('mode').value);else $('mode').value=state.mode==='retry'?'en':state.mode};
+$('new').onclick=()=>{if(canRestart())start($('mode').value)};
+$('retry').onclick=retry;$('finishRetry').onclick=retry;
+$('prev').onclick=()=>go(state.index-1);$('next').onclick=()=>go(state.index+1);
+$('unanswered').onclick=()=>{const n=state.questions.findIndex(q=>!answered(q));if(n>=0)go(n)};
+$('reviewWrong').onclick=()=>{$('wrongList').hidden=false;$('wrongList').open=true;$('wrongList').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('auto').checked=settings.auto;$('auto').onchange=()=>{settings.auto=$('auto').checked;if(!settings.auto)clearTimeout(timer);save()};
+$('theme').onclick=()=>{settings.theme=settings.theme==='light'?'dark':'light';setTheme();save()};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea,button,summary')||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if('abcd'.includes(k)&&k.length===1){choose('abcd'.indexOf(k));e.preventDefault()}else if(/^[1-4]$/.test(k)){choose(Number(k)-1);e.preventDefault()}else if(k==='arrowleft'){go(state.index-1);e.preventDefault()}else if(k==='arrowright'){go(state.index+1);e.preventDefault()}});
+DATA.forEach((d,i)=>{const tr=document.createElement('tr');[i+1,...d].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});$('dictionary').append(tr)});
+setTheme();
+if(saved?.state?.questions?.length&&saved.state.questions.every(q=>valid(q.id)&&Array.isArray(q.opts)&&q.opts.length===4&&q.opts.includes(q.correct))&&saved.state.answers&&Number.isInteger(saved.state.index)&&saved.state.index>=0&&saved.state.index<saved.state.questions.length){state=saved.state;if(state.mode!=='retry')$('mode').value=state.mode;render()}else start('en');
+</script>
+</body>
+</html>
