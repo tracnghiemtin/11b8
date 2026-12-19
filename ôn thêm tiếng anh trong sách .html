@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Tiếng Anh - Unit 4 & Unit 5</title>
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --bg-accent: #e0e7ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: linear-gradient(160deg, var(--bg) 0%, #f8fafc 55%, var(--bg-accent) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
+
+    header.app-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 12px 8px;
+    }
+
+    header.app-header h1 {
+      font-size: clamp(1.4rem, 4vw, 1.95rem);
+      color: #312e81;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header.app-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 1px solid rgba(99, 102, 241, 0.14);
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .overview-item {
+      background: var(--primary-soft);
+      border: 1px solid rgba(79, 70, 229, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .overview-item .unit-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #4f46e5;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .overview-item .unit-badge.u5 {
+      background: #0d9488;
+    }
+
+    .overview-item h3 {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .overview-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Toggle switch */
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+
+    .toggle-box .label-wrap strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .toggle-box .label-wrap small {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 54px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(24px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+      min-height: 46px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Progress Bar */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      color: #312e81;
+      font-size: 0.98rem;
+    }
+
+    .round-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .round-pill.retry {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    /* Section & Passage */
+    .section-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4338ca;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    details.passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    details.passage-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #312e81;
+      font-size: 0.93rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.passage-box summary::after {
+      content: "▼";
+      font-size: 0.75rem;
+      color: var(--primary);
+      transition: transform 0.2s ease;
+    }
+
+    details.passage-box[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    details.passage-box .passage-content {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.7;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+    }
+
+    .question-text {
+      font-size: clamp(1.05rem, 2.8vw, 1.2rem);
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      transition: all 0.16s ease;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #818cf8;
+      background: #f5f7ff;
+    }
+
+    .option-btn .opt-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .instant-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .instant-feedback.ok {
+      background: var(--success-bg);
+      color: #14532d;
+      border: 1px solid var(--success-border);
+    }
+
+    .instant-feedback.err {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border: 1px solid var(--danger-border);
+    }
+
+    /* Navigation bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Result Summary */
+    .summary-hero {
+      text-align: center;
+      padding: 18px 12px 24px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      color: #312e81;
+    }
+
+    .score-circle.perfect {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .score-circle .big {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-circle .small {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .stat-box.ok .num { color: var(--success); }
+    .stat-box.err .num { color: var(--danger); }
+    .stat-box.pct .num { color: var(--primary); }
+
+    .stat-box .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .congrats-banner {
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      color: #14532d;
+      padding: 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Review list */
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .review-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+      border-left: 5px solid #cbd5e1;
+    }
+
+    .review-item.is-correct {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .review-item.is-wrong {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .review-item .r-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-item .r-q {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .review-item .r-ans {
+      font-size: 0.92rem;
+    }
+
+    .review-item .r-ans .u-ok { color: #15803d; font-weight: 700; }
+    .review-item .r-ans .u-err { color: #b91c1c; font-weight: 700; }
+    .review-item .r-ans .c-ans { color: #15803d; font-weight: 700; }
+
+    @media (max-width: 560px) {
+      .card { padding: 18px 14px; }
+      .nav-bar { flex-direction: column-reverse; align-items: stretch; }
+      .nav-group { width: 100%; }
+      .nav-group .btn, .nav-bar > .btn { flex: 1; }
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>Ôn tập Tiếng Anh - Unit 4 &amp; Unit 5</h1>
+      <p>Tổng cộng 62 câu hỏi trắc nghiệm &bull; Tự động đảo câu hỏi &amp; đáp án &bull; Làm lại câu sai</p>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="card">
+      <h2 style="font-size:1.25rem; color:#1e1b4b; margin-bottom:6px;">Chào mừng bạn đến với bài ôn tập!</h2>
+      <p style="color:var(--muted); font-size:0.95rem;">
+        Toàn bộ <strong>62 câu hỏi</strong> đã được tổng hợp đầy đủ. Mỗi lượt làm bài sẽ tự động <strong>đảo thứ tự câu hỏi</strong> và <strong>đảo vị trí các đáp án</strong> để bạn học chắc kiến thức thay vì nhớ vị trí A/B/C/D.
+      </p>
+
+      <div class="overview-grid">
+        <div class="overview-item">
+          <span class="unit-badge">Unit 4 - ASEAN</span>
+          <h3>Reading: Building friendship through sports</h3>
+          <span>5 câu hỏi (Q29–Q33)</span>
+        </div>
+        <div class="overview-item">
+          <span class="unit-badge u5">Unit 5 - Global Warming</span>
+          <h3>Reading: Climate change</h3>
+          <span>6 câu hỏi (Q34–Q39)</span>
+        </div>
+        <div class="overview-item">
+          <span class="unit-badge u5">Unit 5 - Global Warming</span>
+          <h3>Vocabulary 1, 2 &amp; 3</h3>
+          <span>24 câu hỏi (Từ vựng trọng tâm)</span>
+        </div>
+        <div class="overview-item">
+          <span class="unit-badge u5">Unit 5 - Global Warming</span>
+          <h3>Reading 2: Renewable energy is the future</h3>
+          <span>10 câu hỏi (Blank 1–10)</span>
+        </div>
+        <div class="overview-item">
+          <span class="unit-badge">Unit 4 - ASEAN</span>
+          <h3>Reading 1: Puppets bring ASEAN together</h3>
+          <span>8 câu hỏi (Blank 1–8)</span>
+        </div>
+        <div class="overview-item">
+          <span class="unit-badge">Unit 4 - ASEAN</span>
+          <h3>Reading 2: Headings &amp; Definitions</h3>
+          <span>9 câu hỏi (4 Headings + 5 Definitions)</span>
+        </div>
+      </div>
+
+      <div class="toggle-box">
+        <div class="label-wrap">
+          <strong>Hiện đáp án ngay khi chọn</strong>
+          <small>Tắt (mặc định): chấm điểm khi nộp bài. Bật: hiện xanh/đỏ ngay lập tức sau mỗi lần chọn.</small>
+        </div>
+        <label class="switch" aria-label="Hiện đáp án ngay khi chọn">
+          <input type="checkbox" id="instant-mode-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary btn-full">Bắt đầu làm bài (62 câu hỏi)</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="progress-header">
+        <div class="progress-label" id="progress-label">Câu 1 / 62</div>
+        <div class="round-pill" id="round-pill">Lượt chính</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="section-tag" id="section-tag">Section</div>
+
+      <details class="passage-box hidden" id="passage-box">
+        <summary>Xem đoạn văn đọc hiểu (bấm để mở / thu gọn)</summary>
+        <div class="passage-content" id="passage-content"></div>
+      </details>
+
+      <div class="question-text" id="question-text"></div>
+      <div class="options-list" id="options-list"></div>
+      <div id="instant-feedback" class="instant-feedback hidden"></div>
+
+      <div class="nav-bar">
+        <div class="nav-group">
+          <button id="prev-btn" class="btn btn-secondary">&larr; Câu trước</button>
+          <button id="next-btn" class="btn btn-primary">Câu tiếp &rarr;</button>
+        </div>
+        <button id="submit-btn" class="btn btn-success">Nộp bài</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="card hidden">
+      <div class="summary-hero">
+        <div class="score-circle" id="score-circle">
+          <span class="big" id="score-percent">0%</span>
+          <span class="small" id="score-fraction">0/0</span>
+        </div>
+        <h2 style="font-size:1.35rem; color:#1e1b4b;" id="result-title">Kết quả lượt làm bài</h2>
+        <p style="color:var(--muted); margin-top:4px;" id="result-subtitle"></p>
+
+        <div class="stats-row">
+          <div class="stat-box ok">
+            <span class="num" id="stat-correct">0</span>
+            <span class="lbl">Câu đúng</span>
+          </div>
+          <div class="stat-box err">
+            <span class="num" id="stat-wrong">0</span>
+            <span class="lbl">Sai / Chưa làm</span>
+          </div>
+          <div class="stat-box pct">
+            <span class="num" id="stat-percent">0%</span>
+            <span class="lbl">Tỷ lệ đúng</span>
+          </div>
+        </div>
+
+        <div id="congrats-banner" class="congrats-banner hidden">
+          Xuất sắc! Bạn đã trả lời đúng toàn bộ câu hỏi!
+        </div>
+
+        <div class="action-buttons">
+          <button id="retry-wrong-btn" class="btn btn-danger btn-full hidden">Làm lại các câu sai (0 câu)</button>
+          <button id="restart-all-btn" class="btn btn-primary btn-full">Làm lại từ đầu (Toàn bộ 62 câu)</button>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h3 style="font-size:1.1rem; color:#1e1b4b;">Chi tiết bài làm</h3>
+        <span style="font-size:0.85rem; color:var(--muted);" id="review-count-label"></span>
+      </div>
+      <div id="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // Passages shared across reading questions
+    const PASSAGE_ASG =
+      "The ASEAN School Games (ASG) is an annual sports event for schools in ASEAN. It is organised with the support of the ASEAN Schools Sports Council (ASSC) - a (29) ____ organisation that promotes sports among member countries. Before 2009, the games were (30) ____ as a series of single sports events in the region. This was changed in 2009 when a new games format was introduced. The 1st ASG, planned under the new games format, took place in Thailand. The event attracts thousands of secondary school student athletes and other (31) ____ from ASEAN countries. So far, 20 sports have been held in the ASG, including athletics, swimming, badminton, volleyball, sepak takraw, table tennis, and basketball. The ASG provides opportunities for school athletes to show their sporting (32) ____ and interact with their peers. The event is also a great way to promote (33) ____ and cultural exchange among students in the Southeast Asian region.";
+
+    const PASSAGE_CLIMATE =
+      "Climate change has affected wild animals and plants all over the world, but some species are more endangered than others. Polar animals, whose icy habitat is melting in the warmer temperatures, are particularly at risk. In fact, studies show that the Arctic sea ice is melting faster than ever! Polar bears and seals need sea ice as places to raise their young, feed, or rest. Rising sea levels threaten the habitats of sea turtles, which depend on beaches to lay their eggs. Many people may not know that the temperature of nests <strong>determines</strong> whether the eggs are male or female. Unfortunately, rising temperatures mean that most turtles will be born females, and this may lead to population decline. Climate change does not only have an impact on wildlife, <strong>it</strong>'s affecting us, too. Farmers, especially in developing countries, are the most affected. They are dealing with higher temperatures, heavier rainfall, floods, and droughts. Environmental conditions can also affect plant growth and crop quality. For example, in Kenya, because of climate change, rainfall is becoming heavier and less predictable. Droughts are often followed by large amounts of rain, which makes growing tea, Kenya's most important crop, very difficult.";
+
+    const PASSAGE_RENEWABLE =
+      "Most of our energy comes from fossil fuels. Burning them increases the amount of greenhouse gas (1) ____ in the atmosphere. If we continue to use fossil fuels the way we do now, we will soon run (2) ____ of them. Fortunately, we no longer have to depend only on fossil fuels like oil, coal, and natural gas. We can use renewable energy from sources such as wind, rain, waves, and sunlight, which can be replaced (3) ____. In addition, such energy has a low (4) ____ impact. Renewable energy used to be very expensive. In recent years, (5) ____, it has become cheaper and easier to produce thanks to technological advances. Wind energy is one of the (6) ____ and most sustainable type of energy. It does not release carbon emissions and is entirely renewable as there will always be wind. Solar power is the most (7) ____ source of renewable energy. It exists in large quantities and is freely available. It is also completely renewable as the (8) ____ will keep on shining. Hydropower, a form of renewable energy that uses the force of fast-moving water to produce electricity, is even more reliable than solar or wind power. There are other types of renewable energy available. In the future, we will need to use more renewable energy (9) ____ to meet our energy needs and reduce the (10) ____ impact of global warming.";
+
+    const PASSAGE_PUPPETS =
+      "Puppetry is an old (1) ____ in Southeast Asia, which is not just for children, but for audiences of all ages. Puppets in the (2) ____ vary in size and style, and their colourful designs are often crafted by the artists themselves. Puppet performances are also influenced by different (3) ____, styles and skills. For example, performances in Malaysia and Thailand start with a battle while in Indonesia speech is very important. However, these differences didn't stop puppetry artists from ASEAN countries to (4) ____ and begin the ASEAN Puppets Exchange Programme in 2014. Despite the different cultures and languages, the programme has managed to develop a united yet diverse (5) ____ of ASEAN artists. Since 2014, there have been many workshops (6) ____ local puppet traditions. In addition, professional artists from one country have the opportunity to visit and (7) ____ community artists from another country, or work with other professional artists to create joint performances. They all come together because of their love of puppetry and telling stories through puppets. Their live puppet shows continue to entertain, (8) ____, and bond people in ASEAN.";
+
+    // Complete 62-question bank with safe object-based answer structure
+    const QUESTION_BANK = [
+      // Section: Reading - Building friendship through sports (Unit 4) [1-5]
+      {
+        id: 1,
+        section: "Reading - Building friendship through sports (Unit 4)",
+        passage: PASSAGE_ASG,
+        question: "(Q29) Choose the best answer for blank (29):",
+        options: [
+          { text: "cultural", isCorrect: false },
+          { text: "international", isCorrect: false },
+          { text: "region", isCorrect: false },
+          { text: "regional", isCorrect: true }
+        ]
+      },
+      {
+        id: 2,
+        section: "Reading - Building friendship through sports (Unit 4)",
+        passage: PASSAGE_ASG,
+        question: "(Q30) Choose the best answer for blank (30):",
+        options: [
+          { text: "built", isCorrect: false },
+          { text: "guided", isCorrect: false },
+          { text: "played", isCorrect: true },
+          { text: "placed", isCorrect: false }
+        ]
+      },
+      {
+        id: 3,
+        section: "Reading - Building friendship through sports (Unit 4)",
+        passage: PASSAGE_ASG,
+        question: "(Q31) Choose the best answer for blank (31):",
+        options: [
+          { text: "teachers", isCorrect: false },
+          { text: "representatives", isCorrect: true },
+          { text: "leaders", isCorrect: false },
+          { text: "relations", isCorrect: false }
+        ]
+      },
+      {
+        id: 4,
+        section: "Reading - Building friendship through sports (Unit 4)",
+        passage: PASSAGE_ASG,
+        question: "(Q32) Choose the best answer for blank (32):",
+        options: [
+          { text: "dreams", isCorrect: false },
+          { text: "gifts", isCorrect: false },
+          { text: "talents", isCorrect: true },
+          { text: "education", isCorrect: false }
+        ]
+      },
+      {
+        id: 5,
+        section: "Reading - Building friendship through sports (Unit 4)",
+        passage: PASSAGE_ASG,
+        question: "(Q33) Choose the best answer for blank (33):",
+        options: [
+          { text: "friendship", isCorrect: true },
+          { text: "teamwork", isCorrect: false },
+          { text: "development", isCorrect: false },
+          { text: "contribution", isCorrect: false }
+        ]
+      },
+
+      // Section: Reading - Climate change (Unit 5) [6-11]
+      {
+        id: 6,
+        section: "Reading - Climate change (Unit 5)",
+        passage: PASSAGE_CLIMATE,
+        question: "(Q34) What is the text about?",
+        options: [
+          { text: "The causes of climate change.", isCorrect: false },
+          { text: "The effects of climate change.", isCorrect: true },
+          { text: "The ways people deal with climate change.", isCorrect: false },
+          { text: "The causes and solutions to climate change.", isCorrect: false }
+        ]
+      },
+      {
+        id: 7,
+        section: "Reading - Climate change (Unit 5)",
+        passage: PASSAGE_CLIMATE,
+        question: "(Q35) What threatens the natural habitat of Arctic animals?",
+        options: [
+          { text: "Rising temperatures.", isCorrect: true },
+          { text: "Rising sea levels.", isCorrect: false },
+          { text: "Resting places.", isCorrect: false },
+          { text: "Sea ice.", isCorrect: false }
+        ]
+      },
+      {
+        id: 8,
+        section: "Reading - Climate change (Unit 5)",
+        passage: PASSAGE_CLIMATE,
+        question: "(Q36) The word 'determines' in paragraph 2 mostly means ____.",
+        options: [
+          { text: "discovers", isCorrect: false },
+          { text: "questions", isCorrect: false },
+          { text: "concludes", isCorrect: false },
+          { text: "decides", isCorrect: true }
+        ]
+      },
+      {
+        id: 9,
+        section: "Reading - Climate change (Unit 5)",
+        passage: PASSAGE_CLIMATE,
+        question: "(Q37) According to the text, what could happen to turtle populations as a result of climate change?",
+        options: [
+          { text: "There will be more turtles in the future.", isCorrect: false },
+          { text: "There will be no nesting beaches for turtles to lay eggs.", isCorrect: false },
+          { text: "The number of females will be higher than the number of males.", isCorrect: true },
+          { text: "The turtle eggs will be easily broken.", isCorrect: false }
+        ]
+      },
+      {
+        id: 10,
+        section: "Reading - Climate change (Unit 5)",
+        passage: PASSAGE_CLIMATE,
+        question: "(Q38) What does the word 'it' in paragraph 3 refer to?",
+        options: [
+          { text: "an impact", isCorrect: false },
+          { text: "wildlife", isCorrect: false },
+          { text: "farming", isCorrect: false },
+          { text: "climate change", isCorrect: true }
+        ]
+      },
+      {
+        id: 11,
+        section: "Reading - Climate change (Unit 5)",
+        passage: PASSAGE_CLIMATE,
+        question: "(Q39) Which environmental condition can affect the quality of tea?",
+        options: [
+          { text: "Ice melting.", isCorrect: false },
+          { text: "The amount of rain.", isCorrect: true },
+          { text: "Snow.", isCorrect: false },
+          { text: "Wind.", isCorrect: false }
+        ]
+      },
+
+      // Section: Vocabulary 1 - Global Warming (Unit 5) [12-19]
+      {
+        id: 12,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "Solid ____ like coal and wood are still used for cooking and heating.",
+        options: [
+          { text: "fuels", isCorrect: true },
+          { text: "coal", isCorrect: false },
+          { text: "release", isCorrect: false },
+          { text: "methane", isCorrect: false }
+        ]
+      },
+      {
+        id: 13,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "Burning ____ for heating and cooking can increase indoor air pollution.",
+        options: [
+          { text: "coal", isCorrect: true },
+          { text: "fuel", isCorrect: false },
+          { text: "waste", isCorrect: false },
+          { text: "warming", isCorrect: false }
+        ]
+      },
+      {
+        id: 14,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "When trees are cut down or burnt, they ____ the carbon they store into the atmosphere.",
+        options: [
+          { text: "release", isCorrect: true },
+          { text: "trap", isCorrect: false },
+          { text: "melt", isCorrect: false },
+          { text: "emit", isCorrect: false }
+        ]
+      },
+      {
+        id: 15,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "Many people are not aware that ____ is a stronger greenhouse gas than carbon dioxide.",
+        options: [
+          { text: "methane", isCorrect: true },
+          { text: "coal", isCorrect: false },
+          { text: "waste", isCorrect: false },
+          { text: "fuel", isCorrect: false }
+        ]
+      },
+      {
+        id: 16,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "One of our goals is to reduce global CO2 ____ by half in about ten years' time.",
+        options: [
+          { text: "emissions", isCorrect: true },
+          { text: "warming", isCorrect: false },
+          { text: "waste", isCorrect: false },
+          { text: "release", isCorrect: false }
+        ]
+      },
+      {
+        id: 17,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "Carbon dioxide is a ____ gas because it traps too much of the sun's heat and stops it from escaping back into space.",
+        options: [
+          { text: "heat-trapping", isCorrect: true },
+          { text: "warming", isCorrect: false },
+          { text: "renewable", isCorrect: false },
+          { text: "organic", isCorrect: false }
+        ]
+      },
+      {
+        id: 18,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "It is important to understand the causes and effects of global ____ to protect our planet.",
+        options: [
+          { text: "warming", isCorrect: true },
+          { text: "emission", isCorrect: false },
+          { text: "fuel", isCorrect: false },
+          { text: "waste", isCorrect: false }
+        ]
+      },
+      {
+        id: 19,
+        section: "Vocabulary 1 - Global Warming (Unit 5)",
+        question: "Soot from burning rubbish and organic ____ in open fires can cause the worst type of air pollution.",
+        options: [
+          { text: "waste", isCorrect: true },
+          { text: "methane", isCorrect: false },
+          { text: "coal", isCorrect: false },
+          { text: "warming", isCorrect: false }
+        ]
+      },
+
+      // Section: Vocabulary 2 - Choose the correct word or phrase (Unit 5) [20-27]
+      {
+        id: 20,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "____ are heat-trapping pollutants that cause global warming.",
+        options: [
+          { text: "Greenhouse gases", isCorrect: true },
+          { text: "Renewable sources", isCorrect: false }
+        ]
+      },
+      {
+        id: 21,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "Emissions of ____ from indoor stoves can cause serious health problems.",
+        options: [
+          { text: "black carbon", isCorrect: true },
+          { text: "greenhouse effect", isCorrect: false }
+        ]
+      },
+      {
+        id: 22,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "When black carbon falls on snow, it warms its surface and the snow ____ faster.",
+        options: [
+          { text: "melts", isCorrect: true },
+          { text: "releases", isCorrect: false }
+        ]
+      },
+      {
+        id: 23,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "Carbon dioxide and other greenhouse gases are mainly produced by human ____.",
+        options: [
+          { text: "activities", isCorrect: true },
+          { text: "bodies", isCorrect: false }
+        ]
+      },
+      {
+        id: 24,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "____ means cutting down or burning the trees in an area.",
+        options: [
+          { text: "Deforestation", isCorrect: true },
+          { text: "The greenhouse effect", isCorrect: false }
+        ]
+      },
+      {
+        id: 25,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "The burning of ____ can kill useful soil bacteria and make the soil poorer.",
+        options: [
+          { text: "crop waste", isCorrect: true },
+          { text: "fossil fuels", isCorrect: false }
+        ]
+      },
+      {
+        id: 26,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "____ energy is important to our future as it is clean and sustainable.",
+        options: [
+          { text: "Renewable", isCorrect: true },
+          { text: "Non-renewable", isCorrect: false }
+        ]
+      },
+      {
+        id: 27,
+        section: "Vocabulary 2 - Choose the correct word or phrase (Unit 5)",
+        question: "Increase in temperatures can add more water to oceans, which can lead to a rise in ____.",
+        options: [
+          { text: "sea levels", isCorrect: true },
+          { text: "CO2 levels", isCorrect: false }
+        ]
+      },
+
+      // Section: Vocabulary 3 - Best answers (Unit 5) [28-35]
+      {
+        id: 28,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "Global warming is the ____ in the earth's temperature caused by greenhouse gases.",
+        options: [
+          { text: "balance", isCorrect: false },
+          { text: "pollution", isCorrect: false },
+          { text: "increase", isCorrect: true },
+          { text: "heat", isCorrect: false }
+        ]
+      },
+      {
+        id: 29,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "How do greenhouse gases ____ heat in the earth's atmosphere?",
+        options: [
+          { text: "trap", isCorrect: true },
+          { text: "burn", isCorrect: false },
+          { text: "melt", isCorrect: false },
+          { text: "cut", isCorrect: false }
+        ]
+      },
+      {
+        id: 30,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "The greenhouse ____ is the gradual warming of the earth's surface.",
+        options: [
+          { text: "effect", isCorrect: true },
+          { text: "gas", isCorrect: false },
+          { text: "pollution", isCorrect: false },
+          { text: "impact", isCorrect: false }
+        ]
+      },
+      {
+        id: 31,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "Do you think ____ global temperature rise to 1.5°C is possible?",
+        options: [
+          { text: "cooling", isCorrect: false },
+          { text: "limiting", isCorrect: true },
+          { text: "achieving", isCorrect: false },
+          { text: "stopping", isCorrect: false }
+        ]
+      },
+      {
+        id: 32,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "Countries should switch ____ clean sources of energy.",
+        options: [
+          { text: "from", isCorrect: false },
+          { text: "on", isCorrect: false },
+          { text: "to", isCorrect: true },
+          { text: "off", isCorrect: false }
+        ]
+      },
+      {
+        id: 33,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "Forests are useful as they ____ CO2 from the atmosphere and slow global warming.",
+        options: [
+          { text: "release", isCorrect: false },
+          { text: "remove", isCorrect: true },
+          { text: "cut", isCorrect: false },
+          { text: "replace", isCorrect: false }
+        ]
+      },
+      {
+        id: 34,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "Ending deforestation will be an ____ way to limit global warming.",
+        options: [
+          { text: "useful", isCorrect: false },
+          { text: "unusual", isCorrect: false },
+          { text: "equal", isCorrect: false },
+          { text: "effective", isCorrect: true }
+        ]
+      },
+      {
+        id: 35,
+        section: "Vocabulary 3 - Best answers (Unit 5)",
+        question: "Methane is ____ for more than 30 per cent of global warming from human activities.",
+        options: [
+          { text: "responsible", isCorrect: true },
+          { text: "dirty", isCorrect: false },
+          { text: "powerful", isCorrect: false },
+          { text: "important", isCorrect: false }
+        ]
+      },
+
+      // Section: Reading 2 - Renewable energy is the future (Unit 5) [36-45]
+      {
+        id: 36,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 1) Burning them increases the amount of greenhouse gas (1) ____ in the atmosphere.",
+        options: [
+          { text: "sources", isCorrect: false },
+          { text: "representatives", isCorrect: false },
+          { text: "fuels", isCorrect: false },
+          { text: "emissions", isCorrect: true }
+        ]
+      },
+      {
+        id: 37,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 2) If we continue to use fossil fuels the way we do now, we will soon run (2) ____ of them.",
+        options: [
+          { text: "across", isCorrect: false },
+          { text: "into", isCorrect: false },
+          { text: "out", isCorrect: true },
+          { text: "away", isCorrect: false }
+        ]
+      },
+      {
+        id: 38,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 3) ...renewable energy from sources such as wind, rain, waves, and sunlight, which can be replaced (3) ____.",
+        options: [
+          { text: "naturally", isCorrect: true },
+          { text: "carefully", isCorrect: false },
+          { text: "normally", isCorrect: false },
+          { text: "finally", isCorrect: false }
+        ]
+      },
+      {
+        id: 39,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 4) In addition, such energy has a low (4) ____ impact.",
+        options: [
+          { text: "efficient", isCorrect: false },
+          { text: "environmental", isCorrect: true },
+          { text: "natural", isCorrect: false },
+          { text: "careful", isCorrect: false }
+        ]
+      },
+      {
+        id: 40,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 5) In recent years, (5) ____, it has become cheaper and easier to produce...",
+        options: [
+          { text: "however", isCorrect: true },
+          { text: "in addition", isCorrect: false },
+          { text: "in short", isCorrect: false },
+          { text: "actually", isCorrect: false }
+        ]
+      },
+      {
+        id: 41,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 6) Wind energy is one of the (6) ____ and most sustainable type of energy.",
+        options: [
+          { text: "dirtiest", isCorrect: false },
+          { text: "most serious", isCorrect: false },
+          { text: "cleanest", isCorrect: true },
+          { text: "biggest", isCorrect: false }
+        ]
+      },
+      {
+        id: 42,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 7) Solar power is the most (7) ____ source of renewable energy.",
+        options: [
+          { text: "positive", isCorrect: false },
+          { text: "global", isCorrect: false },
+          { text: "heavy", isCorrect: false },
+          { text: "common", isCorrect: true }
+        ]
+      },
+      {
+        id: 43,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 8) It is also completely renewable as the (8) ____ will keep on shining.",
+        options: [
+          { text: "rain", isCorrect: false },
+          { text: "sun", isCorrect: true },
+          { text: "light", isCorrect: false },
+          { text: "wind", isCorrect: false }
+        ]
+      },
+      {
+        id: 44,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 9) ...we will need to use more renewable energy (9) ____ to meet our energy needs...",
+        options: [
+          { text: "sources", isCorrect: true },
+          { text: "challenges", isCorrect: false },
+          { text: "waves", isCorrect: false },
+          { text: "activities", isCorrect: false }
+        ]
+      },
+      {
+        id: 45,
+        section: "Reading 2 - Renewable energy is the future (Unit 5)",
+        passage: PASSAGE_RENEWABLE,
+        question: "(Blank 10) ...and reduce the (10) ____ impact of global warming.",
+        options: [
+          { text: "active", isCorrect: false },
+          { text: "effective", isCorrect: false },
+          { text: "negative", isCorrect: true },
+          { text: "positive", isCorrect: false }
+        ]
+      },
+
+      // Section: Reading 1 - Puppets bring ASEAN together (Unit 4) [46-53]
+      {
+        id: 46,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 1) Puppetry is an old (1) ____ in Southeast Asia...",
+        options: [
+          { text: "type", isCorrect: false },
+          { text: "art form", isCorrect: true },
+          { text: "performance", isCorrect: false },
+          { text: "stage", isCorrect: false }
+        ]
+      },
+      {
+        id: 47,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 2) Puppets in the (2) ____ vary in size and style...",
+        options: [
+          { text: "place", isCorrect: false },
+          { text: "city", isCorrect: false },
+          { text: "region", isCorrect: true },
+          { text: "country", isCorrect: false }
+        ]
+      },
+      {
+        id: 48,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 3) Puppet performances are also influenced by different (3) ____, styles and skills.",
+        options: [
+          { text: "traditions", isCorrect: true },
+          { text: "people", isCorrect: false },
+          { text: "groups", isCorrect: false },
+          { text: "manners", isCorrect: false }
+        ]
+      },
+      {
+        id: 49,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 4) ...didn't stop puppetry artists from ASEAN countries to (4) ____ and begin...",
+        options: [
+          { text: "combine", isCorrect: false },
+          { text: "start up", isCorrect: false },
+          { text: "get together", isCorrect: true },
+          { text: "set off", isCorrect: false }
+        ]
+      },
+      {
+        id: 50,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 5) ...develop a united yet diverse (5) ____ of ASEAN artists.",
+        options: [
+          { text: "collection", isCorrect: false },
+          { text: "board", isCorrect: false },
+          { text: "form", isCorrect: false },
+          { text: "community", isCorrect: true }
+        ]
+      },
+      {
+        id: 51,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 6) Since 2014, there have been many workshops (6) ____ local puppet traditions.",
+        options: [
+          { text: "beginning", isCorrect: false },
+          { text: "presenting", isCorrect: true },
+          { text: "ending", isCorrect: false },
+          { text: "taking", isCorrect: false }
+        ]
+      },
+      {
+        id: 52,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 7) ...have the opportunity to visit and (7) ____ community artists from another country...",
+        options: [
+          { text: "coach", isCorrect: true },
+          { text: "lecture", isCorrect: false },
+          { text: "host", isCorrect: false },
+          { text: "conduct", isCorrect: false }
+        ]
+      },
+      {
+        id: 53,
+        section: "Reading 1 - Puppets bring ASEAN together (Unit 4)",
+        passage: PASSAGE_PUPPETS,
+        question: "(Blank 8) Their live puppet shows continue to entertain, (8) ____, and bond people in ASEAN.",
+        options: [
+          { text: "perform", isCorrect: false },
+          { text: "express", isCorrect: false },
+          { text: "educate", isCorrect: true },
+          { text: "show", isCorrect: false }
+        ]
+      },
+
+      // Section: Reading 2 - ASEAN Headings (Unit 4) [54-57]
+      {
+        id: 54,
+        section: "Reading 2 - ASEAN Headings (Unit 4)",
+        question: 'Paragraph 1 ("The Association of Southeast Asian Nations (ASEAN) was created on 8 August 1967... Brunei became a member in 1984, Viet Nam in 1995...") matches which heading?',
+        options: [
+          { text: "Achievements", isCorrect: false },
+          { text: "History and members", isCorrect: true },
+          { text: "Population", isCorrect: false },
+          { text: "Goals", isCorrect: false }
+        ]
+      },
+      {
+        id: 55,
+        section: "Reading 2 - ASEAN Headings (Unit 4)",
+        question: 'Paragraph 2 ("With nearly 700 million inhabitants, ASEAN is one of the most culturally diverse regions...") matches which heading?',
+        options: [
+          { text: "Achievements", isCorrect: false },
+          { text: "History and members", isCorrect: false },
+          { text: "Population", isCorrect: true },
+          { text: "Goals", isCorrect: false }
+        ]
+      },
+      {
+        id: 56,
+        section: "Reading 2 - ASEAN Headings (Unit 4)",
+        question: 'Paragraph 3 ("The main purpose of ASEAN is to promote the economic growth, social progress, and cultural development...") matches which heading?',
+        options: [
+          { text: "Achievements", isCorrect: false },
+          { text: "History and members", isCorrect: false },
+          { text: "Population", isCorrect: false },
+          { text: "Goals", isCorrect: true }
+        ]
+      },
+      {
+        id: 57,
+        section: "Reading 2 - ASEAN Headings (Unit 4)",
+        question: 'Paragraph 4 ("ASEAN has contributed to building long-term peace, security, and prosperity... world\'s fifth-largest economy...") matches which heading?',
+        options: [
+          { text: "Achievements", isCorrect: true },
+          { text: "History and members", isCorrect: false },
+          { text: "Population", isCorrect: false },
+          { text: "Goals", isCorrect: false }
+        ]
+      },
+
+      // Section: Reading 2 - Highlighted Words Definitions (Unit 4) [58-62]
+      {
+        id: 58,
+        section: "Reading 2 - Highlighted Words Definitions (Unit 4)",
+        question: 'Which word means: "the process of improving or developing"?',
+        options: [
+          { text: "progress", isCorrect: true },
+          { text: "diversity", isCorrect: false },
+          { text: "inhabitants", isCorrect: false },
+          { text: "poverty", isCorrect: false }
+        ]
+      },
+      {
+        id: 59,
+        section: "Reading 2 - Highlighted Words Definitions (Unit 4)",
+        question: 'Which word means: "a range of different people or things"?',
+        options: [
+          { text: "progress", isCorrect: false },
+          { text: "diversity", isCorrect: true },
+          { text: "labour force", isCorrect: false },
+          { text: "poverty", isCorrect: false }
+        ]
+      },
+      {
+        id: 60,
+        section: "Reading 2 - Highlighted Words Definitions (Unit 4)",
+        question: 'Which word means: "people or animals that live in a particular place"?',
+        options: [
+          { text: "diversity", isCorrect: false },
+          { text: "inhabitants", isCorrect: true },
+          { text: "labour force", isCorrect: false },
+          { text: "progress", isCorrect: false }
+        ]
+      },
+      {
+        id: 61,
+        section: "Reading 2 - Highlighted Words Definitions (Unit 4)",
+        question: 'Which word means: "all the people who work in a country"?',
+        options: [
+          { text: "inhabitants", isCorrect: false },
+          { text: "progress", isCorrect: false },
+          { text: "labour force", isCorrect: true },
+          { text: "poverty", isCorrect: false }
+        ]
+      },
+      {
+        id: 62,
+        section: "Reading 2 - Highlighted Words Definitions (Unit 4)",
+        question: 'Which word means: "the state of being poor"?',
+        options: [
+          { text: "diversity", isCorrect: false },
+          { text: "inhabitants", isCorrect: false },
+          { text: "labour force", isCorrect: false },
+          { text: "poverty", isCorrect: true }
+        ]
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Fisher-Yates shuffle returning a new shuffled array
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // App State
+    let activeQuestions = [];   // Current round's shuffled questions with shuffled options
+    let userSelections = {};    // Map: question.id -> selected option index in current shuffled options
+    let currentIndex = 0;
+    let instantMode = false;
+    let isRetryRound = false;
+    let lastMissedQuestions = [];
+
+    // DOM Elements
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const instantModeToggle = document.getElementById("instant-mode-toggle");
+    const startBtn = document.getElementById("start-btn");
+
+    const progressLabel = document.getElementById("progress-label");
+    const roundPill = document.getElementById("round-pill");
+    const progressFill = document.getElementById("progress-fill");
+    const sectionTag = document.getElementById("section-tag");
+    const passageBox = document.getElementById("passage-box");
+    const passageContent = document.getElementById("passage-content");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const instantFeedback = document.getElementById("instant-feedback");
+
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+
+    const scoreCircle = document.getElementById("score-circle");
+    const scorePercent = document.getElementById("score-percent");
+    const scoreFraction = document.getElementById("score-fraction");
+    const resultTitle = document.getElementById("result-title");
+    const resultSubtitle = document.getElementById("result-subtitle");
+    const statCorrect = document.getElementById("stat-correct");
+    const statWrong = document.getElementById("stat-wrong");
+    const statPercent = document.getElementById("stat-percent");
+    const congratsBanner = document.getElementById("congrats-banner");
+    const retryWrongBtn = document.getElementById("retry-wrong-btn");
+    const restartAllBtn = document.getElementById("restart-all-btn");
+    const reviewCountLabel = document.getElementById("review-count-label");
+    const reviewList = document.getElementById("review-list");
+
+    // Prepare a new round: shuffle question order AND option order inside every question
+    function startRound(sourceQuestions, retryFlag) {
+      instantMode = instantModeToggle.checked;
+      isRetryRound = retryFlag;
+      userSelections = {};
+      currentIndex = 0;
+
+      const shuffledQs = fisherYatesShuffle(sourceQuestions);
+      activeQuestions = shuffledQs.map((q) => ({
+        id: q.id,
+        section: q.section,
+        passage: q.passage || null,
+        question: q.question,
+        options: fisherYatesShuffle(q.options.map((opt) => ({ text: opt.text, isCorrect: opt.isCorrect })))
+      }));
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      roundPill.textContent = isRetryRound
+        ? `Làm lại câu sai (${activeQuestions.length} câu)`
+        : `Lượt chính (${activeQuestions.length} câu)`;
+      roundPill.classList.toggle("retry", isRetryRound);
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      progressLabel.textContent = `Câu ${currentIndex + 1} / ${total}`;
+      progressFill.style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
+
+      sectionTag.textContent = q.section;
+
+      if (q.passage) {
+        passageBox.classList.remove("hidden");
+        passageContent.innerHTML = q.passage;
+      } else {
+        passageBox.classList.add("hidden");
+        passageBox.removeAttribute("open");
+        passageContent.innerHTML = "";
+      }
+
+      questionText.textContent = q.question;
+      optionsList.innerHTML = "";
+      instantFeedback.classList.add("hidden");
+      instantFeedback.className = "instant-feedback hidden";
+
+      const selectedIdx = userSelections[q.id];
+      const hasAnswered = selectedIdx !== undefined;
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "opt-letter";
+        letterSpan.textContent = LETTERS[idx] || String(idx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "opt-text";
+        textSpan.textContent = opt.text;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+
+        if (instantMode && hasAnswered) {
+          btn.disabled = true;
+          if (opt.isCorrect) {
+            btn.classList.add("correct");
+          } else if (idx === selectedIdx && !opt.isCorrect) {
+            btn.classList.add("wrong");
+          }
+        } else if (idx === selectedIdx) {
+          btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", () => handleSelectOption(q.id, idx));
+        optionsList.appendChild(btn);
+      });
+
+      if (instantMode && hasAnswered) {
+        const chosenOpt = q.options[selectedIdx];
+        const correctIdx = q.options.findIndex((o) => o.isCorrect);
+        const correctText = correctIdx >= 0 ? `${LETTERS[correctIdx]}. ${q.options[correctIdx].text}` : "";
+        if (chosenOpt && chosenOpt.isCorrect) {
+          instantFeedback.textContent = `Chính xác! Đáp án đúng là ${correctText}`;
+          instantFeedback.className = "instant-feedback ok";
+        } else {
+          instantFeedback.textContent = `Chưa đúng! Đáp án đúng là: ${correctText}`;
+          instantFeedback.className = "instant-feedback err";
+        }
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+    }
+
+    function handleSelectOption(questionId, optionIndex) {
+      if (instantMode && userSelections[questionId] !== undefined) {
+        return;
+      }
+      userSelections[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function gradeQuiz() {
+      let correctCount = 0;
+      lastMissedQuestions = [];
+      reviewList.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const selectedIdx = userSelections[q.id];
+        const chosenOpt = selectedIdx !== undefined ? q.options[selectedIdx] : null;
+        const correctIdx = q.options.findIndex((o) => o.isCorrect);
+        const correctOpt = q.options[correctIdx];
+        const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          // Keep original question object for retry round
+          const orig = QUESTION_BANK.find((item) => item.id === q.id);
+          if (orig) lastMissedQuestions.push(orig);
+        }
+
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+        const userLabel = chosenOpt
+          ? `${LETTERS[selectedIdx]}. ${escapeHtml(chosenOpt.text)}`
+          : "Chưa trả lời";
+        const correctLabel = correctOpt
+          ? `${LETTERS[correctIdx]}. ${escapeHtml(correctOpt.text)}`
+          : "";
+
+        item.innerHTML = `
+          <div class="r-meta">
+            <span><strong>Câu ${idx + 1}</strong> &bull; ${escapeHtml(q.section)}</span>
+            <span>${isCorrect ? "✅ Đúng" : "❌ Sai / Chưa làm"}</span>
+          </div>
+          <div class="r-q">${escapeHtml(q.question)}</div>
+          <div class="r-ans">
+            <div>Bạn chọn: <span class="${isCorrect ? "u-ok" : "u-err"}">${userLabel}</span></div>
+            ${!isCorrect ? `<div>Đáp án đúng: <span class="c-ans">${correctLabel}</span></div>` : ""}
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      const total = activeQuestions.length;
+      const wrongCount = total - correctCount;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      scorePercent.textContent = `${percent}%`;
+      scoreFraction.textContent = `${correctCount}/${total}`;
+      statCorrect.textContent = correctCount;
+      statWrong.textContent = wrongCount;
+      statPercent.textContent = `${percent}%`;
+      reviewCountLabel.textContent = `Hiển thị ${total} câu`;
+
+      const isPerfect = wrongCount === 0;
+      scoreCircle.classList.toggle("perfect", isPerfect);
+      congratsBanner.classList.toggle("hidden", !isPerfect);
+      retryWrongBtn.classList.toggle("hidden", isPerfect);
+
+      if (isPerfect) {
+        resultTitle.textContent = "Hoàn thành xuất sắc!";
+        resultSubtitle.textContent = `Bạn đã vượt qua toàn bộ ${total} câu hỏi trong lượt này.`;
+      } else {
+        resultTitle.textContent = "Kết quả lượt làm bài";
+        resultSubtitle.textContent = `Bạn còn ${wrongCount} câu sai hoặc chưa trả lời. Hãy bấm nút bên dưới để làm lại riêng các câu đó!`;
+        retryWrongBtn.textContent = `Làm lại các câu sai (${wrongCount} câu)`;
+      }
+
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Event Listeners
+    startBtn.addEventListener("click", () => startRound(QUESTION_BANK, false));
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+    submitBtn.addEventListener("click", gradeQuiz);
+    retryWrongBtn.addEventListener("click", () => {
+      if (lastMissedQuestions.length > 0) {
+        startRound(lastMissedQuestions, true);
+      }
+    });
+    restartAllBtn.addEventListener("click", () => startRound(QUESTION_BANK, false));
+  </script>
+</body>
+</html>
