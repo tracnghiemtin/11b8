@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Từ Vựng Tiếng Anh 11 - Global Success (Unit 4 & 5)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --unit4-bg: #e0f2fe;
+      --unit4-text: #0369a1;
+      --unit5-bg: #dcfce7;
+      --unit5-text: #15803d;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .app-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 24px 24px 22px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .round-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Control Bar */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .scope-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scope-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .scope-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .scope-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Toggle Switch */
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--primary);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Progress & Stats */
+    .progress-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stat-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .pill-correct {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .pill-wrong {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .pill-info {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Quiz Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .unit-4 {
+      background: var(--unit4-bg);
+      color: var(--unit4-text);
+    }
+
+    .unit-5 {
+      background: var(--unit5-bg);
+      color: var(--unit5-text);
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-label {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected .option-label {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-label {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-label {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-soft);
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .explanation-box.is-correct {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .explanation-box.is-wrong {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .explanation-status {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .explanation-box.is-correct .explanation-status {
+      color: var(--success);
+    }
+
+    .explanation-box.is-wrong .explanation-status {
+      color: var(--danger);
+    }
+
+    .explanation-text {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Action Buttons */
+    .nav-actions {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    /* Results Screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .result-hero {
+      text-align: center;
+      padding: 12px 0 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .congrats-banner {
+      background: linear-gradient(135deg, #16a34a 0%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.25);
+    }
+
+    .congrats-banner h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .score-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .score-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .result-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 22px 0;
+    }
+
+    /* Wrong Review List */
+    .review-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-item {
+      border: 1px solid var(--danger-border);
+      background: #fffafb;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .review-q {
+      font-weight: 700;
+      margin: 8px 0 10px;
+      color: var(--text);
+    }
+
+    .review-row {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .review-wrong {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .review-correct {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .review-explain {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Custom Modal (No alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-box h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .header {
+        padding: 18px 16px;
+      }
+      .header h1 {
+        font-size: 1.2rem;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+      .question-text {
+        font-size: 1.05rem;
+      }
+      .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .nav-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <h1>Ôn Tập Từ Vựng Tiếng Anh 11</h1>
+        <span id="roundBadge" class="round-badge">Vòng 1 • Toàn bộ</span>
+      </div>
+      <p>Global Success • Unit 4 (ASEAN and Viet Nam) &amp; Unit 5 (Global Warming)</p>
+    </header>
+
+    <!-- Controls & Progress -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="scope-group" role="group" aria-label="Chọn phạm vi ôn tập">
+          <button type="button" class="scope-btn active" data-scope="all">Tất cả (53 câu)</button>
+          <button type="button" class="scope-btn" data-scope="4">Chỉ Unit 4 (27 câu)</button>
+          <button type="button" class="scope-btn" data-scope="5">Chỉ Unit 5 (26 câu)</button>
+        </div>
+
+        <label class="toggle-wrap">
+          <span class="toggle-switch">
+            <input type="checkbox" id="instantToggle" checked>
+            <span class="toggle-slider"></span>
+          </span>
+          <span>Hiện đáp án ngay khi chọn</span>
+        </label>
+      </div>
+
+      <div class="progress-section" id="progressSection">
+        <div class="stats-row">
+          <span id="progressText">Câu 1 / 53</span>
+          <div class="stat-pills" id="statPills">
+            <span class="pill pill-correct" id="liveCorrect">Đúng: 0</span>
+            <span class="pill pill-wrong" id="liveWrong">Sai: 0</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <main id="quizView" class="card">
+      <div class="question-meta">
+        <span id="unitBadge" class="unit-badge unit-4">Unit 4</span>
+        <span id="answeredStatus" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;"></span>
+      </div>
+
+      <div id="questionText" class="question-text"></div>
+
+      <div id="optionsContainer" class="options-grid"></div>
+
+      <div id="explanationBox" class="explanation-box">
+        <div id="explanationStatus" class="explanation-status"></div>
+        <div id="explanationText" class="explanation-text"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="prevBtn" class="btn btn-secondary">← Câu trước</button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="submitExamBtn" class="btn btn-success hidden">Nộp bài</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Result View -->
+    <section id="resultView" class="card hidden">
+      <div class="result-hero">
+        <div id="congratsBanner" class="congrats-banner hidden">
+          <h2>Xuất sắc! Bạn đã hoàn thành 100% chính xác!</h2>
+          <p>Bạn đã nắm vững toàn bộ từ vựng trong phạm vi ôn tập này.</p>
+        </div>
+        <h2 id="resultTitle" style="font-size: 1.35rem; font-weight: 800;">Kết quả bài làm</h2>
+
+        <div class="score-grid">
+          <div class="score-box">
+            <div class="score-value" id="resCorrect" style="color: var(--success);">0</div>
+            <div class="score-label">Số câu đúng</div>
+          </div>
+          <div class="score-box">
+            <div class="score-value" id="resWrong" style="color: var(--danger);">0</div>
+            <div class="score-label">Số câu sai</div>
+          </div>
+          <div class="score-box">
+            <div class="score-value" id="resScore10" style="color: var(--primary);">0.0</div>
+            <div class="score-label">Điểm hệ 10</div>
+          </div>
+          <div class="score-box">
+            <div class="score-value" id="resPercent" style="color: #0284c7;">0%</div>
+            <div class="score-label">Tỷ lệ đúng</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="retryWrongBtn" class="btn btn-warning hidden">Làm lại các câu sai (0 câu)</button>
+          <button type="button" id="restartAllBtn" class="btn btn-primary">Làm lại từ đầu (Toàn bộ)</button>
+        </div>
+      </div>
+
+      <div id="reviewSection">
+        <div class="review-title" id="reviewTitle">Xem lại các câu đã làm sai</div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Modal for Submit Confirmation -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Xác nhận nộp bài</h3>
+      <p id="confirmModalText">Bạn vẫn còn câu chưa trả lời. Bạn có chắc muốn nộp bài ngay không?</p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancelBtn" class="btn btn-secondary">Làm tiếp</button>
+        <button type="button" id="modalConfirmBtn" class="btn btn-success">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NGÂN HÀNG 53 CÂU HỎI ĐẦY ĐỦ (27 CÂU UNIT 4 + 26 CÂU UNIT 5)
+    //    Mỗi phương án là object { text, isCorrect } không gắn cứng nhãn A/B/C/D
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- UNIT 4 (27 câu) ---
+      {
+        id: 1, unit: 4,
+        question: "Students can ______ the ASEAN Youth Volunteer Programme to help local communities.",
+        options: [
+          { text: "apply for", isCorrect: true },
+          { text: "cut down", isCorrect: false },
+          { text: "live-stream", isCorrect: false },
+          { text: "release", isCorrect: false }
+        ],
+        explanation: "apply (for) (v) /əˈplaɪ fɔː/: xin việc, ứng cử"
+      },
+      {
+        id: 2, unit: 4,
+        question: "The city held a big ______ to mark the 50th anniversary of ASEAN.",
+        options: [
+          { text: "celebration", isCorrect: true },
+          { text: "deforestation", isCorrect: false },
+          { text: "pollutant", isCorrect: false },
+          { text: "farmland", isCorrect: false }
+        ],
+        explanation: "celebration (n) /ˌselɪˈbreɪʃn/: lễ kỉ niệm, lễ tổ chức"
+      },
+      {
+        id: 3, unit: 4,
+        question: "Young volunteers work together to solve problems in their local ______.",
+        options: [
+          { text: "community", isCorrect: true },
+          { text: "atmosphere", isCorrect: false },
+          { text: "coal", isCorrect: false },
+          { text: "soot", isCorrect: false }
+        ],
+        explanation: "community (n) /kəˈmjuːnəti/: cộng đồng"
+      },
+      {
+        id: 4, unit: 4,
+        question: "She received a nice ______ from her teacher on her excellent presentation.",
+        options: [
+          { text: "compliment", isCorrect: true },
+          { text: "consequence", isCorrect: false },
+          { text: "emission", isCorrect: false },
+          { text: "waste", isCorrect: false }
+        ],
+        explanation: "compliment (n) /ˈkɒmplɪmənt/: lời khen"
+      },
+      {
+        id: 5, unit: 4,
+        question: "Every member has made an important ______ to the success of the project.",
+        options: [
+          { text: "contribution", isCorrect: true },
+          { text: "sea level", isCorrect: false },
+          { text: "fossil fuel", isCorrect: false },
+          { text: "leaflet", isCorrect: false }
+        ],
+        explanation: "contribution (n) /ˌkɒntrɪˈbjuːʃn/: sự đóng góp, cống hiến"
+      },
+      {
+        id: 6, unit: 4,
+        question: "Participating in a ______ programme helps students learn about traditions of other countries.",
+        options: [
+          { text: "cultural exchange", isCorrect: true },
+          { text: "global warming", isCorrect: false },
+          { text: "human activity", isCorrect: false },
+          { text: "carbon dioxide", isCorrect: false }
+        ],
+        explanation: "cultural exchange (np) /ˈkʌltʃərəl ɪksˈtʃeɪndʒ/: sự trao đổi văn hoá"
+      },
+      {
+        id: 7, unit: 4,
+        question: "The ______ issue of climate change requires immediate action from all nations.",
+        options: [
+          { text: "current", isCorrect: true },
+          { text: "heat-trapping", isCorrect: false },
+          { text: "renewable", isCorrect: false },
+          { text: "eye-opening", isCorrect: false }
+        ],
+        explanation: "current (adj) /ˈkʌrənt/: hiện tại, đương đại"
+      },
+      {
+        id: 8, unit: 4,
+        question: "ASEAN aims to promote economic growth and social ______ in the region.",
+        options: [
+          { text: "development", isCorrect: true },
+          { text: "methane", isCorrect: false },
+          { text: "soil", isCorrect: false },
+          { text: "farming", isCorrect: false }
+        ],
+        explanation: "development (n) /dɪˈveləpmənt/: sự phát triển"
+      },
+      {
+        id: 9, unit: 4,
+        question: "The volunteer trip to Laos was an ______ experience that broadened my knowledge of Southeast Asia.",
+        options: [
+          { text: "eye-opening", isCorrect: true },
+          { text: "renewable", isCorrect: false },
+          { text: "current", isCorrect: false },
+          { text: "heat-trapping", isCorrect: false }
+        ],
+        explanation: "eye-opening (adj) /ˈaɪ əʊpənɪŋ/: mở mang tầm mắt"
+      },
+      {
+        id: 10, unit: 4,
+        question: "The festival is held annually to ______ the ancestors and national heroes.",
+        options: [
+          { text: "honour", isCorrect: true },
+          { text: "release", isCorrect: false },
+          { text: "cut down", isCorrect: false },
+          { text: "qualify", isCorrect: false }
+        ],
+        explanation: "honour (v) /ˈɒnə/: thể hiện sự kính trọng"
+      },
+      {
+        id: 11, unit: 4,
+        question: "Youth leaders gathered to discuss an important regional ______ at the summit.",
+        options: [
+          { text: "issue", isCorrect: true },
+          { text: "leaflet", isCorrect: false },
+          { text: "coal", isCorrect: false },
+          { text: "soot", isCorrect: false }
+        ],
+        explanation: "issue (n) /ˈɪʃuː/: vấn đề"
+      },
+      {
+        id: 12, unit: 4,
+        question: "Joining student clubs is a great way to develop your ______ and teamwork.",
+        options: [
+          { text: "leadership skills", isCorrect: true },
+          { text: "fossil fuels", isCorrect: false },
+          { text: "human activities", isCorrect: false },
+          { text: "sea levels", isCorrect: false }
+        ],
+        explanation: "leadership skills (np) /ˈliːdəʃɪp ˈskɪlz/: kĩ năng lãnh đạo"
+      },
+      {
+        id: 13, unit: 4,
+        question: "The organizers decided to ______ the opening ceremony so people around the world could watch it online.",
+        options: [
+          { text: "live-stream", isCorrect: true },
+          { text: "cut down", isCorrect: false },
+          { text: "represent", isCorrect: false },
+          { text: "propose", isCorrect: false }
+        ],
+        explanation: "live-stream (v) /ˈlaɪv striːm/: phát sóng trực tuyến"
+      },
+      {
+        id: 14, unit: 4,
+        question: "He is studying international ______ to understand how governments cooperate.",
+        options: [
+          { text: "politics", isCorrect: true },
+          { text: "farming", isCorrect: false },
+          { text: "deforestation", isCorrect: false },
+          { text: "balance", isCorrect: false }
+        ],
+        explanation: "politics (n) /ˈpɒlətɪks/: chính trị"
+      },
+      {
+        id: 15, unit: 4,
+        question: "The campaign aims to ______ traditional music and dance in Southeast Asia.",
+        options: [
+          { text: "promote", isCorrect: true },
+          { text: "release", isCorrect: false },
+          { text: "waste", isCorrect: false },
+          { text: "cut down", isCorrect: false }
+        ],
+        explanation: "promote (v) /prəˈməʊt/: thúc đẩy, khuyến mại, quảng bá"
+      },
+      {
+        id: 16, unit: 4,
+        question: "The youth group submitted a ______ for a new environmental project to the committee.",
+        options: [
+          { text: "proposal", isCorrect: true },
+          { text: "pollutant", isCorrect: false },
+          { text: "temperature", isCorrect: false },
+          { text: "relation", isCorrect: false }
+        ],
+        explanation: "proposal (n) /prəˈpəʊzl/: lời / bản đề xuất"
+      },
+      {
+        id: 17, unit: 4,
+        question: "I would like to ______ that we organize a cultural festival next month.",
+        options: [
+          { text: "propose", isCorrect: true },
+          { text: "qualify", isCorrect: false },
+          { text: "honour", isCorrect: false },
+          { text: "live-stream", isCorrect: false }
+        ],
+        explanation: "propose (v) /prəˈpəʊz/: đề xuất"
+      },
+      {
+        id: 18, unit: 4,
+        question: "To ______ for the scholarship, applicants must have strong English and teamwork skills.",
+        options: [
+          { text: "qualify", isCorrect: true },
+          { text: "strengthen", isCorrect: false },
+          { text: "represent", isCorrect: false },
+          { text: "support", isCorrect: false }
+        ],
+        explanation: "qualify (v) /ˈkwɒlɪfaɪ/: đủ tiêu chuẩn, đủ khả năng"
+      },
+      {
+        id: 19, unit: 4,
+        question: "Southeast Asia is a dynamic ______ with rich cultural diversity.",
+        options: [
+          { text: "region", isCorrect: true },
+          { text: "atmosphere", isCorrect: false },
+          { text: "soil", isCorrect: false },
+          { text: "waste", isCorrect: false }
+        ],
+        explanation: "region (n) /ˈriːdʒən/: vùng"
+      },
+      {
+        id: 20, unit: 4,
+        question: "Cultural festivals help build a strong ______ between Vietnam and neighbouring countries.",
+        options: [
+          { text: "relation", isCorrect: true },
+          { text: "emission", isCorrect: false },
+          { text: "consequence", isCorrect: false },
+          { text: "impact", isCorrect: false }
+        ],
+        explanation: "relation (n) /rɪˈleɪʃn/: mối quan hệ"
+      },
+      {
+        id: 21, unit: 4,
+        question: "Five students were selected to ______ our school at the ASEAN Youth Forum.",
+        options: [
+          { text: "represent", isCorrect: true },
+          { text: "release", isCorrect: false },
+          { text: "cut down", isCorrect: false },
+          { text: "apply for", isCorrect: false }
+        ],
+        explanation: "represent (v) /ˌreprɪˈzent/: đại diện, tượng trưng"
+      },
+      {
+        id: 22, unit: 4,
+        question: "She was chosen as the youth ______ to speak at the international conference.",
+        options: [
+          { text: "representative", isCorrect: true },
+          { text: "volunteer", isCorrect: false },
+          { text: "community", isCorrect: false },
+          { text: "compliment", isCorrect: false }
+        ],
+        explanation: "representative (n) /ˌreprɪˈzentətɪv/: người đại diện"
+      },
+      {
+        id: 23, unit: 4,
+        question: "We need to ______ cooperation between ASEAN member states for mutual benefits.",
+        options: [
+          { text: "strengthen", isCorrect: true },
+          { text: "waste", isCorrect: false },
+          { text: "cut down", isCorrect: false },
+          { text: "release", isCorrect: false }
+        ],
+        explanation: "strengthen (v) /ˈstreŋkθn/: tăng cường, đẩy mạnh"
+      },
+      {
+        id: 24, unit: 4,
+        question: "Many organizations ______ young people in starting community projects.",
+        options: [
+          { text: "support", isCorrect: true },
+          { text: "release", isCorrect: false },
+          { text: "propose", isCorrect: false },
+          { text: "qualify", isCorrect: false }
+        ],
+        explanation: "support (v) /səˈpɔːt/: hỗ trợ"
+      },
+      {
+        id: 25, unit: 4,
+        question: "Over 200 students will ______ the cultural exchange event this weekend.",
+        options: [
+          { text: "take part in", isCorrect: true },
+          { text: "cut down", isCorrect: false },
+          { text: "apply for", isCorrect: false },
+          { text: "live-stream", isCorrect: false }
+        ],
+        explanation: "take part (in) /ˌteɪk ˈpɑːt (ɪn)/: tham gia"
+      },
+      {
+        id: 26, unit: 4,
+        question: "A ______ is someone who works to help others without expecting to be paid.",
+        options: [
+          { text: "volunteer", isCorrect: true },
+          { text: "representative", isCorrect: false },
+          { text: "pollutant", isCorrect: false },
+          { text: "region", isCorrect: false }
+        ],
+        explanation: "volunteer (v, n) /ˌvɒlənˈtɪə/: tình nguyện, tình nguyện viên"
+      },
+      {
+        id: 27, unit: 4,
+        question: "The programme encourages ______ across ASEAN to connect and share innovative ideas.",
+        options: [
+          { text: "youth", isCorrect: true },
+          { text: "politics", isCorrect: false },
+          { text: "farmland", isCorrect: false },
+          { text: "soot", isCorrect: false }
+        ],
+        explanation: "youth (n) /juːθ/: tuổi trẻ"
+      },
+
+      // --- UNIT 5 (26 câu) ---
+      {
+        id: 28, unit: 5,
+        question: "Greenhouse gases trap heat in the Earth's ______, causing global temperatures to rise.",
+        options: [
+          { text: "atmosphere", isCorrect: true },
+          { text: "community", isCorrect: false },
+          { text: "region", isCorrect: false },
+          { text: "celebration", isCorrect: false }
+        ],
+        explanation: "atmosphere (n) /ˈætməsfɪə/: khí quyển"
+      },
+      {
+        id: 29, unit: 5,
+        question: "Cutting down too many trees destroys the natural ______ of the ecosystem.",
+        options: [
+          { text: "balance", isCorrect: true },
+          { text: "proposal", isCorrect: false },
+          { text: "compliment", isCorrect: false },
+          { text: "leaflet", isCorrect: false }
+        ],
+        explanation: "balance (n) /ˈbæləns/: sự cân bằng"
+      },
+      {
+        id: 30, unit: 5,
+        question: "Trees absorb ______ (CO₂) from the air and produce oxygen.",
+        options: [
+          { text: "carbon dioxide", isCorrect: true },
+          { text: "soot", isCorrect: false },
+          { text: "coal", isCorrect: false },
+          { text: "soil", isCorrect: false }
+        ],
+        explanation: "carbon dioxide (n) /ˌkɑːbən daɪˈɒksaɪd/: khí carbonic (CO₂)"
+      },
+      {
+        id: 31, unit: 5,
+        question: "Burning ______ in power plants is a major source of air pollution.",
+        options: [
+          { text: "coal", isCorrect: true },
+          { text: "soil", isCorrect: false },
+          { text: "waste", isCorrect: false },
+          { text: "youth", isCorrect: false }
+        ],
+        explanation: "coal (n) /kəʊl/: than đá"
+      },
+      {
+        id: 32, unit: 5,
+        question: "Extreme weather events are a serious ______ of climate change.",
+        options: [
+          { text: "consequence", isCorrect: true },
+          { text: "contribution", isCorrect: false },
+          { text: "celebration", isCorrect: false },
+          { text: "compliment", isCorrect: false }
+        ],
+        explanation: "consequence (n) /ˈkɒnsɪkwəns/: hậu quả, kết quả"
+      },
+      {
+        id: 33, unit: 5,
+        question: "People ______ millions of trees every year to make room for roads and buildings.",
+        options: [
+          { text: "cut down", isCorrect: true },
+          { text: "take part in", isCorrect: false },
+          { text: "apply for", isCorrect: false },
+          { text: "live-stream", isCorrect: false }
+        ],
+        explanation: "cut down /ˌkʌt ˈdaʊn/: chặt, đốn (cây)"
+      },
+      {
+        id: 34, unit: 5,
+        question: "______ reduces the number of trees that can absorb greenhouse gases from the air.",
+        options: [
+          { text: "Deforestation", isCorrect: true },
+          { text: "Development", isCorrect: false },
+          { text: "Celebration", isCorrect: false },
+          { text: "Relation", isCorrect: false }
+        ],
+        explanation: "deforestation (n) /ˌdiːˌfɒrɪˈsteɪʃn/: sự phá rừng"
+      },
+      {
+        id: 35, unit: 5,
+        question: "Governments are trying to reduce the ______ of harmful gases from vehicles and factories.",
+        options: [
+          { text: "emission", isCorrect: true },
+          { text: "proposal", isCorrect: false },
+          { text: "honour", isCorrect: false },
+          { text: "politics", isCorrect: false }
+        ],
+        explanation: "emission (n) /ɪˈmɪʃn/: sự phát thải"
+      },
+      {
+        id: 36, unit: 5,
+        question: "Everyone should take action to protect the natural ______ for future generations.",
+        options: [
+          { text: "environment", isCorrect: true },
+          { text: "community", isCorrect: false },
+          { text: "issue", isCorrect: false },
+          { text: "youth", isCorrect: false }
+        ],
+        explanation: "environment (n) /ɪnˈvaɪrənmənt/: môi trường"
+      },
+      {
+        id: 37, unit: 5,
+        question: "Modern ______ methods can help reduce methane emissions from livestock.",
+        options: [
+          { text: "farming", isCorrect: true },
+          { text: "politics", isCorrect: false },
+          { text: "development", isCorrect: false },
+          { text: "volunteering", isCorrect: false }
+        ],
+        explanation: "farming (n) /ˈfɑːmɪŋ/: nghề nông"
+      },
+      {
+        id: 38, unit: 5,
+        question: "Large areas of forest have been cleared to create ______ for growing crops and raising animals.",
+        options: [
+          { text: "farmland", isCorrect: true },
+          { text: "atmosphere", isCorrect: false },
+          { text: "sea level", isCorrect: false },
+          { text: "coal", isCorrect: false }
+        ],
+        explanation: "farmland (n) /ˈfɑːmlænd/: đất chăn nuôi / trồng trọt"
+      },
+      {
+        id: 39, unit: 5,
+        question: "Oil, coal, and natural gas are examples of ______ that take millions of years to form.",
+        options: [
+          { text: "fossil fuels", isCorrect: true },
+          { text: "leadership skills", isCorrect: false },
+          { text: "cultural exchanges", isCorrect: false },
+          { text: "leaflets", isCorrect: false }
+        ],
+        explanation: "fossil fuel (n) /ˈfɒsl fjuːəl/: nhiên liệu hoá thạch"
+      },
+      {
+        id: 40, unit: 5,
+        question: "______ refers to the long-term increase in the Earth's average surface temperature.",
+        options: [
+          { text: "Global warming", isCorrect: true },
+          { text: "Cultural exchange", isCorrect: false },
+          { text: "Human activity", isCorrect: false },
+          { text: "Sea level", isCorrect: false }
+        ],
+        explanation: "global warming (n) /ˌɡləʊbl ˈwɔːmɪŋ/: sự nóng lên toàn cầu"
+      },
+      {
+        id: 41, unit: 5,
+        question: "Carbon dioxide and methane are ______ gases that prevent heat from escaping into space.",
+        options: [
+          { text: "heat-trapping", isCorrect: true },
+          { text: "eye-opening", isCorrect: false },
+          { text: "renewable", isCorrect: false },
+          { text: "current", isCorrect: false }
+        ],
+        explanation: "heat-trapping (adj) /hiːt ˈtræpɪŋ/: giữ nhiệt"
+      },
+      {
+        id: 42, unit: 5,
+        question: "Scientists agree that ______ such as burning fossil fuels is the main cause of climate change.",
+        options: [
+          { text: "human activity", isCorrect: true },
+          { text: "cultural exchange", isCorrect: false },
+          { text: "leadership skill", isCorrect: false },
+          { text: "sea level", isCorrect: false }
+        ],
+        explanation: "human activity (np) /ˈhjuːmən ækˈtɪvəti/: hoạt động của con người"
+      },
+      {
+        id: 43, unit: 5,
+        question: "Rising temperatures have a negative ______ on wildlife and human health.",
+        options: [
+          { text: "impact", isCorrect: true },
+          { text: "compliment", isCorrect: false },
+          { text: "celebration", isCorrect: false },
+          { text: "leaflet", isCorrect: false }
+        ],
+        explanation: "impact (n) /ˈɪmpækt/: tác động, ảnh hưởng"
+      },
+      {
+        id: 44, unit: 5,
+        question: "Volunteers handed out a ______ with tips on how to save energy at home.",
+        options: [
+          { text: "leaflet", isCorrect: true },
+          { text: "pollutant", isCorrect: false },
+          { text: "balance", isCorrect: false },
+          { text: "region", isCorrect: false }
+        ],
+        explanation: "leaflet (n) /ˈliːflət/: tờ rơi"
+      },
+      {
+        id: 45, unit: 5,
+        question: "______ (CH₄) is a powerful greenhouse gas produced by cows and landfill waste.",
+        options: [
+          { text: "Methane", isCorrect: true },
+          { text: "Coal", isCorrect: false },
+          { text: "Soot", isCorrect: false },
+          { text: "Soil", isCorrect: false }
+        ],
+        explanation: "methane (n) /ˈmiːθeɪn/: khí methane (CH₄)"
+      },
+      {
+        id: 46, unit: 5,
+        question: "Smoke from factories is a dangerous air ______ that causes respiratory diseases.",
+        options: [
+          { text: "pollutant", isCorrect: true },
+          { text: "volunteer", isCorrect: false },
+          { text: "representative", isCorrect: false },
+          { text: "proposal", isCorrect: false }
+        ],
+        explanation: "pollutant (n) /pəˈluːtənt/: chất gây ô nhiễm"
+      },
+      {
+        id: 47, unit: 5,
+        question: "Burning fossil fuels can ______ large amounts of carbon dioxide into the air.",
+        options: [
+          { text: "release", isCorrect: true },
+          { text: "honour", isCorrect: false },
+          { text: "qualify", isCorrect: false },
+          { text: "support", isCorrect: false }
+        ],
+        explanation: "release (v) /rɪˈliːs/: thoát ra, phát thải"
+      },
+      {
+        id: 48, unit: 5,
+        question: "Solar and wind power are ______ energy sources that will never run out.",
+        options: [
+          { text: "renewable", isCorrect: true },
+          { text: "heat-trapping", isCorrect: false },
+          { text: "current", isCorrect: false },
+          { text: "eye-opening", isCorrect: false }
+        ],
+        explanation: "renewable (adj) /rɪˈnjuːəbl/: tái tạo"
+      },
+      {
+        id: 49, unit: 5,
+        question: "Melting polar ice caps are causing the global ______ to rise, threatening coastal cities.",
+        options: [
+          { text: "sea level", isCorrect: true },
+          { text: "farmland", isCorrect: false },
+          { text: "temperature", isCorrect: false },
+          { text: "fossil fuel", isCorrect: false }
+        ],
+        explanation: "sea level (n) /ˈsiː levl/: mực nước biển"
+      },
+      {
+        id: 50, unit: 5,
+        question: "Healthy ______ is essential for growing crops and maintaining forests.",
+        options: [
+          { text: "soil", isCorrect: true },
+          { text: "soot", isCorrect: false },
+          { text: "coal", isCorrect: false },
+          { text: "waste", isCorrect: false }
+        ],
+        explanation: "soil (n) /sɔɪl/: đất trồng"
+      },
+      {
+        id: 51, unit: 5,
+        question: "______ is black powder produced when coal, wood, or oil is burnt.",
+        options: [
+          { text: "Soot", isCorrect: true },
+          { text: "Methane", isCorrect: false },
+          { text: "Soil", isCorrect: false },
+          { text: "Waste", isCorrect: false }
+        ],
+        explanation: "soot (n) /sʊt/: mồ / bồ hóng, muội"
+      },
+      {
+        id: 52, unit: 5,
+        question: "The Earth's average ______ has increased significantly over the last century.",
+        options: [
+          { text: "temperature", isCorrect: true },
+          { text: "relation", isCorrect: false },
+          { text: "contribution", isCorrect: false },
+          { text: "celebration", isCorrect: false }
+        ],
+        explanation: "temperature (n) /ˈtemprətʃə/: nhiệt độ"
+      },
+      {
+        id: 53, unit: 5,
+        question: "Recycling plastic and paper helps reduce the amount of ______ sent to landfills.",
+        options: [
+          { text: "waste", isCorrect: true },
+          { text: "balance", isCorrect: false },
+          { text: "youth", isCorrect: false },
+          { text: "politics", isCorrect: false }
+        ],
+        explanation: "waste (n) /weɪst/: rác, chất thải"
+      }
+    ];
+
+    // =========================================================================
+    // 2. THUẬT TOÁN XÁO TRỘN FISHER-YATES
+    // =========================================================================
+    function fisherYatesShuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Tạo bản sao danh sách câu hỏi đã xáo trộn cả thứ tự câu lẫn thứ tự phương án
+    function prepareShuffledQuestions(sourceQuestions) {
+      const shuffledList = fisherYatesShuffle(sourceQuestions);
+      return shuffledList.map((q) => ({
+        id: q.id,
+        unit: q.unit,
+        question: q.question,
+        explanation: q.explanation,
+        options: fisherYatesShuffle(q.options.map((opt) => ({ ...opt })))
+      }));
+    }
+
+    // =========================================================================
+    // 3. TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    const OPTION_LABELS = ["A", "B", "C", "D"];
+
+    const state = {
+      scope: "all",          // "all" | "4" | "5"
+      instantFeedback: true, // true: hiện đáp án ngay | false: nộp bài cuối giờ
+      round: 1,
+      isRetryRound: false,
+      questions: [],         // Danh sách câu hỏi vòng hiện tại (đã xáo trộn)
+      currentIndex: 0,
+      userAnswers: {},       // { questionId: selectedOptionIndex }
+      wrongQuestions: []     // Danh sách câu sai/chưa làm của vòng vừa kết thúc
+    };
+
+    // =========================================================================
+    // 4. DOM ELEMENTS
+    // =========================================================================
+    const scopeButtons = document.querySelectorAll(".scope-btn");
+    const instantToggle = document.getElementById("instantToggle");
+    const roundBadge = document.getElementById("roundBadge");
+    const progressSection = document.getElementById("progressSection");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const statPills = document.getElementById("statPills");
+
+    const quizView = document.getElementById("quizView");
+    const unitBadge = document.getElementById("unitBadge");
+    const answeredStatus = document.getElementById("answeredStatus");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const explanationBox = document.getElementById("explanationBox");
+    const explanationStatus = document.getElementById("explanationStatus");
+    const explanationText = document.getElementById("explanationText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const submitExamBtn = document.getElementById("submitExamBtn");
+
+    const resultView = document.getElementById("resultView");
+    const congratsBanner = document.getElementById("congratsBanner");
+    const resultTitle = document.getElementById("resultTitle");
+    const resCorrect = document.getElementById("resCorrect");
+    const resWrong = document.getElementById("resWrong");
+    const resScore10 = document.getElementById("resScore10");
+    const resPercent = document.getElementById("resPercent");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
+    const restartAllBtn = document.getElementById("restartAllBtn");
+    const reviewSection = document.getElementById("reviewSection");
+    const reviewTitle = document.getElementById("reviewTitle");
+    const reviewList = document.getElementById("reviewList");
+
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmModalText = document.getElementById("confirmModalText");
+    const modalCancelBtn = document.getElementById("modalCancelBtn");
+    const modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+    // =========================================================================
+    // 5. KHỞI TẠO & ĐIỀU KHIỂN VÒNG LÀM BÀI
+    // =========================================================================
+    function getQuestionsByScope(scope) {
+      if (scope === "4") return QUESTION_BANK.filter((q) => q.unit === 4);
+      if (scope === "5") return QUESTION_BANK.filter((q) => q.unit === 5);
+      return QUESTION_BANK;
+    }
+
+    function startNewQuiz(scope = state.scope) {
+      state.scope = scope;
+      state.round = 1;
+      state.isRetryRound = false;
+      state.wrongQuestions = [];
+      state.userAnswers = {};
+      state.currentIndex = 0;
+      state.questions = prepareShuffledQuestions(getQuestionsByScope(scope));
+
+      showQuizView();
+      renderCurrentQuestion();
+    }
+
+    function startRetryWrongRound() {
+      if (state.wrongQuestions.length === 0) return;
+
+      // Copy mảng câu sai sang danh sách vòng mới rồi mới reset danh sách câu sai về rỗng
+      const nextRoundSource = state.wrongQuestions.slice();
+      state.wrongQuestions = [];
+      state.round += 1;
+      state.isRetryRound = true;
+      state.userAnswers = {};
+      state.currentIndex = 0;
+      state.questions = prepareShuffledQuestions(nextRoundSource);
+
+      showQuizView();
+      renderCurrentQuestion();
+    }
+
+    function showQuizView() {
+      quizView.classList.remove("hidden");
+      progressSection.classList.remove("hidden");
+      resultView.classList.add("hidden");
+      updateRoundBadge();
+    }
+
+    function updateRoundBadge() {
+      const scopeLabel =
+        state.scope === "4" ? "Unit 4" : state.scope === "5" ? "Unit 5" : "Unit 4 & 5";
+      if (state.isRetryRound) {
+        roundBadge.textContent = `Vòng ${state.round} • Ôn lại câu sai (${state.questions.length} câu)`;
+      } else {
+        roundBadge.textContent = `Vòng 1 • ${scopeLabel} (${state.questions.length} câu)`;
+      }
+    }
+
+    // =========================================================================
+    // 6. HIỂN THỊ CÂU HỎI & XỬ LÝ CHỌN ĐÁP ÁN
+    // =========================================================================
+    function updateProgressAndStats() {
+      const total = state.questions.length;
+      const currentNum = state.currentIndex + 1;
+      progressText.textContent = `Câu ${currentNum} / ${total}`;
+
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const progressPct = total > 0 ? Math.round((currentNum / total) * 100) : 0;
+      progressFill.style.width = `${progressPct}%`;
+
+      if (state.instantFeedback) {
+        let correct = 0;
+        let wrong = 0;
+        state.questions.forEach((q) => {
+          const pickedIdx = state.userAnswers[q.id];
+          if (pickedIdx !== undefined) {
+            if (q.options[pickedIdx].isCorrect) correct++;
+            else wrong++;
+          }
+        });
+        statPills.innerHTML = `
+          <span class="pill pill-correct">Đúng: ${correct}</span>
+          <span class="pill pill-wrong">Sai: ${wrong}</span>
+        `;
+      } else {
+        statPills.innerHTML = `
+          <span class="pill pill-info">Đã làm: ${answeredCount} / ${total}</span>
+        `;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      updateProgressAndStats();
+
+      // Badge Unit
+      unitBadge.textContent = `Unit ${q.unit}`;
+      unitBadge.className = `unit-badge unit-${q.unit}`;
+
+      // Trạng thái đã chọn hay chưa
+      const pickedIdx = state.userAnswers[q.id];
+      const hasAnswered = pickedIdx !== undefined;
+      answeredStatus.textContent = hasAnswered ? "Đã chọn đáp án" : "Chưa chọn đáp án";
+
+      // Nội dung câu hỏi
+      questionText.textContent = `Câu ${state.currentIndex + 1}: ${q.question}`;
+
+      // Render 4 phương án với nhãn A, B, C, D tự động theo vị trí sau xáo trộn
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        if (state.instantFeedback && hasAnswered) {
+          btn.disabled = true;
+          if (opt.isCorrect) {
+            btn.classList.add("correct");
+          } else if (idx === pickedIdx && !opt.isCorrect) {
+            btn.classList.add("wrong");
+          }
+        } else if (!state.instantFeedback && idx === pickedIdx) {
+          btn.classList.add("selected");
+        }
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "option-label";
+        labelSpan.textContent = OPTION_LABELS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt.text;
+
+        btn.appendChild(labelSpan);
+        btn.appendChild(textSpan);
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Hộp giải thích (chỉ hiện ngay khi chế độ Instant Feedback BẬT và đã chọn)
+      if (state.instantFeedback && hasAnswered) {
+        const isCorrect = q.options[pickedIdx].isCorrect;
+        explanationBox.className = `explanation-box show ${isCorrect ? "is-correct" : "is-wrong"}`;
+        explanationStatus.textContent = isCorrect
+          ? "Chính xác!"
+          : `Chưa chính xác! Đáp án đúng là: ${q.options.find((o) => o.isCorrect).text}`;
+        explanationText.textContent = q.explanation;
+      } else {
+        explanationBox.className = "explanation-box";
+      }
+
+      // Nút điều hướng
+      const isFirst = state.currentIndex === 0;
+      const isLast = state.currentIndex === state.questions.length - 1;
+
+      prevBtn.disabled = isFirst;
+
+      if (state.instantFeedback) {
+        submitExamBtn.classList.add("hidden");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = isLast ? "Xem kết quả →" : "Câu tiếp theo →";
+      } else {
+        submitExamBtn.classList.remove("hidden");
+        if (isLast) {
+          nextBtn.classList.add("hidden");
+        } else {
+          nextBtn.classList.remove("hidden");
+          nextBtn.textContent = "Câu tiếp theo →";
+        }
+      }
+    }
+
+    function handleSelectOption(optionIdx) {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      // Nếu bật hiện đáp án ngay và đã chọn rồi thì không cho đổi
+      if (state.instantFeedback && state.userAnswers[q.id] !== undefined) {
+        return;
+      }
+
+      state.userAnswers[q.id] = optionIdx;
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 7. CHẤM ĐIỂM & HIỂN THỊ KẾT QUẢ
+    // =========================================================================
+    function finishAndShowResults() {
+      const total = state.questions.length;
+      let correctCount = 0;
+      const wrongList = [];
+      const reviewItems = [];
+
+      state.questions.forEach((q) => {
+        const pickedIdx = state.userAnswers[q.id];
+        const correctOpt = q.options.find((o) => o.isCorrect);
+        const isCorrect = pickedIdx !== undefined && q.options[pickedIdx].isCorrect;
+
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          wrongList.push(q);
+          reviewItems.push({
+            unit: q.unit,
+            question: q.question,
+            chosenText: pickedIdx !== undefined ? q.options[pickedIdx].text : "Chưa trả lời",
+            correctText: correctOpt.text,
+            explanation: q.explanation
+          });
+        }
+      });
+
+      state.wrongQuestions = wrongList;
+      const wrongCount = total - correctCount;
+      const score10 = total > 0 ? ((correctCount / total) * 10).toFixed(1) : "0.0";
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      // Chuyển sang màn hình kết quả
+      quizView.classList.add("hidden");
+      progressSection.classList.add("hidden");
+      resultView.classList.remove("hidden");
+
+      resCorrect.textContent = correctCount;
+      resWrong.textContent = wrongCount;
+      resScore10.textContent = score10;
+      resPercent.textContent = `${percent}%`;
+
+      if (wrongCount === 0) {
+        congratsBanner.classList.remove("hidden");
+        resultTitle.textContent = `Hoàn thành vòng ${state.round} xuất sắc!`;
+        retryWrongBtn.classList.add("hidden");
+        reviewSection.classList.add("hidden");
+      } else {
+        congratsBanner.classList.add("hidden");
+        resultTitle.textContent = `Kết quả vòng ${state.round}`;
+        retryWrongBtn.classList.remove("hidden");
+        retryWrongBtn.textContent = `Làm lại các câu sai (${wrongCount} câu)`;
+        reviewSection.classList.remove("hidden");
+        reviewTitle.textContent = `Xem lại ${wrongCount} câu làm sai / chưa trả lời`;
+
+        reviewList.innerHTML = "";
+        reviewItems.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML = `
+            <span class="unit-badge unit-${item.unit}">Unit ${item.unit}</span>
+            <div class="review-q">${index + 1}. ${escapeHtml(item.question)}</div>
+            <div class="review-row">Bạn chọn: <span class="review-wrong">${escapeHtml(item.chosenText)}</span></div>
+            <div class="review-row">Đáp án đúng: <span class="review-correct">${escapeHtml(item.correctText)}</span></div>
+            <div class="review-explain">${escapeHtml(item.explanation)}</div>
+          `;
+          reviewList.appendChild(div);
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 8. SỰ KIỆN GIAO DIỆN
+    // =========================================================================
+    scopeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scopeButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startNewQuiz(btn.dataset.scope);
+      });
+    });
+
+    instantToggle.addEventListener("change", () => {
+      state.instantFeedback = instantToggle.checked;
+      if (!resultView.classList.contains("hidden")) return;
+      renderCurrentQuestion();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const isLast = state.currentIndex === state.questions.length - 1;
+      if (!isLast) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishAndShowResults();
+      }
+    });
+
+    submitExamBtn.addEventListener("click", () => {
+      const unanswered = state.questions.length - Object.keys(state.userAnswers).length;
+      if (unanswered > 0) {
+        confirmModalText.textContent = `Bạn còn ${unanswered} câu chưa trả lời. Các câu chưa trả lời sẽ được tính là sai. Bạn có muốn nộp bài ngay không?`;
+        confirmModal.classList.remove("hidden");
+      } else {
+        finishAndShowResults();
+      }
+    });
+
+    modalCancelBtn.addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+    });
+
+    modalConfirmBtn.addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      finishAndShowResults();
+    });
+
+    retryWrongBtn.addEventListener("click", startRetryWrongRound);
+    restartAllBtn.addEventListener("click", () => startNewQuiz(state.scope));
+
+    // Khởi chạy lần đầu
+    startNewQuiz("all");
+  </script>
+</body>
+</html>
