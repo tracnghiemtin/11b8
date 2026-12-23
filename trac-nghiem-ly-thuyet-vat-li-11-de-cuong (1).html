@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc Nghiệm Lý Thuyết Vật Lí 11 – Trọn Bộ Đề Cương Sóng</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-hover: #1d4ed8;
+    --primary-light: #eff6ff;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 20px;
+    box-shadow: 0 4px 18px rgba(30, 58, 138, 0.2);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 { font-size: 1.3rem; font-weight: 800; }
+  header p { font-size: 0.86rem; opacity: 0.9; }
+
+  .container {
+    max-width: 860px;
+    margin: 20px auto 50px;
+    padding: 0 16px;
+  }
+
+  /* Control bar */
+  .controls-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .topic-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .toggle-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-wrap input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    margin-bottom: 16px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 10px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #0d9488);
+    transition: width 0.3s ease;
+  }
+
+  /* Quiz Card */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .topic-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .retry-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #b45309;
+  }
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .opt-label {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--primary);
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .opt-btn.selected .opt-label {
+    background: var(--primary);
+    color: #fff;
+  }
+  .opt-btn.correct {
+    border-color: #16a34a;
+    background: var(--success-bg);
+    color: #14532d;
+  }
+  .opt-btn.correct .opt-label {
+    background: #16a34a;
+    color: #fff;
+  }
+  .opt-btn.wrong {
+    border-color: #dc2626;
+    background: var(--danger-bg);
+    color: #7f1d1d;
+  }
+  .opt-btn.wrong .opt-label {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success { background: #15803d; color: #fff; }
+  .btn-success:hover { background: #166534; }
+  .btn-warning { background: #d97706; color: #fff; }
+  .btn-warning:hover { background: #b45309; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Result screen */
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    box-shadow: 0 8px 24px rgba(29, 78, 216, 0.25);
+  }
+  .score-circle .big { font-size: 1.9rem; line-height: 1.1; }
+  .score-circle .small { font-size: 0.82rem; opacity: 0.9; }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 16px 0 22px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .stat-ok { background: var(--success-bg); color: var(--success); }
+  .stat-bad { background: var(--danger-bg); color: var(--danger); }
+
+  .result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .review-list {
+    text-align: left;
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .review-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid #dc2626;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+  }
+  .review-item .rq { font-weight: 700; margin-bottom: 6px; }
+  .review-item .your-ans { color: var(--danger); }
+  .review-item .right-ans { color: var(--success); font-weight: 700; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Trắc Nghiệm Lý Thuyết Vật Lí 11 – Trọn Bộ Đề Cương Sóng</h1>
+      <p>63 câu trắc nghiệm lý thuyết • Tự động đảo câu hỏi &amp; đảo đáp án • Làm lại câu sai</p>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls-card" id="controlsCard">
+    <div class="topic-filter" id="topicFilter">
+      <button class="chip active" onclick="selectTopic('Tất cả', this)">Tất cả</button>
+      <button class="chip" onclick="selectTopic('Sóng cơ', this)">Sóng cơ</button>
+      <button class="chip" onclick="selectTopic('Sóng âm', this)">Sóng âm</button>
+      <button class="chip" onclick="selectTopic('Giao thoa sóng cơ', this)">Giao thoa sóng cơ</button>
+      <button class="chip" onclick="selectTopic('Giao thoa ánh sáng', this)">Giao thoa ánh sáng</button>
+      <button class="chip" onclick="selectTopic('Sóng dừng', this)">Sóng dừng</button>
+    </div>
+    <label class="toggle-wrap">
+      <input type="checkbox" id="instantFeedback" checked>
+      Hiện đáp án ngay khi chọn
+    </label>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-top">
+      <span id="progressLabel">Câu 1 / 63</span>
+      <span id="answeredLabel">Đã chọn: 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- QUIZ VIEW -->
+  <div class="quiz-card" id="quizView">
+    <div class="q-meta">
+      <span class="topic-badge" id="qTopic">Sóng cơ</span>
+      <span class="retry-badge hidden" id="retryBadge">Chế độ: Làm lại câu sai</span>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="options-list" id="optionsList"></div>
+
+    <div class="nav-bar">
+      <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">⬅️ Câu trước</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-success" id="submitBtn" onclick="finishQuiz()">✅ Nộp bài &amp; Chấm điểm</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Câu tiếp ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT VIEW -->
+  <div class="result-card hidden" id="resultView">
+    <div class="score-circle">
+      <span class="big" id="scorePct">0%</span>
+      <span class="small" id="scoreFraction">0 / 0</span>
+    </div>
+    <h2 id="resultTitle" style="margin-bottom:6px;">Kết quả ôn tập</h2>
+    <p id="resultSub" style="color:var(--muted); font-size:0.94rem;"></p>
+
+    <div class="stats-row">
+      <span class="stat-pill stat-ok" id="statCorrect">Đúng: 0</span>
+      <span class="stat-pill stat-bad" id="statWrong">Sai / Chưa làm: 0</span>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="startRetryWrong()">🔁 Làm lại các câu sai (0 câu)</button>
+      <button class="btn btn-primary" onclick="restartFull()">🔄 Làm lại từ đầu (Đảo mới)</button>
+    </div>
+
+    <div class="review-list hidden" id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [{"topic": "Sóng cơ", "q": "Khi nói về sóng cơ, phát biểu nào sau đây sai?", "options": [{"text": "Quá trình truyền sóng cơ là quá trình truyền năng lượng.", "isCorrect": false}, {"text": "Sóng cơ là quá trình lan truyền các phần tử vật chất trong một môi trường.", "isCorrect": true}, {"text": "Sóng cơ không truyền được trong chân không.", "isCorrect": false}, {"text": "Sóng cơ là dao động cơ lan truyền trong một môi trường.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Kết luận nào sau đây không đúng về quá trình lan truyền của sóng cơ?", "options": [{"text": "Quãng đường mà sóng đi được trong nửa chu kỳ đúng bằng nửa bước sóng.", "isCorrect": false}, {"text": "Không có sự truyền pha của dao động.", "isCorrect": true}, {"text": "Không mang theo phần tử môi trường khi lan truyền.", "isCorrect": false}, {"text": "Là quá trình truyền năng lượng.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Đối với sóng cơ học, tốc độ truyền sóng phụ thuộc vào:", "options": [{"text": "bước sóng và bản chất môi trường truyền sóng.", "isCorrect": false}, {"text": "bản chất môi trường truyền sóng.", "isCorrect": true}, {"text": "chu kỳ, bước sóng và bản chất môi trường truyền sóng.", "isCorrect": false}, {"text": "tần số sóng và bước sóng.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Sóng cơ là:", "options": [{"text": "dao động lan truyền trong một môi trường.", "isCorrect": true}, {"text": "dao động của mọi điểm trong một môi trường.", "isCorrect": false}, {"text": "một dạng chuyển động đặc biệt của môi trường.", "isCorrect": false}, {"text": "sự truyền chuyển động của các phần tử trong một môi trường.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Trong sóng cơ, tốc độ truyền sóng là:", "options": [{"text": "tốc độ lan truyền dao động trong môi trường truyền sóng.", "isCorrect": true}, {"text": "tốc độ cực tiểu của các phần tử môi trường truyền sóng.", "isCorrect": false}, {"text": "tốc độ chuyển động của các phần tử môi trường truyền sóng.", "isCorrect": false}, {"text": "tốc độ cực đại của các phần tử môi trường truyền sóng.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Khi một sóng cơ truyền từ không khí vào nước thì đại lượng không đổi là:", "options": [{"text": "tần số sóng.", "isCorrect": true}, {"text": "tốc độ truyền sóng.", "isCorrect": false}, {"text": "biên độ của sóng.", "isCorrect": false}, {"text": "bước sóng.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Trong sóng cơ, sóng dọc truyền được trong các môi trường:", "options": [{"text": "rắn, lỏng và chân không.", "isCorrect": false}, {"text": "rắn, lỏng, khí.", "isCorrect": true}, {"text": "rắn, khí và chân không.", "isCorrect": false}, {"text": "lỏng, khí và chân không.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Một sóng cơ hình sin truyền trong một môi trường. Xét trên một hướng truyền sóng, khoảng cách giữa hai phần tử môi trường:", "options": [{"text": "dao động cùng pha là một phần tư bước sóng.", "isCorrect": false}, {"text": "gần nhau nhất dao động cùng pha là một bước sóng.", "isCorrect": true}, {"text": "dao động ngược pha là một phần tư bước sóng.", "isCorrect": false}, {"text": "gần nhau nhất dao động ngược pha là một bước sóng.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Khi nói về sự truyền sóng cơ trong một môi trường, phát biểu nào sau đây đúng?", "options": [{"text": "Những phần tử của môi trường trên cùng một hướng truyền sóng và cách nhau một số nguyên lần bước sóng thì dao động cùng pha.", "isCorrect": true}, {"text": "Hai phần tử của môi trường cách nhau một nửa bước sóng thì dao động ngược pha.", "isCorrect": false}, {"text": "Những phần tử của môi trường cách nhau một số nguyên lần bước sóng thì dao động cùng pha.", "isCorrect": false}, {"text": "Hai phần tử của môi trường cách nhau một phần tư bước sóng thì dao động lệch pha nhau 90°.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Bước sóng là khoảng cách giữa hai điểm:", "options": [{"text": "gần nhau nhất mà dao động tại hai điểm đó cùng pha.", "isCorrect": false}, {"text": "trên cùng một phương truyền sóng mà dao động tại hai điểm đó cùng pha.", "isCorrect": false}, {"text": "trên cùng một phương truyền sóng mà dao động tại hai điểm đó ngược pha.", "isCorrect": false}, {"text": "gần nhau nhất trên cùng một phương truyền sóng mà dao động tại hai điểm đó cùng pha.", "isCorrect": true}]}, {"topic": "Sóng cơ", "q": "Một sóng cơ có tần số f, truyền trên dây đàn hồi với tốc độ truyền sóng v và bước sóng λ. Hệ thức đúng là:", "options": [{"text": "v = λf", "isCorrect": true}, {"text": "v = f / λ", "isCorrect": false}, {"text": "v = λ / f", "isCorrect": false}, {"text": "v = 2πλf", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Phát biểu nào sau đây là sai khi nói về quá trình truyền sóng?", "options": [{"text": "Quá trình truyền sóng là quá trình truyền dao động trong môi trường đàn hồi.", "isCorrect": false}, {"text": "Quá trình truyền sóng là quá trình truyền năng lượng.", "isCorrect": false}, {"text": "Quá trình truyền sóng là quá trình truyền pha dao động.", "isCorrect": false}, {"text": "Quá trình truyền sóng là quá trình truyền các phần tử vật chất.", "isCorrect": true}]}, {"topic": "Sóng cơ", "q": "Chọn câu sai. Bước sóng λ của sóng cơ học là:", "options": [{"text": "quãng đường sóng truyền đi trong thời gian 1 chu kỳ sóng.", "isCorrect": false}, {"text": "khoảng cách ngắn nhất giữa hai điểm dao động cùng pha trên phương truyền sóng.", "isCorrect": false}, {"text": "quãng đường sóng truyền đi trong thời gian 1 giây.", "isCorrect": true}, {"text": "hai lần khoảng cách ngắn nhất giữa hai điểm trên phương truyền sóng dao động ngược pha.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Khi nói về bước sóng, phát biểu nào sau đây là sai?", "options": [{"text": "Bước sóng là quãng đường truyền được trong một chu kì.", "isCorrect": false}, {"text": "Bước sóng là khoảng cách ngắn nhất giữa hai điểm trên phương truyền sóng dao động cùng pha với nhau.", "isCorrect": false}, {"text": "Hai phần tử môi trường cách nhau một nửa bước sóng thì dao động vuông pha nhau.", "isCorrect": true}, {"text": "Bước sóng phụ thuộc vào môi trường truyền sóng.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Sóng cơ học là quá trình: (I) truyền pha; (II) truyền năng lượng; (III) truyền vật chất; (IV) truyền pha dao động. Chọn phương án đúng:", "options": [{"text": "(I), (II) và (IV).", "isCorrect": true}, {"text": "(I), (II) và (III).", "isCorrect": false}, {"text": "(I), (III) và (IV).", "isCorrect": false}, {"text": "(II), (III) và (IV).", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Gọi v_r, v_l, v_k lần lượt là vận tốc truyền sóng cơ trong các môi trường rắn, lỏng, khí. Kết luận đúng là:", "options": [{"text": "v_r < v_l < v_k", "isCorrect": false}, {"text": "v_r < v_k < v_l", "isCorrect": false}, {"text": "v_r > v_k > v_l", "isCorrect": false}, {"text": "v_r > v_l > v_k", "isCorrect": true}]}, {"topic": "Sóng cơ", "q": "Sóng dọc là sóng các phần tử:", "options": [{"text": "có phương dao động nằm ngang.", "isCorrect": false}, {"text": "có phương dao động thẳng đứng.", "isCorrect": false}, {"text": "có phương dao động vuông góc với phương truyền sóng.", "isCorrect": false}, {"text": "có phương dao động trùng với phương truyền sóng.", "isCorrect": true}]}, {"topic": "Sóng cơ", "q": "Sóng ngang truyền được trong:", "options": [{"text": "rắn, lỏng, khí.", "isCorrect": false}, {"text": "rắn và khí.", "isCorrect": false}, {"text": "rắn và lỏng.", "isCorrect": false}, {"text": "chất rắn và bề mặt chất lỏng.", "isCorrect": true}]}, {"topic": "Sóng cơ", "q": "Sóng ngang không truyền được trong các chất:", "options": [{"text": "rắn, lỏng và khí.", "isCorrect": false}, {"text": "rắn và khí.", "isCorrect": false}, {"text": "rắn và lỏng.", "isCorrect": false}, {"text": "lỏng và khí.", "isCorrect": true}]}, {"topic": "Sóng cơ", "q": "Để phân loại sóng ngang và sóng dọc người ta dựa vào:", "options": [{"text": "phương dao động và phương truyền sóng.", "isCorrect": true}, {"text": "năng lượng sóng và tốc độ truyền sóng.", "isCorrect": false}, {"text": "phương truyền sóng và tần số sóng.", "isCorrect": false}, {"text": "tốc độ truyền sóng và bước sóng.", "isCorrect": false}]}, {"topic": "Sóng cơ", "q": "Sóng ngang là loại sóng có phương dao động:", "options": [{"text": "nằm ngang.", "isCorrect": false}, {"text": "vuông góc với phương truyền sóng.", "isCorrect": true}, {"text": "song song với phương truyền sóng.", "isCorrect": false}, {"text": "nằm ngang và vuông góc với phương truyền sóng.", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Một sóng âm truyền từ không khí vào nước thì:", "options": [{"text": "tần số và bước sóng đều thay đổi.", "isCorrect": false}, {"text": "tần số không thay đổi, còn bước sóng thay đổi.", "isCorrect": true}, {"text": "tần số thay đổi, còn bước sóng không thay đổi.", "isCorrect": false}, {"text": "tần số và bước sóng đều không thay đổi.", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Phát biểu nào sau đây là đúng khi nói về sóng âm?", "options": [{"text": "Sóng âm không truyền được trong nước.", "isCorrect": false}, {"text": "Cường độ âm là năng lượng được sóng âm truyền qua 1 đơn vị diện tích đặt vuông góc phương truyền trong 1 đơn vị thời gian.", "isCorrect": true}, {"text": "Sóng âm truyền được trong chân không.", "isCorrect": false}, {"text": "Sóng âm trong không khí là sóng ngang.", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Cường độ âm là năng lượng âm:", "options": [{"text": "truyền qua một đơn vị diện tích đặt vuông góc phương truyền âm, đơn vị là W/m².", "isCorrect": false}, {"text": "truyền trong một đơn vị thời gian, đơn vị là W/m².", "isCorrect": false}, {"text": "truyền trong một đơn vị thời gian qua một đơn vị diện tích đặt vuông góc với phương truyền âm, đơn vị là W/m².", "isCorrect": true}, {"text": "truyền trong một đơn vị thời gian qua một đơn vị diện tích đặt vuông góc với phương truyền âm, đơn vị là J/s.", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Khi nói về sóng âm, phát biểu nào sau đây là sai?", "options": [{"text": "Ở cùng một nhiệt độ, tốc độ truyền sóng âm trong không khí nhỏ hơn tốc độ truyền sóng âm trong nước.", "isCorrect": false}, {"text": "Sóng âm truyền được trong các môi trường rắn, lỏng và khí.", "isCorrect": false}, {"text": "Sóng âm trong không khí là sóng dọc.", "isCorrect": false}, {"text": "Sóng âm trong không khí là sóng ngang.", "isCorrect": true}]}, {"topic": "Sóng âm", "q": "Khi nói về sự truyền âm, phát biểu nào sau đây đúng?", "options": [{"text": "Sóng âm truyền trong không khí với tốc độ nhỏ hơn trong chân không.", "isCorrect": false}, {"text": "Trong một môi trường, tốc độ truyền âm không phụ thuộc vào nhiệt độ của môi trường.", "isCorrect": false}, {"text": "Sóng âm không thể truyền được trong các môi trường rắn và cứng như đá, thép.", "isCorrect": false}, {"text": "Ở cùng một nhiệt độ, tốc độ truyền âm trong nước lớn hơn tốc độ truyền âm trong không khí.", "isCorrect": true}]}, {"topic": "Sóng âm", "q": "Cho các chất sau: không khí ở 0°C, không khí ở 250°C, nước và sắt. Sóng âm truyền nhanh nhất trong:", "options": [{"text": "sắt.", "isCorrect": true}, {"text": "không khí ở 0°C.", "isCorrect": false}, {"text": "nước.", "isCorrect": false}, {"text": "không khí ở 250°C.", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Một âm có tần số xác định truyền lần lượt trong nhôm, nước, không khí với tốc độ tương ứng là v₁, v₂, v₃. Nhận định nào sau đây đúng?", "options": [{"text": "v₁ > v₂ > v₃", "isCorrect": true}, {"text": "v₂ > v₁ > v₃", "isCorrect": false}, {"text": "v₃ > v₂ > v₁", "isCorrect": false}, {"text": "v₁ > v₃ > v₂", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Khi nói về siêu âm, phát biểu nào sau đây sai?", "options": [{"text": "Siêu âm có thể bị phản xạ khi gặp vật cản.", "isCorrect": false}, {"text": "Siêu âm có tần số lớn hơn 20 kHz.", "isCorrect": false}, {"text": "Siêu âm có thể truyền được trong chất rắn.", "isCorrect": false}, {"text": "Siêu âm có thể truyền được trong chân không.", "isCorrect": true}]}, {"topic": "Sóng âm", "q": "Khi sóng âm truyền từ môi trường không khí vào môi trường nước thì:", "options": [{"text": "chu kì của nó tăng.", "isCorrect": false}, {"text": "tần số của nó không thay đổi.", "isCorrect": true}, {"text": "bước sóng của nó giảm.", "isCorrect": false}, {"text": "bước sóng của nó không thay đổi.", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Chọn đáp án sai khi nói về sóng âm:", "options": [{"text": "Khi sóng âm truyền từ không khí vào nước thì bước sóng giảm đi.", "isCorrect": true}, {"text": "Cường độ âm càng lớn, tai người nghe càng to.", "isCorrect": false}, {"text": "Sóng âm truyền được trong các môi trường rắn, lỏng, khí.", "isCorrect": false}, {"text": "Sóng âm truyền trong không khí là sóng dọc.", "isCorrect": false}]}, {"topic": "Sóng âm", "q": "Khi nói về sóng âm, phát biểu nào sau đây là sai?", "options": [{"text": "Sóng cơ có tần số nhỏ hơn 16 Hz gọi là sóng hạ âm.", "isCorrect": false}, {"text": "Sóng hạ âm không truyền được trong chân không.", "isCorrect": false}, {"text": "Sóng cơ có tần số lớn hơn 20 000 Hz gọi là sóng siêu âm.", "isCorrect": false}, {"text": "Sóng siêu âm truyền được trong chân không.", "isCorrect": true}]}, {"topic": "Sóng âm", "q": "Đơn vị đo cường độ âm là:", "options": [{"text": "Oát trên mét (W/m).", "isCorrect": false}, {"text": "Ben (B).", "isCorrect": false}, {"text": "Niutơn trên mét vuông (N/m²).", "isCorrect": false}, {"text": "Oát trên mét vuông (W/m²).", "isCorrect": true}]}, {"topic": "Giao thoa sóng cơ", "q": "Hiện tượng giao thoa sóng là hiện tượng:", "options": [{"text": "giao thoa của hai sóng tại một điểm trong môi trường.", "isCorrect": false}, {"text": "tổng hợp của hai dao động.", "isCorrect": false}, {"text": "tạo thành các gợn lồi lõm.", "isCorrect": false}, {"text": "hai sóng khi gặp nhau có những điểm cường độ sóng luôn tăng cường hoặc triệt tiêu nhau.", "isCorrect": true}]}, {"topic": "Giao thoa sóng cơ", "q": "Hai nguồn kết hợp là hai nguồn có:", "options": [{"text": "cùng biên độ.", "isCorrect": false}, {"text": "cùng tần số.", "isCorrect": false}, {"text": "cùng pha ban đầu.", "isCorrect": false}, {"text": "cùng tần số và hiệu số pha không đổi theo thời gian.", "isCorrect": true}]}, {"topic": "Giao thoa sóng cơ", "q": "Hai sóng phát ra từ hai nguồn kết hợp cùng pha. Cực đại giao thoa nằm tại các điểm có hiệu khoảng cách tới hai nguồn sóng bằng:", "options": [{"text": "một ước số của bước sóng.", "isCorrect": false}, {"text": "một bội số nguyên của bước sóng.", "isCorrect": true}, {"text": "một bội số lẻ của nửa bước sóng.", "isCorrect": false}, {"text": "một ước số của nửa bước sóng.", "isCorrect": false}]}, {"topic": "Giao thoa sóng cơ", "q": "Điều kiện để hai sóng cơ khi gặp nhau, giao thoa được với nhau là hai sóng phải xuất phát từ hai nguồn dao động:", "options": [{"text": "Cùng biên độ và có hiệu số pha không đổi theo thời gian.", "isCorrect": false}, {"text": "Cùng tần số, cùng phương.", "isCorrect": false}, {"text": "Cùng pha ban đầu và cùng biên độ.", "isCorrect": false}, {"text": "Cùng tần số, cùng phương và có hiệu số pha không đổi theo thời gian.", "isCorrect": true}]}, {"topic": "Giao thoa sóng cơ", "q": "Trong hiện tượng giao thoa sóng trên mặt nước, khoảng cách giữa hai cực đại liên tiếp nằm trên đường nối hai tâm sóng bằng bao nhiêu?", "options": [{"text": "bằng hai lần bước sóng.", "isCorrect": false}, {"text": "bằng một bước sóng.", "isCorrect": false}, {"text": "bằng một nửa bước sóng.", "isCorrect": true}, {"text": "bằng một phần tư bước sóng.", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Hiện tượng giao thoa ánh sáng là bằng chứng thực nghiệm chứng tỏ ánh sáng:", "options": [{"text": "là sóng siêu âm.", "isCorrect": false}, {"text": "có tính chất sóng.", "isCorrect": true}, {"text": "là sóng dọc.", "isCorrect": false}, {"text": "có tính chất hạt.", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Hiện tượng giao thoa ánh sáng chỉ quan sát được khi hai nguồn ánh sáng là hai nguồn:", "options": [{"text": "đơn sắc.", "isCorrect": false}, {"text": "cùng màu sắc.", "isCorrect": false}, {"text": "kết hợp.", "isCorrect": true}, {"text": "cùng cường độ sáng.", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm giao thoa ánh sáng của Y-âng, khoảng cách giữa vân sáng và vân tối liên tiếp bằng:", "options": [{"text": "một khoảng vân.", "isCorrect": false}, {"text": "một nửa khoảng vân.", "isCorrect": true}, {"text": "một phần tư khoảng vân.", "isCorrect": false}, {"text": "hai lần khoảng vân.", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm I-âng về giao thoa ánh sáng, khoảng cách giữa hai khe là a, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là D, khoảng vân i. Bước sóng ánh sáng chiếu vào hai khe là:", "options": [{"text": "λ = D / (ai)", "isCorrect": false}, {"text": "λ = aD / i", "isCorrect": false}, {"text": "λ = ai / D", "isCorrect": true}, {"text": "λ = iD / a", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Để 2 sóng kết hợp cùng pha có bước sóng λ tăng cường lẫn nhau khi giao thoa thì hiệu đường đi của chúng:", "options": [{"text": "bằng (k − 1/2)λ.", "isCorrect": false}, {"text": "bằng 0.", "isCorrect": false}, {"text": "bằng (k + 1/4)λ.", "isCorrect": false}, {"text": "bằng kλ.", "isCorrect": true}]}, {"topic": "Giao thoa ánh sáng", "q": "Chọn hiện tượng liên quan đến hiện tượng giao thoa ánh sáng:", "options": [{"text": "Màu sắc sặc sỡ của bong bóng xà phòng.", "isCorrect": true}, {"text": "Bóng đen trên tờ giấy khi dùng một chiếc thước nhựa chắn chùm tia sáng chiếu tới.", "isCorrect": false}, {"text": "Màu sắc của ánh sáng trắng sau khi chiếu qua lăng kính.", "isCorrect": false}, {"text": "Vệt sáng trên tường khi chiếu ánh sáng từ đèn pin.", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong các thí nghiệm về giao thoa ánh sáng, khoảng vân i được tính bằng công thức nào?", "options": [{"text": "i = λ / (aD)", "isCorrect": false}, {"text": "i = λDa", "isCorrect": false}, {"text": "i = λD / a", "isCorrect": true}, {"text": "i = λa / D", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm Y-âng về giao thoa ánh sáng, hai khe được chiếu bằng ánh sáng đơn sắc. Nếu tại điểm M trên màn quan sát là vân sáng thì hiệu đường đi của ánh sáng từ hai khe S₁, S₂ đến M bằng:", "options": [{"text": "nguyên lần bước sóng.", "isCorrect": true}, {"text": "nguyên lần nửa bước sóng.", "isCorrect": false}, {"text": "nửa nguyên lần bước sóng.", "isCorrect": false}, {"text": "nửa bước sóng.", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm Y-âng về giao thoa ánh sáng, bước sóng ánh sáng đơn sắc là λ, khoảng cách giữa hai khe là a, khoảng cách từ hai khe đến màn là D. Vị trí vân sáng bậc k cách vân sáng trung tâm một đoạn:", "options": [{"text": "x = kλa / D với k ∈ ℤ", "isCorrect": false}, {"text": "x = (k + 0,5)λD / a với k ∈ ℤ", "isCorrect": false}, {"text": "x = kλD / a với k ∈ ℤ", "isCorrect": true}, {"text": "x = (k + 0,5)λa / D với k ∈ ℤ", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm I-âng, vân tối thứ nhất xuất hiện ở trên màn tại các vị trí cách vân sáng trung tâm:", "options": [{"text": "i / 4", "isCorrect": false}, {"text": "i / 2", "isCorrect": true}, {"text": "i", "isCorrect": false}, {"text": "2i", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm Y-âng, vân tối thứ hai xuất hiện ở trên màn tại các vị trí mà hiệu đường đi của ánh sáng từ hai nguồn đến các vị trí đó bằng:", "options": [{"text": "λ / 4", "isCorrect": false}, {"text": "λ / 2", "isCorrect": false}, {"text": "λ", "isCorrect": false}, {"text": "3λ / 2", "isCorrect": true}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm Y-âng, vân sáng bậc hai xuất hiện trên màn tại các vị trí mà hiệu đường đi của ánh sáng từ hai nguồn đến các vị trí đó bằng:", "options": [{"text": "λ / 4", "isCorrect": false}, {"text": "λ / 2", "isCorrect": false}, {"text": "2λ", "isCorrect": true}, {"text": "4λ", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Chiếu đồng thời hai bức xạ đơn sắc đỏ và lục vào hai khe Young. Trên màn quan sát hình ảnh giao thoa, ta thấy hệ thống các vân sáng có màu:", "options": [{"text": "đỏ.", "isCorrect": false}, {"text": "lục.", "isCorrect": false}, {"text": "đỏ, lục, vàng.", "isCorrect": true}, {"text": "đỏ, lục, trắng.", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Một tia sáng đi từ chân không vào nước thì đại lượng nào của ánh sáng thay đổi? (I) Bước sóng; (II) Tần số; (III) Vận tốc.", "options": [{"text": "Chỉ (I) và (II).", "isCorrect": false}, {"text": "Chỉ (I) và (III).", "isCorrect": true}, {"text": "Chỉ (II) và (III).", "isCorrect": false}, {"text": "Cả (I), (II) và (III).", "isCorrect": false}]}, {"topic": "Giao thoa ánh sáng", "q": "Trong thí nghiệm I-âng về giao thoa với nguồn ánh sáng đơn sắc xác định. Nếu giữ khoảng cách hai khe không đổi và tăng khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát hai lần thì khoảng vân quan sát trên màn:", "options": [{"text": "vẫn giữ không đổi.", "isCorrect": false}, {"text": "giảm đi một nửa.", "isCorrect": false}, {"text": "tăng gấp hai lần.", "isCorrect": true}, {"text": "giảm còn một phần tư.", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Tại điểm phản xạ thì sóng phản xạ:", "options": [{"text": "luôn ngược pha với sóng tới.", "isCorrect": false}, {"text": "ngược pha với sóng tới nếu vật cản là cố định.", "isCorrect": true}, {"text": "ngược pha với sóng tới nếu vật cản là tự do.", "isCorrect": false}, {"text": "cùng pha với sóng tới nếu vật cản là cố định.", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Trong hiện tượng sóng dừng trên một sợi dây có hai đầu cố định, khoảng cách giữa hai nút hoặc hai bụng liên tiếp bằng:", "options": [{"text": "một bước sóng.", "isCorrect": false}, {"text": "hai bước sóng.", "isCorrect": false}, {"text": "một phần tư bước sóng.", "isCorrect": false}, {"text": "một nửa bước sóng.", "isCorrect": true}]}, {"topic": "Sóng dừng", "q": "Để tạo một sóng dừng giữa hai đầu dây cố định thì độ dài của dây bằng:", "options": [{"text": "một số nguyên lần bước sóng.", "isCorrect": false}, {"text": "một số lẻ lần nửa bước sóng.", "isCorrect": false}, {"text": "một số nguyên lần nửa bước sóng.", "isCorrect": true}, {"text": "một số lẻ lần bước sóng.", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Khi nói về sóng dừng, phát biểu nào sau đây là đúng?", "options": [{"text": "Những điểm luôn đứng yên gọi là nút sóng.", "isCorrect": true}, {"text": "Những điểm luôn đứng yên gọi là bụng sóng.", "isCorrect": false}, {"text": "Những điểm luôn dao động với biên độ cực đại gọi là nút sóng.", "isCorrect": false}, {"text": "Những điểm luôn dao động với biên độ cực tiểu gọi là bụng sóng.", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Trong sóng dừng, nút sóng và bụng sóng liên tiếp cách nhau:", "options": [{"text": "một nửa bước sóng.", "isCorrect": false}, {"text": "một bước sóng.", "isCorrect": false}, {"text": "một phần tư bước sóng.", "isCorrect": true}, {"text": "hai lần tư bước sóng.", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Một sợi dây đàn hồi chiều dài L có hai đầu cố định, bước sóng của sóng trên dây là λ. Khi có sóng dừng trên dây, chiều dài L được xác định theo công thức:", "options": [{"text": "L = n·(λ/2) với n = 1, 2, 3,...", "isCorrect": true}, {"text": "L = n·(λ/4) với n = 1, 2, 3,...", "isCorrect": false}, {"text": "L = (2n + 1)·(λ/4) với n = 0, 1, 2, 3,...", "isCorrect": false}, {"text": "L = (2n + 1)·(λ/2) với n = 1, 2, 3,...", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Một sợi dây đàn hồi chiều dài L có một đầu cố định, một đầu tự do, bước sóng của sóng trên dây là λ. Khi có sóng dừng trên dây, chiều dài L được xác định theo công thức:", "options": [{"text": "L = n·(λ/2) với n = 1, 2, 3,...", "isCorrect": false}, {"text": "L = n·(λ/4) với n = 0, 1, 2, 3,...", "isCorrect": false}, {"text": "L = (2n + 1)·(λ/4) với n = 0, 1, 2, 3,...", "isCorrect": true}, {"text": "L = (2n + 1)·(λ/2) với n = 1, 2, 3,...", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Khi nói về ứng dụng của sóng dừng, phát biểu nào sau đây là đúng?", "options": [{"text": "Xác định vận tốc truyền sóng.", "isCorrect": true}, {"text": "Xác định tần số sóng.", "isCorrect": false}, {"text": "Xác định chu kì sóng.", "isCorrect": false}, {"text": "Xác định năng lượng sóng.", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Sóng dừng trên một sợi dây đàn hồi rất dài có bước sóng λ. Quan sát tại 2 điểm A và B trên dây, người ta thấy A là nút và B cũng là nút. Số nút và số bụng trên đoạn AB (kể cả A và B) là:", "options": [{"text": "số nút = số bụng = 2AB/λ + 0,5", "isCorrect": false}, {"text": "số nút + 1 = số bụng = 2AB/λ + 1", "isCorrect": false}, {"text": "số nút = số bụng + 1 = 2AB/λ + 1", "isCorrect": true}, {"text": "số nút = số bụng = 2AB/λ + 1", "isCorrect": false}]}, {"topic": "Sóng dừng", "q": "Sóng dừng trên một sợi dây đàn hồi rất dài có bước sóng λ. Quan sát tại 2 điểm A và B trên dây, người ta thấy A là nút và B là bụng. Số nút và số bụng trên đoạn AB (kể cả A và B) là:", "options": [{"text": "số nút = số bụng = 2AB/λ + 0,5", "isCorrect": true}, {"text": "số nút + 1 = số bụng = 2AB/λ + 1", "isCorrect": false}, {"text": "số nút = số bụng + 1 = 2AB/λ + 0,5", "isCorrect": false}, {"text": "số nút = số bụng = 2AB/λ + 1", "isCorrect": false}]}];
+const LABELS = ['A', 'B', 'C', 'D'];
+
+let selectedTopic = 'Tất cả';
+let currentPool = [];      // Array of shuffled question objects for current session
+let userAnswers = [];      // Selected option index per question in currentPool (or null)
+let currentIdx = 0;
+let isRetryMode = false;
+let wrongPool = [];
+
+// Fisher-Yates Shuffle
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildSessionPool(sourceList) {
+  return shuffle(sourceList).map(q => ({
+    topic: q.topic,
+    q: q.q,
+    options: shuffle(q.options.map(o => ({ text: o.text, isCorrect: o.isCorrect })))
+  }));
+}
+
+function selectTopic(topic, btnEl) {
+  selectedTopic = topic;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btnEl.classList.add('active');
+  restartFull();
+}
+
+function restartFull() {
+  isRetryMode = false;
+  const filtered = selectedTopic === 'Tất cả'
+    ? ALL_QUESTIONS
+    : ALL_QUESTIONS.filter(q => q.topic === selectedTopic);
+  startSession(filtered);
+}
+
+function startRetryWrong() {
+  if (!wrongPool.length) return;
+  isRetryMode = true;
+  startSession(wrongPool);
+}
+
+function startSession(sourceList) {
+  currentPool = buildSessionPool(sourceList);
+  userAnswers = new Array(currentPool.length).fill(null);
+  currentIdx = 0;
+
+  document.getElementById('quizView').classList.remove('hidden');
+  document.getElementById('progressWrap').classList.remove('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('retryBadge').classList.toggle('hidden', !isRetryMode);
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = currentPool[currentIdx];
+  const total = currentPool.length;
+  const chosen = userAnswers[currentIdx];
+  const instant = document.getElementById('instantFeedback').checked;
+
+  document.getElementById('qTopic').textContent = item.topic;
+  document.getElementById('qText').textContent = `Câu ${currentIdx + 1}: ${item.q}`;
+
+  const answeredCount = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progressLabel').textContent = `Câu ${currentIdx + 1} / ${total}`;
+  document.getElementById('answeredLabel').textContent = `Đã chọn: ${answeredCount} / ${total}`;
+  document.getElementById('progressFill').style.width = `${Math.round(((currentIdx + 1) / total) * 100)}%`;
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+
+  item.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+
+    if (chosen !== null) {
+      if (instant) {
+        if (opt.isCorrect) btn.classList.add('correct');
+        else if (idx === chosen) btn.classList.add('wrong');
+      } else if (idx === chosen) {
+        btn.classList.add('selected');
+      }
+    }
+
+    if (instant && chosen !== null) btn.disabled = true;
+
+    btn.innerHTML = `<span class="opt-label">${LABELS[idx]}</span><span>${opt.text}</span>`;
+    btn.onclick = () => chooseOption(idx);
+    list.appendChild(btn);
+  });
+
+  document.getElementById('prevBtn').disabled = (currentIdx === 0);
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentIdx === total - 1) {
+    nextBtn.classList.add('hidden');
+  } else {
+    nextBtn.classList.remove('hidden');
+  }
+}
+
+function chooseOption(optIdx) {
+  const instant = document.getElementById('instantFeedback').checked;
+  if (instant && userAnswers[currentIdx] !== null) return;
+  userAnswers[currentIdx] = optIdx;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < currentPool.length - 1) {
+    currentIdx++;
+    renderQuestion();
+  }
+}
+
+function finishQuiz() {
+  let correctCount = 0;
+  wrongPool = [];
+  const reviewItems = [];
+
+  currentPool.forEach((item, idx) => {
+    const chosen = userAnswers[idx];
+    const isRight = chosen !== null && item.options[chosen].isCorrect;
+    if (isRight) {
+      correctCount++;
+    } else {
+      wrongPool.push(item);
+      const rightOpt = item.options.find(o => o.isCorrect);
+      const chosenText = chosen !== null ? item.options[chosen].text : 'Chưa chọn đáp án';
+      reviewItems.push({
+        num: idx + 1,
+        q: item.q,
+        chosenText,
+        rightText: rightOpt.text
+      });
+    }
+  });
+
+  const total = currentPool.length;
+  const pct = Math.round((correctCount / total) * 100);
+
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('progressWrap').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+
+  document.getElementById('scorePct').textContent = `${pct}%`;
+  document.getElementById('scoreFraction').textContent = `${correctCount} / ${total}`;
+  document.getElementById('statCorrect').textContent = `Đúng: ${correctCount}`;
+  document.getElementById('statWrong').textContent = `Sai / Chưa làm: ${wrongPool.length}`;
+
+  const retryBtn = document.getElementById('retryWrongBtn');
+  const reviewBox = document.getElementById('reviewList');
+
+  if (wrongPool.length === 0) {
+    document.getElementById('resultTitle').textContent = '🎉 Xuất sắc! Bạn đã trả lời đúng tất cả!';
+    document.getElementById('resultSub').textContent = 'Toàn bộ câu hỏi lý thuyết trong lượt này đã được chinh phục 100%.';
+    retryBtn.classList.add('hidden');
+    reviewBox.classList.add('hidden');
+  } else {
+    document.getElementById('resultTitle').textContent = 'Hoàn thành bài ôn tập!';
+    document.getElementById('resultSub').textContent = 'Hãy xem lại các câu sai bên dưới và bấm "Làm lại các câu sai" để ôn kỹ hơn.';
+    retryBtn.classList.remove('hidden');
+    retryBtn.textContent = `🔁 Làm lại các câu sai (${wrongPool.length} câu)`;
+
+    reviewBox.classList.remove('hidden');
+    reviewBox.innerHTML = `<h3 style="margin-bottom:12px; color:#b91c1c;">Danh sách ${wrongPool.length} câu cần ôn lại:</h3>` +
+      reviewItems.map(r => `
+        <div class="review-item">
+          <div class="rq">Câu ${r.num}: ${r.q}</div>
+          <div class="your-ans">✘ Bạn chọn: ${r.chosenText}</div>
+          <div class="right-ans">✔ Đáp án đúng: ${r.rightText}</div>
+        </div>
+      `).join('');
+  }
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQuestion();
+  else if (e.key === 'ArrowLeft') prevQuestion();
+});
+
+// Init
+restartFull();
+</script>
+</body>
+</html>
